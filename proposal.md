@@ -1,4 +1,5 @@
 # Wind Down - CS 5001 
+> Taj Clachar • November 18th, 2026
 
 **Wind Up**, A python command-line app I  run every nigth before. It walks me through a 5-minute check-in about how im feeling, medication taken, goals that were hit, and a journaling section. This information is fed to an AI coach which provides a plan.
 
@@ -13,7 +14,7 @@ The reason I'm building this is because I'm someone who can hyperfocus on goals 
 6. Future plan created through the use of AI
 7. Weekly Report summarizing some of the weeks findings.
 
-## Data Strucutres
+## Data Structures
 1. Goal (Class) name, category, current streak, best streak
 2. Medication (Class) name, dose, times per day
 3. DailyEntry (Class) - date, emotion, meds taken, goals hit, wins, journal, AI plan
@@ -22,9 +23,24 @@ The reason I'm building this is because I'm someone who can hyperfocus on goals 
 6. entries (list) -  a list of al the DailyEntry objects
 7. days_logged (set) - every day that the app is used
 
+## Error Handling
+- Function should be abel to handle, missing AI related problems like no internet or rate limits by falling back to offline summary. 
+- If a file is missing it should create a new one
+- Address invalid choices for eotionsm goals, and medications
+
+
+
+## Stretch Goals and Whats Next 
+1. Creat e push notification that goes to my phone
+2. Run journals tohurgh pretrained machine learning model to compare what emotion it detects based off what was selected (Googles GoEmotions data set)
+
 ## AI Integration + Privacy
 Seeing as though AI is changing the landscape of CS, I want to tyr implementing it and getting hands on experience. AICoach is going to be quite simple. It should create a prompt that wll be handed to Gemini using a free API key.
 
 The program will also ensure that the user knows what information is being served to AI. Can opt in and out of sending journal entries.
  
-Limitations:
+## Rough Timeline
+1. By the 24th have classes, sotrage and emotion dictioary created
+2. By December 1st, create goals, streaks, weekly report, and create the AICoach prompt
+3. By December 8th, connect ot real API, and handle errors + tests
+4. By December 10th, correct formatting, ensure program runs and readme looks good
