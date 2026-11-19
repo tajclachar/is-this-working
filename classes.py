@@ -30,7 +30,7 @@ class Medication():
             raise ValueError("Medication can't be empty")
         if dose <= 0:
             raise ValueError("Dose must be greater than 0")
-        if dosage_unit not in Medication.ALLOWED_DOSAGE_UNITS:
+        if dosage_unit not in self.ALLOWED_DOSAGE_UNITS:
             raise ValueError(f"Incorrect dosage unit inputted, please choose from the following: {self.ALLOWED_DOSAGE_UNITS}")
         if times_per_day < 1:
             raise ValueError("The TPD (Times per Day) must be at least 1")
@@ -43,11 +43,14 @@ class Medication():
     
 
     def __repr__(self) -> str:
-        """Returns a developer-facing version of the method."""
-        return f"Medication({self.name!r}, {self.dose!r}, {self.dosage_unit}, {self.times_per_day})"
+        """Returns a developer-facing version of the medication."""
+        return f"Medication({self.name!r}, {self.dose!r}, {self.dosage_unit!r}, {self.times_per_day!r})"
 
     def __str__(self) -> str:
+        """Returns a readable summary of the medication."""
         return f"Medication: {self.name}\nDosage: {self.dose} {self.dosage_unit}\nTimes taken per day: {self.times_per_day}"
 
-dexamp5 = Medication( 'H', 5,'mg', 5)
-print(dexamp5)
+if __name__ == "__main__":
+    # Personal tests
+    dexamp5 = Medication( 'H', 5,'mg', 5)
+    print(dexamp5)
