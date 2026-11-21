@@ -5,12 +5,6 @@ from datetime import date
 from models import Medication, DayEntry
 import storage
 
-
-# def add_dose():
-#     """Provide the user an option to add a dose"""
-#     pass # Harding coding the available medications for now.
-
-
 def main():
 
     """The actual function"""
