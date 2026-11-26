@@ -56,25 +56,25 @@ class DayEntry:
     """ The blueprint for what an entry should look like. Essentially just groups the 
     different options together and adds the date"""
 
-    def __init__(self, entry_date, entry_med) -> None:
+    def __init__(self, logged_at, entry_med) -> None:
         """Error handles and initializes variables"""
         # Type Check
-        if type(entry_date) != date:
+        if type(logged_at) != date:
             raise TypeError("Date inputted in the wrong format. Should be of type date.")
         if type(entry_med) != str:
             raise TypeError("Medication entered in the wrong format. Should be str.")
 
         # Initializing
-        self.entry_date = entry_date
+        self.logged_at = logged_at
         self.entry_med = entry_med
 
     def __repr__(self) -> str:
         """Returns a developer-facing version of the Entry"""
-        return f"DayEntry({self.entry_date!r}, {self.entry_med!r})"
+        return f"DayEntry({self.logged_at!r}, {self.entry_med!r})"
 
     def __str__(self) -> str:
         """Returns a readable summary of the Entry."""
-        return f"You took {self.entry_med} on {self.entry_date} "
+        return f"You took {self.entry_med} on {self.logged_at} "
         
 
 if __name__ == "__main__":
