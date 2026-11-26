@@ -3,7 +3,7 @@
 
 from datetime import datetime
 from models import Medication, DayEntry
-from storage import medication_library, entry_to_dict, save_entries
+from storage import medication_library, save_entries
 
 def main():
 
