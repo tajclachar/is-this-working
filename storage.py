@@ -34,10 +34,21 @@ def entry_to_dict(entry):
 
 def save_entries(entry_dict):
     """Saves a single entry into a file"""
+    # First check if a file even exists
+    try:
+        with open(file=JOURNAL, mode='r') as file:
+            data = json.load(file)
+    except FileNotFoundError:
+        # If the file doesn't exist, create an empty dictionary that can be used to create the file
+        data = {}
 
+    # Regardless if the file exists or doesn't, update the dictionary with the new entry
+    data.update(entry_to_dict(entry_dict))
+
+    # Write the newly update dictionary into the file
     with open(file=JOURNAL, mode='w') as file:
         # Dump converts a dictionary to a JSON string
-        json.dump(entry_dict, file)
+        json.dump(data, file, indent=2)
         print(f"JSON file '{JOURNAL}' has been updated!")
 
 
