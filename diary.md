@@ -27,3 +27,6 @@ The classes for medication and dainty have both been created. Heres the next ste
    4. Add the loading file function and the saving file function back into main.py.
 2. Ensure that the the output the user sees in main is aesthetic. Once this is done, the project is "complete" in its smaller most form.
 3. Move on to creating the other components of the daily entry like Goals, Journal, and so on and so forth.
+
+## 11/26/26
+1. Get save_entries working. This is jsut saving the entry object into a file. Its saving the data.
