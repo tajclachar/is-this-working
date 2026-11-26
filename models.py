@@ -82,5 +82,5 @@ if __name__ == "__main__":
     dexamp5 = Medication( 'H', 5,'mg', 5)
     print(dexamp5)
 
-    testday = DayEntry(date.today(), 'Adderall IR')
+    testday = DayEntry(datetime.now(), 'Adderall IR')
     print(testday)

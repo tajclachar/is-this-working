@@ -2,7 +2,7 @@
 # Copies lists to and from a file.
 
 import json
-from datetime import date
+from datetime import datetime
 from models import DayEntry, Medication
 
 
@@ -26,7 +26,7 @@ def entry_to_dict(entry):
     """creating a dictionary for an entry so that it can be converted to a JSON string
     dict: {date: object}"""
 
-    entry_key = entry.entry_date.isoformat()
+    entry_key = entry.logged_at.isoformat(timespec="seconds")
     entry_value = {"medication": entry.entry_med}
 
     return {entry_key:entry_value}
@@ -58,7 +58,7 @@ if __name__ == "__main__":
     dexamp5 = Medication( 'H', 5,'mg', 5)
     print(dexamp5)
 
-    testday = DayEntry(date.today(), 'Adderall IR')
+    testday = DayEntry(datetime.now(), 'Adderall IR')
     print(testday)
 
 
