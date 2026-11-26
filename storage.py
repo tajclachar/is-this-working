@@ -11,7 +11,6 @@ JOURNAL = "entries.json"
 
 # Write the file and have it take in a JSON.
 # Use the json module and use the dump method (converts dictionary to JSON string)
-
 def medication_library():
         
     """A library of all of tjhe medications."""
@@ -50,18 +49,6 @@ def save_entries(entry_dict):
         # Dump converts a dictionary to a JSON string
         json.dump(data, file, indent=2)
         print(f"JSON file '{JOURNAL}' has been updated!")
-
-
-# def load_entries():
-#     with open(JOURNAL, 'w') as file
-#     # info = 
-#     pass
-
-# def file_create(entry):
-#     with open(JORUNAL, "w") as file:
-#         file.write()
-#         print(f"JSON file {JOURNAL} has been updated!")
-
 
 
 if __name__ == "__main__":
