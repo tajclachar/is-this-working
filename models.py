@@ -23,7 +23,7 @@ class Medication():
             raise TypeError("Times per day must be an integer!")
  
         # Cleaning
-        name = name.strip().lower()
+        name = name.strip()
         dosage_unit = dosage_unit.strip().lower()
 
         # Value checks

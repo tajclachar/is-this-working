@@ -17,7 +17,19 @@ def medication_library():
     adderall_ir_5mg = Medication( name='Adderall IR', dose=5,dosage_unit='mg', times_per_day=2)
     vyvanse_10mg = Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)
 
-    return {adderall_ir_5mg.name:adderall_ir_5mg, vyvanse_10mg.name:vyvanse_10mg}
+    return {adderall_ir_5mg.name.lower():adderall_ir_5mg, vyvanse_10mg.name.lower():vyvanse_10mg}
+
+def med_names(med_dict: dict) -> list:
+    """Takes the value from medication library which holds a single object and then extracts the
+    name from it and appends it to a list"""
+
+    name_list = []
+
+    for item in med_dict.values():
+        med_name = item.name
+        name_list.append(med_name)
+
+    return name_list
 
 
 def entry_to_dict(entry):
@@ -30,16 +42,24 @@ def entry_to_dict(entry):
 
     return {entry_key:entry_value}
 
-
-def save_entries(entry_dict):
-    """Saves a single entry into a file"""
+def load_entries() -> dict:
+    """Loads the entries.json file and if if it doesn't exist, it creates an empty dictionary
+    that can used to create the json in save_entries
+    
+    """
     # First check if a file even exists
     try:
         with open(file=JOURNAL, mode='r') as file:
             data = json.load(file)
     except FileNotFoundError:
-        # If the file doesn't exist, create an empty dictionary that can be used to create the file
         data = {}
+    return data
+
+def save_entries(entry_dict):
+    """Saves a single entry (in the form of a dictionary) to a json file (entries.json)"""
+
+    # Load the existing dictionary of information
+    data = load_entries()
 
     # Regardless if the file exists or doesn't, update the dictionary with the new entry
     data.update(entry_to_dict(entry_dict))
