@@ -8,8 +8,8 @@ from models import DayEntry
 JOURNAL = "entries.json"
 
 
-def save_entries(entry:)
-
+def save_entries(entry):
+    
     data = []
     # Make a dictionary out of the passed in DayEntry object so that it can be passed into a JSON
 
