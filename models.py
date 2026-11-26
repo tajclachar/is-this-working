@@ -1,7 +1,7 @@
 # Name: Taj Clachar
 # Classes that are contained in this project
 
-from datetime import date
+from datetime import datetime
 
 class Medication():
     """The blueprint of what a medication should look like"""
@@ -59,7 +59,7 @@ class DayEntry:
     def __init__(self, logged_at, entry_med) -> None:
         """Error handles and initializes variables"""
         # Type Check
-        if type(logged_at) != date:
+        if type(logged_at) != datetime:
             raise TypeError("Date inputted in the wrong format. Should be of type date.")
         if type(entry_med) != str:
             raise TypeError("Medication entered in the wrong format. Should be str.")
