@@ -20,10 +20,8 @@ def main():
     single_entry = DayEntry(datetime.now(), user_med_choice)
     print(single_entry)
 
-    # Put the different entries into a list (like a library/database of entries)
-
-    single_entry_dict_format = entry_to_dict(single_entry)
-    save_entries(single_entry_dict_format)
+    # Save the entries
+    save_entries(single_entry)
 
 
 if __name__ == '__main__':
