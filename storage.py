@@ -3,24 +3,67 @@
 
 import json
 from datetime import date
-from models import DayEntry
+from models import DayEntry, Medication
+
 
 JOURNAL = "entries.json"
 
 
-def save_entries(entry):
-    
-    data = []
-    # Make a dictionary out of the passed in DayEntry object so that it can be passed into a JSON
+# Write the file and have it take in a JSON.
+# Use the json module and use the dump method (converts dictionary to JSON string)
 
-    dict_entry = dict()
+def medication_library():
+        
+    """A library of all of tjhe medications."""
+    adderall_ir_5mg = Medication( name='Adderall IR', dose=5,dosage_unit='mg', times_per_day=2)
+    vyvanse_10mg = Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)
 
-    data.append(dict_entry)
+    return {adderall_ir_5mg.name:adderall_ir_5mg, vyvanse_10mg.name:vyvanse_10mg}
+
+
+def entry_to_dict(entry):
+
+    """creating a dictionary for an entry so that it can be converted to a JSON string
+    dict: {date: object}"""
+
+    entry_key = entry.entry_date.isoformat()
+    entry_value = {"medication": entry.entry_med}
+
+    return {entry_key:entry_value}
+
+
+def save_entries(entry_dict):
+    """Saves a single entry into a file"""
 
     with open(file=JOURNAL, mode='w') as file:
-        json.dump(l)
+        # Dump converts a dictionary to a JSON string
+        json.dump(entry_dict, file)
+        print(f"JSON file '{JOURNAL}' has been updated!")
+
 
 # def load_entries():
 #     with open(JOURNAL, 'w') as file
 #     # info = 
 #     pass
+
+# def file_create(entry):
+#     with open(JORUNAL, "w") as file:
+#         file.write()
+#         print(f"JSON file {JOURNAL} has been updated!")
+
+
+
+if __name__ == "__main__":
+    # Personal tests
+    dexamp5 = Medication( 'H', 5,'mg', 5)
+    print(dexamp5)
+
+    testday = DayEntry(date.today(), 'Adderall IR')
+    print(testday)
+
+
+    test_entry = entry_to_dict(testday))
+    print(test_entry)
+
+    save_entries(test_entry)
+
