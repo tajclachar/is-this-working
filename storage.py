@@ -4,6 +4,7 @@
 import json
 from datetime import datetime
 from models import DayEntry, Medication, Emotion
+from options import choose_quadrant
 
 
 JOURNAL = "entries.json"
@@ -33,19 +34,17 @@ def entry_to_dict(entry: DayEntry) -> dict:
 
     # Convert medication object into a dictionary since JSONs can store dictionaries but
     # they can't store my raw Medication object.
-    entry_value = ( {"medication": 
+    entry_value = ({"medication": 
                         {"medication_name": entry.med_object.name, 
                         "dose": entry.med_object.dose, 
                         "dosage_unit":entry.med_object.dosage_unit, 
                         "times_per_day": entry.med_object.times_per_day}},
 
                     {"emotion":
-                        {"pleasantness_level": entry.}
-                     
-
-                     
-                     }
-
+                        {"pleasantness_level": entry.emotion_object.pleasantness_level,
+                         "energy_level": entry.emotion_object.energy_level,
+                         "quadrant": choose_quadrant(entry.emotion_object.pleasantness_level, entry.emotion_object.energy_level),
+                         "chosen_feeling": entry.emotion_object.chosen_feeling}}
                      )
 
     # Return the dictionary
@@ -103,7 +102,9 @@ if __name__ == "__main__":
     dexamp5 = Medication( 'H', 5,'mg', 5)
     print(dexamp5)
 
-    testday = DayEntry(datetime.now(), dexamp5)
+    ex_emotion = Emotion(2,6,'annoyed')
+
+    testday = DayEntry(datetime.now(), dexamp5, ex_emotion)
     print(testday)
 
 

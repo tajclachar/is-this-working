@@ -107,11 +107,11 @@ class DayEntry:
 
     def __repr__(self) -> str:
         """Returns a developer-facing version of the Entry"""
-        return f"DayEntry({self.logged_at!r}, {self.med_object!r}, )"
+        return f"DayEntry({self.logged_at!r}, {self.med_object!r}, {self.emotion_object})"
 
     def __str__(self) -> str:
         """Returns a readable summary of the Entry."""
-        return f"You took {self.med_object} on {self.logged_at}"
+        return f"You took {self.med_object} on {self.logged_at}, and your emotion report is: \n {self.emotion_object}"
         
 
 if __name__ == "__main__":
