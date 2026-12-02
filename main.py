@@ -12,6 +12,7 @@ def main():
     # Print most recent entry:
     # Collect only the keys from the dictionary by using list()
     all_entries = list(load_entries())
+    print(f"HEre are all entries {all_entries}")
 
     # Reports the most recent Entry date that exists:
     if len(all_entries) <= 0:
