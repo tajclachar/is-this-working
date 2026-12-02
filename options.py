@@ -33,20 +33,20 @@ EMOTIONS = {
 }
 
 
-def choose_emotion(pleasantness_level: int, energy_level: int) -> str:
+def choose_quadrant(pleasantness_level: int, energy_level: int) -> str:
     """Returns a key that reference the inner dictionary of Emotions that the user will 
     be prompted to see
 
-    >>> choose_emotion(1,1)
+    >>> choose_quadrant(1,1)
     'Unpleasant, Low Energy'
 
-    >>> choose_emotion(6,6)
+    >>> choose_quadrant(6,6)
     'Pleasant, High Energy'
 
-    >>> choose_emotion(1,10)
+    >>> choose_quadrant(1,10)
     'Unpleasant, High Energy'
 
-    >>> choose_emotion(10,1)
+    >>> choose_quadrant(10,1)
     'Pleasant, Low Energy'
     
     Args:
