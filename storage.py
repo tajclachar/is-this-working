@@ -12,16 +12,42 @@ JOURNAL = "entries.json"
 # Write the file and have it take in a JSON.
 # Use the json module and use the dump method (converts dictionary to JSON string)
 def medication_library():
-        
-    """A library of all of tjhe medications."""
+    """Return a dictionary of in which the key is the medication name, and the value is 
+    the medication object
+
+    Example:
+        >>> medication()
+        {'adderall ir': Medication( name='Adderall IR', dose=5,dosage_unit='mg', times_per_day=2),
+        'vyvanse': Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)}
+    
+    Args: 
+        None
+    
+    Return: 
+        A dictionary where the key is a the medication name (str), and the value is
+        the entire medication object (Medication)"""
+
     adderall_ir_5mg = Medication( name='Adderall IR', dose=5,dosage_unit='mg', times_per_day=2)
     vyvanse_10mg = Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)
 
     return {adderall_ir_5mg.name.lower():adderall_ir_5mg, vyvanse_10mg.name.lower():vyvanse_10mg}
 
 def med_names(med_dict: dict) -> list:
-    """Takes the value from medication library which holds a single object and then extracts the
-    name from it and appends it to a list"""
+    """Return a list of medication names from the medication dictionary
+
+    Example:
+        >>> dict_ex = {'adderall ir': Medication( name='Adderall IR', dose=5,dosage_unit='mg', times_per_day=2),
+                'vyvanse': Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)}
+        >>> med_names(dict_ex)
+        ['adderall ir', 'vyvanse']
+
+    Args:
+        med_dict (dict): Dictionary in which the key is the medication name (lowered) 
+        and the value is the Medication object which contains the name without formatting.
+    
+    Return:
+        name_list (list) = A list of uf the unformatted medication names. 
+    """
 
     name_list = []
 
