@@ -35,7 +35,7 @@ def main():
         return
 
     # Construct an Entry Object from the users input (the date, and the medication they chose)
-    single_entry = DayEntry(datetime.now(), user_med_choice)
+    single_entry = DayEntry(datetime.now(), med_dict[user_med_choice])
     print(single_entry)
 
     # Save the entries

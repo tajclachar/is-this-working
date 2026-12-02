@@ -38,7 +38,7 @@ def entry_to_dict(entry):
     dict: {date: object}"""
 
     entry_key = entry.logged_at.isoformat(timespec="seconds")
-    entry_value = {"medication": entry.entry_med}
+    entry_value = {"medication": entry.entry_med, "dose": entry.dose, "dosage_unit":entry.dosage_unit}
 
     return {entry_key:entry_value}
 
