@@ -2,8 +2,9 @@
 # Taj Clachar
 
 from datetime import datetime
-from models import Medication, DayEntry
-from storage import medication_library, save_entries, load_entries, med_names
+from models import DayEntry
+from storage import save_entries, load_entries
+from chest import medication_library, med_names
 
 def main():
 

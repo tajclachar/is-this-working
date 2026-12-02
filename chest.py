@@ -1,0 +1,57 @@
+# Chest.py a file that holds the different things a user can pick. All of the different 
+# options in a chest
+
+def medication_library():
+    """Return a dictionary of in which the key is the medication name, and the value is 
+    the medication object
+
+    Example:
+        >>> medication_library()
+        {'adderall ir': Medication('Adderall IR', 5, 'mg', 2), 'vyvanse': Medication('Vyvanse', 10, 'mg', 1)}
+    
+    Args: 
+        None
+    
+    Return: 
+        A dictionary where the key is a the medication name (str), and the value is
+        the entire medication object (Medication)
+        """
+
+    adderall_ir_5mg = Medication( name='Adderall IR', dose=5,dosage_unit='mg', times_per_day=2)
+    vyvanse_10mg = Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)
+
+    return {adderall_ir_5mg.name.lower():adderall_ir_5mg, vyvanse_10mg.name.lower():vyvanse_10mg}
+
+
+def med_names(med_dict: dict) -> list:
+    """Return a list of medication names from the medication dictionary
+
+    Example:
+        >>> med_names(medication_library())
+        ['Adderall IR', 'Vyvanse']
+
+    Args:
+        med_dict (dict): Dictionary in which the key is the medication name (lowered) 
+        and the value is the Medication object which contains the name without formatting.
+    
+    Return:
+        name_list (list) = A list of uf the unformatted medication names. 
+    """
+
+    name_list = []
+
+    for item in med_dict.values():
+        med_name = item.name
+        name_list.append(med_name)
+
+    return name_list
+
+
+def emotion_choices() -> dict:
+    """Return a dictionary with 4 key value pairs
+    
+    Args:
+        None
+        
+        
+    """
