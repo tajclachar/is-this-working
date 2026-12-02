@@ -71,13 +71,13 @@ class Emotion:
         if energy_level > 10 or energy_level < 1:
             raise ValueError("Please only input a value 1-10")
         if chosen_feeling not in EMOTIONS[choose_quadrant(pleasantness_level, energy_level)]:
-            raise ValueError("Please select a")
+            raise ValueError("Please choose a feeling thats from the list")
 
-        
         # Initialize
         self.pleasantness_level = pleasantness_level
         self.energy_level = energy_level
         self.chosen_feeling = chosen_feeling
+
 
     def __repr__(self) -> str:
         """Returns a developer-facing version of Emotion"""
