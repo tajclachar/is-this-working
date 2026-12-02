@@ -13,23 +13,27 @@ def main():
     # Collect only the keys from the dictionary by using list()
     all_entries = list(load_entries())
 
+    # Reports the most recent Entry date that exists:
     if len(all_entries) <= 0:
         pass
     else: 
         last_entry = all_entries[-1]
         print(f"\nThe most recent entry was... {last_entry}")
 
-    # Provide a dictionary of available medications to choose from
+    # Load a dictionary of available medications to choose from
     med_dict = medication_library()
+
+    # Create a list of the different medication names
     med_names_list = med_names(med_dict)
 
-    # Prompt user to choose a medication
+    # Prompt user to choose a medication. If the user doesn't pick a medication in the 
+    # list, break the loop
     user_med_choice = (input(f"Hello user!\nPlease choose from the following list of medications:\n{", ".join(med_names_list)}\n> ")).strip().lower()
     if user_med_choice not in med_dict:
         print("Please type a medication thats in the provided list")
         return
 
-    # Construct an entry from the users input
+    # Construct an Entry Object from the users input (the date, and the medication they chose)
     single_entry = DayEntry(datetime.now(), user_med_choice)
     print(single_entry)
 
