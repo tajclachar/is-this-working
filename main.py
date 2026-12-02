@@ -29,7 +29,10 @@ def main():
         return
 
     # User chooses Russel Circumplex Emotion Model Quadrant
+    user_pleasantnes_level =
 
+    # Emotion Pbject
+    # pleasantness level, energy level, qudrsnt_name, and chosen emotion
 
     # Construct an Entry Object from the users input (the date, and the medication they chose)
     single_entry = DayEntry(datetime.now(), med_dict[user_med_choice], emotion_choice)

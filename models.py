@@ -52,6 +52,28 @@ class Medication():
         return f"Medication: {self.name}\nDosage: {self.dose} {self.dosage_unit}\nTimes taken per day: {self.times_per_day}"
 
 
+class Emotion:
+    """The blueprint for how an emotion should look"""
+
+    def __init__(self, pleasantness_level: int, energy_level: int,chosen_feeling: str) -> None:
+        # Type Checks
+
+        # Initialize
+
+        self.pleasantness_level = pleasantness_level
+        self.energy_level = energy_level
+        self.chosen_feeling = chosen_feeling
+
+    def __repr__(self) -> str:
+        """Returns a developer-facing version of Emotion"""
+        return f"Emotion({self.pleasantness_level}, {self.energy_level}, {self.chosen_feeling})"
+
+    def __str__(self) -> str:
+        """Returns a readable summary of the Entry."""
+        return f"Pleasantness Level (1-10): {self.pleasantness_level}\nEnergy Level (1-10): {self.energy_level}\n Feeling... {self.chosen_feeling}"
+
+
+
 class DayEntry:
     """ The blueprint for what an entry should look like. Essentially just groups the 
     different options together and adds the date"""
