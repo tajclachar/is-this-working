@@ -2,6 +2,7 @@
 # Classes that are contained in this project
 
 from datetime import datetime
+from options import EMOTIONS, choose_quadrant
 
 class Medication():
     """The blueprint of what a medication should look like"""
@@ -57,12 +58,21 @@ class Emotion:
 
     def __init__(self, pleasantness_level: int, energy_level: int,chosen_feeling: str) -> None:
         # Type Checks
-        if not isinstance(self.pleasantness_level, int):
+        if not isinstance(pleasantness_level, int):
             raise TypeError("Pleasantness level must be an integer.")
-        if not isinstance(self.energy_level, int):
+        if not isinstance(energy_level, int):
             raise TypeError("Energy level must be an integer.")
+        if not isinstance(chosen_feeling, str):
+            raise TypeError("Chosen feeling must be a string.")
 
         # Value Check
+        if pleasantness_level > 10 or pleasantness_level < 1:
+            raise ValueError("Please only input a value 1-10")
+        if energy_level > 10 or energy_level < 1:
+            raise ValueError("Please only input a value 1-10")
+        if chosen_feeling not in EMOTIONS[choose_quadrant(pleasantness_level, energy_level)]:
+            raise ValueError("Please select a")
+
         
         # Initialize
         self.pleasantness_level = pleasantness_level
