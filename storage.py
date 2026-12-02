@@ -16,7 +16,7 @@ def medication_library():
     the medication object
 
     Example:
-        >>> medication()
+        >>> medication_library()
         {'adderall ir': Medication( name='Adderall IR', dose=5,dosage_unit='mg', times_per_day=2),
         'vyvanse': Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)}
     
@@ -39,9 +39,9 @@ def med_names(med_dict: dict) -> list:
 
     Example:
         >>> dict_ex = {'adderall ir': Medication( name='Adderall IR', dose=5,dosage_unit='mg', times_per_day=2),
-                'vyvanse': Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)}
+                ...'vyvanse': Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)}}
         >>> med_names(dict_ex)
-        ['adderall ir', 'vyvanse']
+        ['Adderall IR', 'Vyvanse']
 
     Args:
         med_dict (dict): Dictionary in which the key is the medication name (lowered) 
