@@ -3,7 +3,7 @@
 
 import json
 from datetime import datetime
-from models import DayEntry, Medication
+from models import DayEntry, Medication, Emotion
 
 
 JOURNAL = "entries.json"
@@ -13,7 +13,7 @@ JOURNAL = "entries.json"
 # Use the json module and use the dump method (converts dictionary to JSON string)
 
 
-def entry_to_dict(entry):
+def entry_to_dict(entry: DayEntry) -> dict:
     """Return a a nested dictionary in which the key is the moment the entry was logged while 
     the value is the object
     
@@ -21,7 +21,7 @@ def entry_to_dict(entry):
         
 
     Args:
-        entry (Entry): A a singular "journal entry" object
+        entry (DayEntry): A a singular "journal entry" object
 
     Return:
         A dictionary in which the key is the logged_at attribute of the entry object
@@ -33,7 +33,20 @@ def entry_to_dict(entry):
 
     # Convert medication object into a dictionary since JSONs can store dictionaries but
     # they can't store my raw Medication object.
-    entry_value = {"medication": entry.med_object.name, "dose": entry.med_object.dose, "dosage_unit":entry.med_object.dosage_unit, "times_per_day": entry.med_object.times_per_day}
+    entry_value = ( {"medication": 
+                        {"medication_name": entry.med_object.name, 
+                        "dose": entry.med_object.dose, 
+                        "dosage_unit":entry.med_object.dosage_unit, 
+                        "times_per_day": entry.med_object.times_per_day}},
+
+                    {"emotion":
+                        {"pleasantness_level": entry.}
+                     
+
+                     
+                     }
+
+                     )
 
     # Return the dictionary
     return {entry_key:entry_value}

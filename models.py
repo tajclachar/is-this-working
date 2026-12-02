@@ -88,12 +88,11 @@ class Emotion:
         return f"Pleasantness Level (1-10): {self.pleasantness_level}\nEnergy Level (1-10): {self.energy_level}\n Feeling... {self.chosen_feeling}"
 
 
-
 class DayEntry:
     """ The blueprint for what an entry should look like. Essentially just groups the 
     different options together and adds the date"""
 
-    def __init__(self, logged_at, med_object, emotion) -> None:
+    def __init__(self, logged_at, med_object, emotion_object) -> None:
         """Error handles and initializes variables"""
         # Type Check
         if type(logged_at) != datetime:
@@ -104,7 +103,7 @@ class DayEntry:
         # Initializing
         self.logged_at = logged_at
         self.med_object = med_object
-        self.emotion = emotion
+        self.emotion_object = emotion_object
 
     def __repr__(self) -> str:
         """Returns a developer-facing version of the Entry"""
