@@ -56,7 +56,7 @@ class DayEntry:
     """ The blueprint for what an entry should look like. Essentially just groups the 
     different options together and adds the date"""
 
-    def __init__(self, logged_at, med_object) -> None:
+    def __init__(self, logged_at, med_object, emotion) -> None:
         """Error handles and initializes variables"""
         # Type Check
         if type(logged_at) != datetime:
@@ -67,10 +67,11 @@ class DayEntry:
         # Initializing
         self.logged_at = logged_at
         self.med_object = med_object
+        self.emotion = emotion
 
     def __repr__(self) -> str:
         """Returns a developer-facing version of the Entry"""
-        return f"DayEntry({self.logged_at!r}, {self.med_object!r})"
+        return f"DayEntry({self.logged_at!r}, {self.med_object!r}, )"
 
     def __str__(self) -> str:
         """Returns a readable summary of the Entry."""
