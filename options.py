@@ -1,7 +1,12 @@
 # options.py a file that holds the different things a user can pick. All of the different 
 # options in a chest
 
-# Nested dictionary using Russell's Circumplex
+
+# Imports
+from models import Medication
+
+
+# Nested dictionary inspired by Russell's Circumplex Model
 EMOTIONS = {
     "Pleasant, High Energy": {
         "ecstatic": "happiness thats hard to contain",
@@ -9,45 +14,46 @@ EMOTIONS = {
         "loved":"feeling immense care from others"},
 
     "Unpleasant, High Energy": {
-        "annoyed": "",
-        "furious":"",
-        "frustrated":"",
-        "stressed":"",
-        "nervous":""},
+        "annoyed": "slightly peeved",
+        "furious":"so angry that you can't focus",
+        "frustrated":"seeling as though there an obstacle that you can't hurdle",
+        "stressed":"overwhelm of emotions",
+        "nervous":"scared or excited about something"},
 
     "Unpleasant, Low Energy": {
-        "depressed":"",
-        "lethargic":"",
-        "lonely":""},
+        "depressed":"feeling helpless",
+        "lethargic":"physical tiredness",
+        "lonely":"lacking company"},
 
     "Pleasant, Low Energy": {
-        "content":"",
-        "glad":"",
-        "pleased":""}
+        "content":"satisfaction of the present moment",
+        "glad":"feeling joy with something particular or with life",
+        "pleased":"proud or satisfied about something"}
 
 }
+
 
 def choose_emotion(pleasantness_level: int, energy_level: int) -> str:
     """Returns a key that reference the inner dictionary of Emotions that the user will 
     be prompted to see
 
     >>> choose_emotion(1,1)
-    "Pleasant, High Energy"
+    'Unpleasant, Low Energy'
 
-    >>> choose_emotion(1,1)
-    "Pleasant, High Energy"
+    >>> choose_emotion(6,6)
+    'Pleasant, High Energy'
 
-    >>> choose_emotion(1,1)
-    "Pleasant, High Energy"
+    >>> choose_emotion(1,10)
+    'Unpleasant, High Energy'
 
-    >>> choose_emotion(1,1)
-    "Pleasant, High Energy"
+    >>> choose_emotion(10,1)
+    'Pleasant, Low Energy'
     
     Args:
         pleasantness_level (int): Integer between 1-10 of pleasant the user is feeling
         energy_level (int): Integer between 1-10 of much energy the user has
 
-    Return
+    Return:
         quadrant feeling (str): The quadrant of the russel circumplex model that the 
         user is feeling. These four quadrants are keys. This key will be used to show a
         user different feels that fall within that quadrant
@@ -68,8 +74,6 @@ def choose_emotion(pleasantness_level: int, energy_level: int) -> str:
             return "Unpleasant, Low Energy"
         else:
             return "Unpleasant, High Energy"
-
-    
 
 
 def medication_library():
