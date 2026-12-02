@@ -81,10 +81,10 @@ class Emotion:
 
     def __repr__(self) -> str:
         """Returns a developer-facing version of Emotion"""
-        return f"Emotion({self.pleasantness_level}, {self.energy_level}, {self.chosen_feeling})"
+        return f"Emotion({self.pleasantness_level!r}, {self.energy_level!r}, {self.chosen_feeling!r})"
 
     def __str__(self) -> str:
-        """Returns a readable summary of the Entry."""
+        """Returns a readable summary of the Emotion."""
         return f"Pleasantness Level (1-10): {self.pleasantness_level}\nEnergy Level (1-10): {self.energy_level}\n Feeling... {self.chosen_feeling}"
 
 
@@ -112,7 +112,7 @@ class DayEntry:
 
     def __str__(self) -> str:
         """Returns a readable summary of the Entry."""
-        return f"You took {self.med_object} on {self.logged_at} "
+        return f"You took {self.med_object} on {self.logged_at}"
         
 
 if __name__ == "__main__":
@@ -120,5 +120,7 @@ if __name__ == "__main__":
     dexamp5 = Medication( 'H', 5,'mg', 5)
     print(dexamp5)
 
-    testday = DayEntry(datetime.now(), dexamp5)
+    ex_emotion = Emotion(2,6,'annoyed')
+
+    testday = DayEntry(datetime.now(), dexamp5, ex_emotion)
     print(testday)
