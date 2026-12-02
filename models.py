@@ -57,9 +57,14 @@ class Emotion:
 
     def __init__(self, pleasantness_level: int, energy_level: int,chosen_feeling: str) -> None:
         # Type Checks
+        if not isinstance(self.pleasantness_level, int):
+            raise TypeError("Pleasantness level must be an integer.")
+        if not isinstance(self.energy_level, int):
+            raise TypeError("Energy level must be an integer.")
 
+        # Value Check
+        
         # Initialize
-
         self.pleasantness_level = pleasantness_level
         self.energy_level = energy_level
         self.chosen_feeling = chosen_feeling
