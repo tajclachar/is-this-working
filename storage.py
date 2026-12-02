@@ -25,12 +25,14 @@ def medication_library():
     
     Return: 
         A dictionary where the key is a the medication name (str), and the value is
-        the entire medication object (Medication)"""
+        the entire medication object (Medication)
+        """
 
     adderall_ir_5mg = Medication( name='Adderall IR', dose=5,dosage_unit='mg', times_per_day=2)
     vyvanse_10mg = Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)
 
     return {adderall_ir_5mg.name.lower():adderall_ir_5mg, vyvanse_10mg.name.lower():vyvanse_10mg}
+
 
 def med_names(med_dict: dict) -> list:
     """Return a list of medication names from the medication dictionary
@@ -59,21 +61,44 @@ def med_names(med_dict: dict) -> list:
 
 
 def entry_to_dict(entry):
+    """Return a a nested dictionary in which the key is the moment the entry was logged while 
+    the value is the object
+    
+    Example:
+        
 
-    """creating a dictionary for an entry so that it can be converted to a JSON string
-    dict: {date: object}"""
+    Args:
+        entry (Entry): A a singular "journal entry" object
 
+    Return:
+        A dictionary in which the key is the logged_at attribute of the entry object
+        and the value are the different components of the entry.
+    """
+
+    # Use istofrmat() since JSON's can't store datetime objects
     entry_key = entry.logged_at.isoformat(timespec="seconds")
-    entry_value = {"medication": entry.entry_med, "dose": entry.dose, "dosage_unit":entry.dosage_unit}
 
+    # Convert medication object into a dictionary since JSONs can store dictionaries but
+    # they can't store my raw Medication object.
+    entry_value = {"medication": entry.med_object.name, "dose": entry.med_object.dose, "dosage_unit":entry.med_object.dosage_unit}
+
+    # Return the dictionary
     return {entry_key:entry_value}
 
+
 def load_entries() -> dict:
-    """Loads the entries.json file and if if it doesn't exist, it creates an empty dictionary
-    that can used to create the json in save_entries
-    
+    """Return every saved entry from a JSON file. If the file doesn't exist, the file
+    creates an empty dictionary. 
+
+    Args:
+        None: 
+
+    Return:
+        A nested dictionary where the objet itself is a dictionary that contains key value pairs which come from entry_to_dict.
+        This means that each of the nested dictionaries has the same structure which is the date
+        as the key and the object converted to a dictionary as the value
     """
-    # First check if a file even exists
+    # Check if the file exists, if so, load it (make the entire json fil a dictionary.), otherwise
     try:
         with open(file=JOURNAL, mode='r') as file:
             data = json.load(file)
@@ -81,8 +106,18 @@ def load_entries() -> dict:
         data = {}
     return data
 
+
 def save_entries(entry_dict):
-    """Saves a single entry (in the form of a dictionary) to a json file (entries.json)"""
+    """Saves a single entry (in the form of a dictionary) to a json file (entries.json)
+    
+    Args:
+        None
+        
+    Return:
+        None. The function writes an entry (dict) to the json dictionary thus, updating 
+        the json dict, and then writing the json dict to a json file. A print message is 
+        displayed denoting that the json file was updated.
+    """
 
     # Load the existing dictionary of information
     data = load_entries()
