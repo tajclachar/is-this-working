@@ -17,8 +17,7 @@ def medication_library():
 
     Example:
         >>> medication_library()
-        {'adderall ir': Medication( name='Adderall IR', dose=5,dosage_unit='mg', times_per_day=2),
-        'vyvanse': Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)}
+        {'adderall ir': Medication('Adderall IR', 5, 'mg', 2), 'vyvanse': Medication('Vyvanse', 10, 'mg', 1)}
     
     Args: 
         None
@@ -38,9 +37,7 @@ def med_names(med_dict: dict) -> list:
     """Return a list of medication names from the medication dictionary
 
     Example:
-        >>> dict_ex = {'adderall ir': Medication( name='Adderall IR', dose=5,dosage_unit='mg', times_per_day=2),
-                ...'vyvanse': Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)}}
-        >>> med_names(dict_ex)
+        >>> med_names(medication_library())
         ['Adderall IR', 'Vyvanse']
 
     Args:
@@ -80,7 +77,7 @@ def entry_to_dict(entry):
 
     # Convert medication object into a dictionary since JSONs can store dictionaries but
     # they can't store my raw Medication object.
-    entry_value = {"medication": entry.med_object.name, "dose": entry.med_object.dose, "dosage_unit":entry.med_object.dosage_unit}
+    entry_value = {"medication": entry.med_object.name, "dose": entry.med_object.dose, "dosage_unit":entry.med_object.dosage_unit, "times_per_day": entry.med_object.times_per_day}
 
     # Return the dictionary
     return {entry_key:entry_value}
@@ -111,7 +108,7 @@ def save_entries(entry_dict):
     """Saves a single entry (in the form of a dictionary) to a json file (entries.json)
     
     Args:
-        None
+        entry_dict (dict): A singular DayEntry object that is in the form of a dictionary. This comes from entry_to_dict which converts a DayEntry object to a dictionary
         
     Return:
         None. The function writes an entry (dict) to the json dictionary thus, updating 
@@ -137,7 +134,7 @@ if __name__ == "__main__":
     dexamp5 = Medication( 'H', 5,'mg', 5)
     print(dexamp5)
 
-    testday = DayEntry(datetime.now(), 'Adderall IR')
+    testday = DayEntry(datetime.now(), dexamp5)
     print(testday)
 
 

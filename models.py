@@ -62,7 +62,7 @@ class DayEntry:
         if type(logged_at) != datetime:
             raise TypeError("Date inputted in the wrong format. Should be of type date.")
         if not isinstance(med_object, Medication):
-            raise TypeError("Medication entered in the wrong format. Should be str.")
+            raise TypeError("Medication entered in the wrong format. Should be of type Medication.")
 
         # Initializing
         self.logged_at = logged_at
@@ -82,5 +82,5 @@ if __name__ == "__main__":
     dexamp5 = Medication( 'H', 5,'mg', 5)
     print(dexamp5)
 
-    testday = DayEntry(datetime.now(), 'Adderall IR')
+    testday = DayEntry(datetime.now(), dexamp5)
     print(testday)
