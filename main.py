@@ -41,7 +41,7 @@ def main():
     # pleasantness level, energy level, qudrsnt_name, and chosen emotion
 
     # Construct an Entry Object from the users input (the date, and the medication they chose)
-    single_entry = DayEntry(datetime.now(), med_dict[user_med_choice], emotion_object)
+    single_entry = DayEntry(datetime.now().astimezone(), med_dict[user_med_choice], emotion_object)
     print(single_entry)
 
     # Save the entries

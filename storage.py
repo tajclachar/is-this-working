@@ -50,32 +50,42 @@ def entry_to_dict(entry: DayEntry) -> dict:
     return {entry_key:entry_value}
 
 
-def load_entries() -> dict:
-    """Return every saved entry from a JSON file. If the file doesn't exist, the file
-    creates an empty dictionary. 
+def load_entries() -> list:
+    """Return every saved entry from a JSON Lines file as a list. If the file doesn't 
+    exist, an empty file is returned
 
     Args:
         None: 
 
     Return:
-        A nested dictionary where the objet itself is a dictionary that contains key value pairs which come from entry_to_dict.
-        This means that each of the nested dictionaries has the same structure which is the date
-        as the key and the object converted to a dictionary as the value
+        A list of dictionaries where each dictionary is a saved entry to the journal. 
+        dictionaries come from entry_to_dict.
     """
+
+    # create an empty list for the json list
+    entry_list = []
+
+
     # Check if the file exists, if so, load it (make the entire json fil a dictionary.), otherwise
     try:
         with open(file=JOURNAL, mode='r') as file:
-            data = json.load(file)
+            for line in file:
+                # Ignore blank lines
+                if line.strip():
+                    # Convert each line in the json to a a dictionary and append it to the list
+                    single_entry = json.loads(line)
+                    entry_list.append(single_entry)
     except FileNotFoundError:
-        data = {}
-    return data
+        pass
+
+    return entry_list
 
 
-def save_entries(entry_dict):
+def save_entries(entry):
     """Saves a single entry (in the form of a dictionary) to a json file (entries.json)
     
     Args:
-        entry_dict (dict): A singular DayEntry object that is in the form of a dictionary. This comes from entry_to_dict which converts a DayEntry object to a dictionary
+        entry_dict (Entry): A singular DayEntry object
         
     Return:
         None. The function writes an entry (dict) to the json dictionary thus, updating 
@@ -83,17 +93,15 @@ def save_entries(entry_dict):
         displayed denoting that the json file was updated.
     """
 
-    # Load the existing dictionary of information
-    data = load_entries()
+    # Convert the entry object into a dictionary    
+    new_entry = entry_to_dict(entry)
 
-    # Regardless if the file exists or doesn't, update the dictionary with the new entry
-    data.update(entry_to_dict(entry_dict))
-
-    # Write the newly update dictionary into the file
-    with open(file=JOURNAL, mode='w') as file:
+    # Append the new entry to the file
+    with open(file=JOURNAL, mode='a') as file:
         # Dump converts a dictionary to a JSON string
-        json.dump(data, file, indent=2)
-        print(f"\n\nJSON file '{JOURNAL}' has been updated!")
+        file.write(json.dumps(new_entry) + "\n")
+    
+    print(f"\n\nJSON file '{JOURNAL}' has been updated!")
 
 
 if __name__ == "__main__":
@@ -103,7 +111,7 @@ if __name__ == "__main__":
 
     ex_emotion = Emotion(2,6,'annoyed')
 
-    testday = DayEntry(datetime.now(), dexamp5, ex_emotion)
+    testday = DayEntry(datetime.now().astimezone, dexamp5, ex_emotion)
     print(testday)
 
 
