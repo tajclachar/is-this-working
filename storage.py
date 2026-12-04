@@ -4,7 +4,7 @@
 import json
 from datetime import datetime
 from models import DayEntry, Medication, Emotion
-from options import choose_quadrant
+from emotions import choose_quadrant
 
 
 JOURNAL = "entries.json"
@@ -12,7 +12,6 @@ JOURNAL = "entries.json"
 
 # Write the file and have it take in a JSON.
 # Use the json module and use the dump method (converts dictionary to JSON string)
-
 
 def entry_to_dict(entry: DayEntry) -> dict:
     """Return a a nested dictionary in which the key is the moment the entry was logged while 

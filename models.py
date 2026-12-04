@@ -2,7 +2,7 @@
 # Classes that are contained in this project
 
 from datetime import datetime
-from options import EMOTIONS, choose_quadrant
+from emotions import EMOTIONS, choose_quadrant
 
 class Medication():
     """The blueprint of what a medication should look like"""
