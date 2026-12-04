@@ -29,7 +29,11 @@ def main():
         return
 
     # User chooses Russel Circumplex Emotion Model Quadrant
-    user_pleasantnes_level =
+    user_pleasantness_level = int("How pleasant are you feeling on a scale of 1-10? \n> ").strip
+    user_energy_level = input("How much energy do you have on a scale of 1-10? \n> ")
+
+    # Show the emotions that the user can choose from in the quadrant they fall in
+    choose_quadrant(user_pleasantness_level, user_energy_level)
 
     # Emotion Pbject
     # pleasantness level, energy level, qudrsnt_name, and chosen emotion

@@ -1,0 +1,24 @@
+# Prompts.py - Functions that take an input from the user and also handle errors.
+
+def int_in_range(prompt, lower_bound=1, upper_bound=10):
+    """Return a integer value between and including the upper lower bounds of an input
+    
+    Examples:
+        >>> exname("Hi Hello")
+    A"""
+
+    # Using a while True loop to that the user is prompted until they correctly input.
+    while True:
+        user_number_input = (input(prompt)).strip()
+        total_bounds = range(lower_bound, upper_bound + 1)
+
+        try:
+            clean_integer_input = int(user_number_input)
+        except ValueError:
+            print(f"{user_number_input} must be an integer! Try again")
+            continue
+
+        if clean_integer_input not in total_bounds:
+            raise ValueError(f"Please only input a number that is from {lower_bound} - {upper_bound}")
+        else:
+            return clean_integer_input
