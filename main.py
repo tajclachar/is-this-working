@@ -2,7 +2,7 @@
 # Taj Clachar
 
 from datetime import datetime
-from models import DayEntry, Medication
+from models import DayEntry, Emotion
 from storage import save_entries, load_entries
 from options import medication_library, med_names, choose_quadrant, EMOTIONS
 from prompts import int_in_range, choice_in_dictionary
@@ -34,7 +34,7 @@ def main():
     user_emotion_choice = choice_in_dictionary(f"Which of these feelings do you resonate most with right now? \n{", ".join(EMOTIONS[user_quadrant])}", EMOTIONS[user_quadrant])
 
     # Build the Medication Object
-    emotion_object = (user_pleasantness_level, user_energy_level, user_emotion_choice)
+    emotion_object = Emotion(user_pleasantness_level, user_energy_level, user_emotion_choice)
 
     # Emotion Object
     # pleasantness level, energy level, qudrsnt_name, and chosen emotion
