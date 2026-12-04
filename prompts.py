@@ -25,3 +25,26 @@ def int_in_range(prompt, lower_bound=1, upper_bound=10):
             raise ValueError(f"Please only input a number that is from {lower_bound} - {upper_bound}")
         else:
             return clean_integer_input
+
+def choice_in_dictionary(prompt: str, options: dict) -> str:
+    """Returns an a clean version of the users option
+    
+    Args: 
+        prompt (str): a string asking the user a question
+        options (dict): a dictionary containing different options for the user to choose from
+
+    Returns:
+        str: the user's pick
+        """
+
+    while True:
+        raw_user_input = (input(prompt)).strip()
+        if raw_user_input not in options.keys():
+            raise ValueError("Please select an options from the selection of choices")
+        else:
+            return raw_user_input
+        
+
+if __name__ == "__main__":
+    ex_dict = {}
+    test_p = ""

@@ -80,6 +80,11 @@ def choose_emotion(emotion_quadrant: str):
 
     print(EMOTIONS[emotion_quadrant])
 
+    chosen_emotion = input("Which if the emotions are you feeling?").strip()
+
+    try:
+        if chosen_emotion
+
 
 def medication_library():
     """Return a dictionary of in which the key is the medication name, and the value is 
@@ -125,3 +130,7 @@ def med_names(med_dict: dict) -> list:
         name_list.append(med_name)
 
     return name_list
+
+
+if __name__ == '__main__':
+    # choose_emotion
