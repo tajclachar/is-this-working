@@ -75,16 +75,6 @@ def choose_quadrant(pleasantness_level: int, energy_level: int) -> str:
         else:
             return "Unpleasant, High Energy"
 
-def choose_emotion(emotion_quadrant: str):
-    """Returns options from dictionary"""
-
-    print(EMOTIONS[emotion_quadrant])
-
-    chosen_emotion = input("Which if the emotions are you feeling?").strip()
-
-    try:
-        if chosen_emotion
-
 
 def medication_library():
     """Return a dictionary of in which the key is the medication name, and the value is 
