@@ -113,7 +113,7 @@ if __name__ == "__main__":
 
     ex_emotion = Emotion(2,6,'annoyed')
 
-    testday = DayEntry(datetime.now().astimezone, dexamp5, ex_emotion)
+    testday = DayEntry(datetime.now().astimezone(), dexamp5, ex_emotion)
     print(testday)
 
 

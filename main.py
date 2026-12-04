@@ -32,7 +32,7 @@ def main():
 
     # Show the emotions that the user can choose from in the quadrant they fall in
     user_quadrant = choose_quadrant(user_pleasantness_level, user_energy_level)
-    user_emotion_choice = choice_in_dictionary(f"Which of these feelings do you resonate most with right now? \n{", ".join(EMOTIONS[user_quadrant])}\n", EMOTIONS[user_quadrant])
+    user_emotion_choice = choice_in_dictionary(f"Which of these feelings do you resonate most with right now? \n>{", ".join(EMOTIONS[user_quadrant])}\n", EMOTIONS[user_quadrant])
 
     # Build the Medication Object
     emotion_object = Emotion(user_pleasantness_level, user_energy_level, user_emotion_choice)
