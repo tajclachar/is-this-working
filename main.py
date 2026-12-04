@@ -5,7 +5,7 @@ from datetime import datetime
 from models import DayEntry
 from storage import save_entries, load_entries
 from options import medication_library, med_names, choose_quadrant, EMOTIONS
-from prompts import int_in_range
+from prompts import int_in_range, choice_in_dictionary
 
 def main():
 
@@ -22,21 +22,16 @@ def main():
     # Create a list of the different medication names
     med_names_list = med_names(med_dict)
 
-    # Prompt user to choose a medication. If the user doesn't pick a medication in the 
-    # list, break the loop
-    user_med_choice = (input(f"Hello user!\nPlease choose from the following list of medications:\n{", ".join(med_names_list)}\n> ")).strip().lower()
-    if user_med_choice not in med_dict:
-        print("Please type a medication thats in the provided list")
-        return
+    # Prompt user to choose a medication. 
+    user_med_choice = choice_in_dictionary(f"Please choose from the following list of medications:\n{", ".join(med_names_list)}\n> ", med_dict)
 
     # User chooses Russel Circumplex Emotion Model Quadrant
     user_pleasantness_level = int_in_range("How pleasant are you feeling on a scale of 1-10? \n> ")
     user_energy_level = int_in_range("How much energy do you have on a scale of 1-10? \n> ")
 
     # Show the emotions that the user can choose from in the quadrant they fall in
-    choose_quadrant(user_pleasantness_level, user_energy_level)
+    user_quadrant = choose_quadrant(user_pleasantness_level, user_energy_level)
 
-    print("Choose from the following")
 
     # Emotion Pbject
     # pleasantness level, energy level, qudrsnt_name, and chosen emotion

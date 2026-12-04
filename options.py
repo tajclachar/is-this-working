@@ -66,7 +66,7 @@ def choose_quadrant(pleasantness_level: int, energy_level: int) -> str:
         if energy_level >= 6:
             return "Pleasant, High Energy"
         else:
-            return "Pleasant Low Energy"
+            return "Pleasant, Low Energy"
         # For the cases where pleasantness is 5 or lower, check to see if energy level is lower than or equal to 5,
         # if so, return key for sad quadrant, otherwise, return key for angry quadrant
     else: 
@@ -124,3 +124,4 @@ def med_names(med_dict: dict) -> list:
 
 if __name__ == '__main__':
     # choose_emotion
+    pass
