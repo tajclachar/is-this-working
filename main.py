@@ -45,7 +45,7 @@ def main():
     print(single_entry)
 
     # Save the entries
-    save_entries(single_entry)
+    save_entries(f"\n\n Here is you're journal entry report! {single_entry}")
 
 
 if __name__ == '__main__':
