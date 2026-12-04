@@ -85,7 +85,7 @@ class Emotion:
 
     def __str__(self) -> str:
         """Returns a readable summary of the Emotion."""
-        return f"Pleasantness Level (1-10): {self.pleasantness_level}\nEnergy Level (1-10): {self.energy_level}\n Feeling... {self.chosen_feeling}"
+        return f"Pleasantness Level (1-10): {self.pleasantness_level}\nEnergy Level (1-10): {self.energy_level}\nFeeling... {(self.chosen_feeling).capitalize()}"
 
 
 class DayEntry:
@@ -111,7 +111,7 @@ class DayEntry:
 
     def __str__(self) -> str:
         """Returns a readable summary of the Entry."""
-        return f"You took {self.med_object} on {self.logged_at}, and your emotion report is: \n {self.emotion_object}"
+        return f"You took...\n{self.med_object}\nDate: {self.logged_at}\nYou felt...\n{self.emotion_object}"
         
 
 if __name__ == "__main__":

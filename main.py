@@ -13,8 +13,8 @@ def main():
     """The actual function"""
 
     # Collect only the keys from the dictionary by using list()
-    all_entries = list(load_entries())
-    print(f"HEre are all entries {all_entries}")
+    # all_entries = list(load_entries())
+    # print(f"Here are all entries {all_entries}")
 
     # Load a dictionary of available medications to choose from
     med_dict = medication_library()

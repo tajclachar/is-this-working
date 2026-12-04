@@ -1,0 +1,16 @@
+{
+  "2026-12-04T16:08:18": {
+    "medication": {
+      "medication_name": "Adderall IR",
+      "dose": 5,
+      "dosage_unit": "mg",
+      "times_per_day": 2
+    },
+    "emotion": {
+      "pleasantness_level": 2,
+      "energy_level": 2,
+      "quadrant": "Unpleasant, Low Energy",
+      "chosen_feeling": "depressed"
+    }
+  }
+}

@@ -93,7 +93,7 @@ def save_entries(entry_dict):
     with open(file=JOURNAL, mode='w') as file:
         # Dump converts a dictionary to a JSON string
         json.dump(data, file, indent=2)
-        print(f"JSON file '{JOURNAL}' has been updated!")
+        print(f"\n\nJSON file '{JOURNAL}' has been updated!")
 
 
 if __name__ == "__main__":
