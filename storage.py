@@ -7,15 +7,15 @@ from models import DayEntry, Medication, Emotion
 from emotions import choose_quadrant
 
 
-JOURNAL = "entries.json"
+JOURNAL = "entries.jsonl"
 
 
 # Write the file and have it take in a JSON.
 # Use the json module and use the dump method (converts dictionary to JSON string)
 
 def entry_to_dict(entry: DayEntry) -> dict:
-    """Return a a nested dictionary in which the key is the moment the entry was logged while 
-    the value is the object
+    """Return a a nested dictionary in which the key is the moment the entry was logged 
+    while the value is the object
     
     Example:
         
@@ -24,16 +24,18 @@ def entry_to_dict(entry: DayEntry) -> dict:
         entry (DayEntry): A a singular "journal entry" object
 
     Return:
-        A dictionary in which the key is the logged_at attribute of the entry object
-        and the value are the different components of the entry.
+        A dictionary which has 3 keys, in which each value is a dictionary logged_at 
+        (when the entry was logged), medication (the a dictionary containing the 
+        medication object), emotion (a dictionary  containing the information in the 
+        emotion object )
     """
-
-    # Use istofrmat() since JSON's can't store datetime objects
-    entry_key = entry.logged_at.isoformat(timespec="seconds")
 
     # Convert medication object into a dictionary since JSONs can store dictionaries but
     # they can't store my raw Medication object.
-    entry_value =  {"medication": 
+    formatted_entry =  {
+                    "logged_at": entry.logged_at.isoformat(timespec="seconds"),
+        
+                    "medication": 
                         {"medication_name": entry.med_object.name, 
                         "dose": entry.med_object.dose, 
                         "dosage_unit":entry.med_object.dosage_unit, 
@@ -47,7 +49,7 @@ def entry_to_dict(entry: DayEntry) -> dict:
                      }
 
     # Return the dictionary
-    return {entry_key:entry_value}
+    return formatted_entry
 
 
 def load_entries() -> list:
