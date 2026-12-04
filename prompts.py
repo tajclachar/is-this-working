@@ -12,12 +12,15 @@ def int_in_range(prompt, lower_bound=1, upper_bound=10):
         user_number_input = (input(prompt)).strip()
         total_bounds = range(lower_bound, upper_bound + 1)
 
+        # Check if the string input from the user can be converted to an int, if not,
+        # prompt the user again.
         try:
             clean_integer_input = int(user_number_input)
         except ValueError:
             print(f"{user_number_input} must be an integer! Try again")
             continue
 
+        # If the the cleaned_integer isn't within the range, inform the user of the error
         if clean_integer_input not in total_bounds:
             raise ValueError(f"Please only input a number that is from {lower_bound} - {upper_bound}")
         else:
