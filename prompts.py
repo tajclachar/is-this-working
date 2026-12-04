@@ -4,7 +4,7 @@ def int_in_range(prompt, lower_bound=1, upper_bound=10):
     """Return a integer value between and including the upper lower bounds of an input
     
     Examples:
-        >>> exname("Hi Hello")
+        >>> int_in_range("Hi Hello")
     A"""
 
     # Using a while True loop to that the user is prompted until they correctly input.
