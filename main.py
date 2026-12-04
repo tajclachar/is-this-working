@@ -36,7 +36,7 @@ def main():
     # Build the Medication Object
     emotion_object = (user_pleasantness_level, user_energy_level, user_emotion_choice)
 
-    # Emotion Pbject
+    # Emotion Object
     # pleasantness level, energy level, qudrsnt_name, and chosen emotion
 
     # Construct an Entry Object from the users input (the date, and the medication they chose)
