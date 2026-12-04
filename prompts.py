@@ -22,7 +22,7 @@ def int_in_range(prompt, lower_bound=1, upper_bound=10):
 
         # If the the cleaned_integer isn't within the range, inform the user of the error
         if clean_integer_input not in total_bounds:
-            raise ValueError(f"Please only input a number that is from {lower_bound} - {upper_bound}")
+            print(f"Please only input a number that is from {lower_bound} - {upper_bound}")
         else:
             return clean_integer_input
 
@@ -38,9 +38,9 @@ def choice_in_dictionary(prompt: str, options: dict) -> str:
         """
 
     while True:
-        raw_user_input = (input(prompt)).strip()
-        if raw_user_input not in options.keys():
-            raise ValueError("Please select an options from the selection of choices")
+        raw_user_input = (input(prompt)).strip().lower()
+        if raw_user_input not in options:
+            print("Please select an options from the selection of choices")
         else:
             return raw_user_input
         
