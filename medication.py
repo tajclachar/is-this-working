@@ -22,7 +22,8 @@ def medication_library():
     adderall_ir_5mg = Medication( name='Adderall IR', dose=5,dosage_unit='mg', times_per_day=2)
     vyvanse_10mg = Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)
 
-    return {adderall_ir_5mg.name.lower():adderall_ir_5mg, vyvanse_10mg.name.lower():vyvanse_10mg}
+    return {adderall_ir_5mg.name.lower():adderall_ir_5mg, 
+            vyvanse_10mg.name.lower():vyvanse_10mg}
 
 
 def med_names(med_dict: dict) -> list:

@@ -18,10 +18,16 @@ def main():
 
     # Load a dictionary of available medications to choose from
     med_dict = medication_library()
+
+    # Add an option 
+
     # print(f"Here is the Med dict {med_dict}")
 
     # Create a list of the different medication names
     med_names_list = med_names(med_dict)
+
+    # Add an option for a medicaiton to not be taken.
+    med_dict["none"] = None
 
     # Prompt user to choose a medication. 
     user_med_choice = choice_in_dictionary(f"Please choose from the following list of medications:\n{", ".join(med_names_list)}\n> ", med_dict)

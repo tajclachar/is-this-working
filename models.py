@@ -97,7 +97,7 @@ class DayEntry:
         # Type Check
         if type(logged_at) != datetime:
             raise TypeError("Date inputted in the wrong format. Should be of type date.")
-        if not isinstance(med_object, Medication):
+        if not isinstance(med_object, Medication) or not isinstance(med_object, None):
             raise TypeError("Medication entered in the wrong format. Should be of type Medication.")
 
         # Initializing
