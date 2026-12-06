@@ -32,21 +32,32 @@ def entry_to_dict(entry: DayEntry) -> dict:
 
     # Convert medication object into a dictionary since JSONs can store dictionaries but
     # they can't store my raw Medication object.
-    formatted_entry =  {
-                    "logged_at": entry.logged_at.isoformat(timespec="seconds"),
-        
-                    "medication": 
-                        {"medication_name": entry.med_object.name, 
-                        "dose": entry.med_object.dose, 
-                        "dosage_unit":entry.med_object.dosage_unit, 
-                        "times_per_day": entry.med_object.times_per_day},
 
-                    "emotion":
-                        {"pleasantness_level": entry.emotion_object.pleasantness_level,
-                         "energy_level": entry.emotion_object.energy_level,
-                         "quadrant": choose_quadrant(entry.emotion_object.pleasantness_level, entry.emotion_object.energy_level),
-                         "chosen_feeling": entry.emotion_object.chosen_feeling}
-                     }
+    # Assign none values if the user decides not to log a medication.
+    if entry.med_object is None:
+        medication_info = {
+            "medication_name": None, 
+            "dose": None, 
+            "dosage_unit": None, 
+            "times_per_day": None}
+    else:
+        medication_info = {
+            "medication_name": entry.med_object.name, 
+            "dose": entry.med_object.dose, 
+            "dosage_unit":entry.med_object.dosage_unit, 
+            "times_per_day": entry.med_object.times_per_day}
+
+    emotion_info = {
+            "pleasantness_level": entry.emotion_object.pleasantness_level,
+            "energy_level": entry.emotion_object.energy_level,
+            "quadrant": choose_quadrant(entry.emotion_object.pleasantness_level, entry.emotion_object.energy_level),
+            "chosen_feeling": entry.emotion_object.chosen_feeling}
+
+    # Final formatted entry
+    formatted_entry = {
+                    "logged_at": entry.logged_at.isoformat(timespec="seconds"),
+                    "medication": medication_info,
+                    "emotion": emotion_info}
 
     # Return the dictionary
     return formatted_entry
