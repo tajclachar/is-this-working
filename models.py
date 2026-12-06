@@ -111,7 +111,10 @@ class DayEntry:
 
     def __str__(self) -> str:
         """Returns a readable summary of the Entry."""
-        return f"You took...\n{self.med_object}\nDate: {self.logged_at}\nYou felt...\n{self.emotion_object}"
+        if self.med_object == None:
+            return f"\nDate: {self.logged_at}\nYou felt...\n{self.emotion_object}"
+        else:
+            return f"You took...\n{self.med_object}\nDate: {self.logged_at}\nYou felt...\n{self.emotion_object}"
         
 
 if __name__ == "__main__":
