@@ -32,17 +32,14 @@ def main():
 
     # Show the emotions that the user can choose from in the quadrant they fall in
     user_quadrant = choose_quadrant(user_pleasantness_level, user_energy_level)
-    user_emotion_choice = choice_in_dictionary(f"Which of these feelings do you resonate most with right now? \n>{", ".join(EMOTIONS[user_quadrant])}\n", EMOTIONS[user_quadrant])
+    user_emotion_choice = choice_in_dictionary(f"Which of these feelings do you resonate most with right now? \n{", ".join(EMOTIONS[user_quadrant])}\n> ", EMOTIONS[user_quadrant])
 
     # Build the Medication Object
     emotion_object = Emotion(user_pleasantness_level, user_energy_level, user_emotion_choice)
 
-    # Emotion Object
-    # pleasantness level, energy level, qudrsnt_name, and chosen emotion
-
     # Construct an Entry Object from the users input (the date, and the medication they chose)
     single_entry = DayEntry(datetime.now().astimezone(), med_dict[user_med_choice], emotion_object)
-    print(f"\n\n Here is you're journal entry report! \n{single_entry}")
+    print(f"\n\nHere is you're journal entry report! \n{single_entry}")
 
     # Save the entries
     save_entries(single_entry)
