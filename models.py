@@ -97,7 +97,7 @@ class DayEntry:
         # Type Check
         if type(logged_at) != datetime:
             raise TypeError("Date inputted in the wrong format. Should be of type date.")
-        if not isinstance(med_object, Medication) and not None:
+        if med_object is not None and not isinstance(med_object, Medication):
             raise TypeError("Medication entered in the wrong format. Should be of type Medication or None")
 
         # Initializing
@@ -111,7 +111,7 @@ class DayEntry:
 
     def __str__(self) -> str:
         """Returns a readable summary of the Entry."""
-        if self.med_object == None:
+        if self.med_object is None:
             return f"\nDate: {self.logged_at}\nYou felt...\n{self.emotion_object}"
         else:
             return f"You took...\n{self.med_object}\nDate: {self.logged_at}\nYou felt...\n{self.emotion_object}"

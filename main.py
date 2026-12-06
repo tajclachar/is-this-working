@@ -26,11 +26,11 @@ def main():
     # Create a list of the different medication names
     med_names_list = med_names(med_dict)
 
-    # Add an option for a medicaiton to not be taken.
+    # Add an option for a medication to not be taken.
     med_dict["none"] = None
 
     # Prompt user to choose a medication. 
-    user_med_choice = choice_in_dictionary(f"Please choose from the following list of medications:\n{", ".join(med_names_list)}\n> ", med_dict)
+    user_med_choice = choice_in_dictionary(f"Please choose from the following list of medications:\n{", ".join(med_names_list)}, None\n> ", med_dict)
 
     # User chooses Russel Circumplex Emotion Model Quadrant
     user_pleasantness_level = int_in_range("How pleasant are you feeling on a scale of 1-10? \n> ")
