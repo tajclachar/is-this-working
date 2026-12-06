@@ -45,7 +45,7 @@ def main():
 
     # Construct an Entry Object from the users input (the date, and the medication they chose)
     single_entry = DayEntry(datetime.now().astimezone(), med_dict[user_med_choice], emotion_object)
-    print(f"\n\nHere is you're journal entry report! \n{single_entry}")
+    print(f"\n\nHere is your journal entry report! \n{single_entry}")
 
     # Save the entries
     save_entries(single_entry)
