@@ -2,11 +2,20 @@
 
 from datetime import datetime
 import pytest
-from models import Medication, Emotion
+from models import Medication, Emotion, DayEntry
 from emotions import EMOTIONS, choose_quadrant
 
+# Samples to use for testing
 TESTING_DATE = datetime(2026, 12,1,9, 30)
 
+def make_emotion():
+    """Return a valid Emotion for building DayEntry objects."""
+    return Emotion(10, 10, "ecstatic")
+
+
+def make_medication():
+    """Return a valid Medication for building DayEntry objects."""
+    return Medication("Adderall IR", 5, "mg", 1)
 
 # --
 # Medication Tests
@@ -79,3 +88,24 @@ def test_pleasantness_type():
     with pytest.raises(TypeError):
         Emotion('10', 10, "ecstatic")
 
+# --
+# DayEntry Tests
+# --
+
+def test_day_entry_with_medication():
+    med = make_medication()
+    entry = DayEntry(TESTING_DATE, med, make_emotion())
+    assert entry.logged_at == TESTING_DATE
+    assert entry.med_object is med
+
+def test_day_entry_no_medication():
+    entry = DayEntry(TESTING_DATE, None, make_emotion())
+    assert entry.med_object is None
+
+def test_day_entry_medication_object_type():
+    with pytest.raises(TypeError):
+        DayEntry(TESTING_DATE, "Vyvanse", make_emotion())
+
+def test_day_entry_str_without_medication():
+    entry = DayEntry(TESTING_DATE, None, make_emotion())
+    assert "Medication:" not in str(entry)
