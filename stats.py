@@ -1,3 +1,55 @@
+"""stats.py - Journal entry analysis"""
+
+from storage import load_entries
+
+
+# Essentially, everything here will use load_entries() and work with that data that is provided
+#ex. 
+# 
+# [
+#   {'logged_at': '2026-12-06T14:44:18-05:00', 
+#    'medication': {'medication_name': 'Adderall IR', 'dose': 5, 'dosage_unit': 'mg', 'times_per_day': 2}, 
+#    'emotion': {'pleasantness_level': 10, 'energy_level': 8, 'quadrant': 'Pleasant, High Energy', 'chosen_feeling': 'loved'}}, 
+# 
+#   {'logged_at': '2026-12-06T14:44:27-05:00', 
+#    'medication': {'medication_name': None, 'dose': None, 'dosage_unit': None, 'times_per_day': None}, 
+#    'emotion': {'pleasantness_level': 1, 'energy_level': 5, 'quadrant': 'Unpleasant, Low Energy', 'chosen_feeling': 'lonely'}}
+#   ]
+
+
+def average_level(entries: list, level_name: str) -> float | None:
+    """Find the average pleasantness or energy level across the user entire journal
+    
+    Args:
+        entries (list): A list which contains each entry as a dictionary
+        level_name (str): the level we are averaging, pleasantness or energy
+
+    Returns:
+        float: The average across the entire journal
+    
+    """
+
+    # Set a the sum to 0 which will add as it parses the list
+    sum_of_level = 0
+
+    # The number of entries
+    if len(entries) == 0:
+        return None
+    else: 
+        entry_count = len(entries)
+
+    # Index into entry by 'emotion' as the key and then the second key is the level_name
+    for entry in entries:
+        sum_of_level += entry['emotion'][level_name]
+    average_across_journal = round((sum_of_level / entry_count), 2)
+
+    return average_across_journal
+
+
+if __name__ == "__main__":
+    # print(load_entries())
+    print(average_level(load_entries(), 'energy_level'))
+
 # Stats.py - A file that holds all of the calculations that will be used to craft a report from the entries
 
 
@@ -22,14 +74,6 @@
 
 
 
-
-
-
-
-
-
-
-
 # --
 
 # def last_entry(full_entry_list: list) -> None:
@@ -45,4 +89,3 @@
 #     """Returns the number of entries the user has completed"""
 
 #     pass
-
