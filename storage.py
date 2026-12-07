@@ -132,4 +132,3 @@ if __name__ == "__main__":
     print(test_entry)
 
     save_entries(testday)
-
