@@ -71,3 +71,11 @@ def test_emotion_feeling_from_wrong_quadrant():
     with pytest.raises(ValueError):
         Emotion(1, 1, "ecstatic")
 
+def test_emotion_feeling_does_not_exist():
+    with pytest.raises(ValueError):
+        Emotion(10, 10, "superb")
+
+def test_pleasantness_type():
+    with pytest.raises(TypeError):
+        Emotion('10', 10, "ecstatic")
+
