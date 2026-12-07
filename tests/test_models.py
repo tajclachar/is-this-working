@@ -2,7 +2,8 @@
 
 from datetime import datetime
 import pytest
-from models import Medication
+from models import Medication, Emotion
+from emotions import EMOTIONS, choose_quadrant
 
 TESTING_DATE = datetime(2026, 12,1,9, 30)
 
@@ -10,7 +11,7 @@ TESTING_DATE = datetime(2026, 12,1,9, 30)
 # --
 # Medication Tests
 # --
-def test_medication_stores_attributes():
+def test_medication_attributes():
     med = Medication("Vyvanse", 10, "mg", 1)
     assert med.name == "Vyvanse"
     assert med.dose == 10
@@ -44,3 +45,10 @@ def test_medication_taken_zero_times_per_day():
 # --
 # Emotion Tests
 # --
+
+def test_emotion_attributes():
+    emotion = Emotion(10, 10, "ecstatic")
+    assert emotion.pleasantness_level == 10
+    assert emotion.energy_level == 10
+    assert emotion.chosen_feeling == "ecstatic"
+
