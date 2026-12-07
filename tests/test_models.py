@@ -91,7 +91,6 @@ def test_pleasantness_type():
 # --
 # DayEntry Tests
 # --
-
 def test_day_entry_with_medication():
     med = make_medication()
     entry = DayEntry(TESTING_DATE, med, make_emotion())

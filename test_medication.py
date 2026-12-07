@@ -1,0 +1,11 @@
+"""test_mediation.py - Tests for medication.py"""
+
+from medication import med_names, medication_library
+
+def test_medication__library_keys_are_lowercase():
+    key_list = ["adderall ir", "vyvanse"]
+    assert list(medication_library().keys()) == key_list
+
+def test_med_names_keep_capitalization():
+    med_name_list = ["Adderall IR", "Vyvanse"]
+    assert med_names(medication_library()) == med_name_list
