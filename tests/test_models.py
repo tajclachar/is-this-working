@@ -33,6 +33,14 @@ def test_medication_dose_of_zero():
     with pytest.raises(ValueError):
         Medication("Vyvanse", 0, "mg", 1)
 
+def test_medication_unit_not_available():
+    with pytest.raises(ValueError):
+        Medication("Vyvanse", 10, "lbs", 1)
+
+def test_medication_taken_zero_times_per_day():
+    with pytest.raises(ValueError):
+        Medication("Adderall IR", 5, "mg", 0)
+
 # --
 # Emotion Tests
 # --
