@@ -1,0 +1,38 @@
+""" test_models.py - testing for the classes, Medication, Emotion, and DayEntry"""
+
+from datetime import datetime
+import pytest
+from models import Medication
+
+TESTING_DATE = datetime(2026, 12,1,9, 30)
+
+
+# --
+# Medication Tests
+# --
+def test_medication_stores_attributes():
+    med = Medication("Vyvanse", 10, "mg", 1)
+    assert med.name == "Vyvanse"
+    assert med.dose == 10
+    assert med.dosage_unit == "mg"
+    assert med.times_per_day == 1
+
+def test_medication_float_dose():
+    med = Medication("Vyvanse", 2.5, "mg", 1)
+    assert med.dose == 2.5
+
+def test_medication_name_strip_and_capitalization():
+    med = Medication("      Adderall IR", 5, "mg", 2)
+    assert med.name == "Adderall IR"
+
+def test_medication_dose_not_a_number():
+    with pytest.raises(TypeError):
+        Medication("Vyvanse", "10", "mg", 1)
+
+def test_medication_dose_of_zero():
+    with pytest.raises(ValueError):
+        Medication("Vyvanse", 0, "mg", 1)
+
+# --
+# Emotion Tests
+# --
