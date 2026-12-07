@@ -45,10 +45,29 @@ def test_medication_taken_zero_times_per_day():
 # --
 # Emotion Tests
 # --
-
 def test_emotion_attributes():
     emotion = Emotion(10, 10, "ecstatic")
     assert emotion.pleasantness_level == 10
     assert emotion.energy_level == 10
     assert emotion.chosen_feeling == "ecstatic"
+
+def test_emotion_pleasantness_level_too_low():
+    with pytest.raises(ValueError):
+        Emotion(0, 10, "ecstatic")
+
+def test_emotion_pleasantness_level_too_high():
+    with pytest.raises(ValueError):
+        Emotion(11, 10, "nervous")
+
+def test_emotion_energy_level_too_high():
+    with pytest.raises(ValueError):
+        Emotion(10, 11, "ecstatic")
+
+def test_emotion_energy_level_too_low():
+    with pytest.raises(ValueError):
+        Emotion(10, 0, "nervous")
+
+def test_emotion_feeling_from_wrong_quadrant():
+    with pytest.raises(ValueError):
+        Emotion(1, 1, "ecstatic")
 
