@@ -45,7 +45,38 @@ def average_level(entries: list, level_name: str) -> float | None:
 
     return average_across_journal
 
+def entries_by_medication(entries: list) -> dict:
+    """Create a dictionary that groups the entries by medication including None
 
+    Args:
+        entries (list): A list of entry dictionaries from load_entries()
+
+    Returns:
+        dict: A nested dictionary where the inner key is a medication where each value
+        is 
+    """
+
+    # Create na empty dictionary
+    groups = {}
+
+    # Extract the medication name from the entries
+    for entry in entries:
+        med_name = entry["medication"]["medication_name"]
+
+        # Check if the medication name is in the dictionary, if not, add it
+        if med_name not in groups:
+            groups[med_name] = []
+
+        # index into the medication dictionary in the groups dictionary and add the entries
+        # that correspond to it
+        groups[med_name].append(entry)
+
+    # Return the grouped dictionary
+    return groups
+
+def report():
+    """A visual report of the findings for the user's journal entry data"""
+    pass
 
 if __name__ == "__main__":
     # print(load_entries())
