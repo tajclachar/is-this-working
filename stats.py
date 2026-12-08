@@ -46,6 +46,7 @@ def average_level(entries: list, level_name: str) -> float | None:
     return average_across_journal
 
 
+
 if __name__ == "__main__":
     # print(load_entries())
     print(average_level(load_entries(), 'energy_level'))
