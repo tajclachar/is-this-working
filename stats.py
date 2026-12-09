@@ -75,7 +75,15 @@ def entries_by_medication(entries: list) -> dict:
     return groups
 
 def report(entries: list) -> str:
-    """A visual report of the findings for the user's journal entry data"""
+    """A visual report of the findings for the user's journal entry data
+    
+    Args:
+        entries (list): a list of dictionaries which come from load_entries()
+
+    Returns:
+        str: An aesthetic version of the findings
+    
+    """
 
     # First check if there are even any entries, if there aren't return that there aren't any
     if len(entries) == 0:
