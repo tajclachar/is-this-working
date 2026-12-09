@@ -1,5 +1,6 @@
-# options.py a file that holds the different things a user can pick. All of the different 
-# options in a chest
+"""medication.py - Holds the specific functions related to the medication class"""
+
+
 # Imports
 from models import Medication
 

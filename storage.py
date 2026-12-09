@@ -1,5 +1,4 @@
-# storage.py
-# Copies lists to and from a file.
+"""storage.py - contains the functions for converting, saving, and loading entries"""
 
 import json
 from datetime import datetime
@@ -9,9 +8,6 @@ from emotions import choose_quadrant
 
 JOURNAL = "entries.jsonl"
 
-
-# Write the file and have it take in a JSON.
-# Use the json module and use the dump method (converts dictionary to JSON string)
 
 def entry_to_dict(entry: DayEntry) -> dict:
     """Return a a nested dictionary in which the key is the moment the entry was logged 
@@ -121,14 +117,11 @@ if __name__ == "__main__":
     # Personal tests
     dexamp5 = Medication( 'H', 5,'mg', 5)
     print(dexamp5)
-
     ex_emotion = Emotion(2,6,'annoyed')
-
     testday = DayEntry(datetime.now().astimezone(), dexamp5, ex_emotion)
     print(testday)
 
 
     test_entry = entry_to_dict(testday)
     print(test_entry)
-
     save_entries(testday)

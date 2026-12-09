@@ -1,6 +1,4 @@
-# Name: Taj Clachar
-# Classes that are contained in this project
-
+"""models.py - Holds each of the different classes"""
 from datetime import datetime
 from emotions import EMOTIONS, choose_quadrant
 

@@ -1,4 +1,4 @@
-# emotions.py - Functions and data related specifically to the emotion Class
+""" emotions.py - Functions and data related specifically to the emotion Class """
 
 # Nested dictionary inspired by Russell's Circumplex Model
 EMOTIONS = {

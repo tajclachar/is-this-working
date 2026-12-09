@@ -1,4 +1,4 @@
-# Prompts.py - Functions that take an input from the user and also handle errors.
+"""prompts.py - functions that take an input from the user and also handle errors."""
 
 def int_in_range(prompt, lower_bound=1, upper_bound=10):
     """Return a integer value between and including the upper lower bounds of an input"""

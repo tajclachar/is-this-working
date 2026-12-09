@@ -20,9 +20,6 @@ def main():
     # Load a dictionary of available medications to choose from
     med_dict = medication_library()
 
-    # Add an option 
-
-    # print(f"Here is the Med dict {med_dict}")
 
     # Create a list of the different medication names
     med_names_list = med_names(med_dict)
