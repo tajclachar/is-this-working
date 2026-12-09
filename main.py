@@ -50,6 +50,9 @@ def main():
     # Save the entries
     save_entries(single_entry)
 
+    # Print the report
+    print("\n" + report(load_entries()))
+
 
 if __name__ == '__main__':
     # all_entries = list(load_entries())

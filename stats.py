@@ -74,25 +74,40 @@ def entries_by_medication(entries: list) -> dict:
     # Return the grouped dictionary
     return groups
 
-def report():
+def report(entries: list) -> str:
     """A visual report of the findings for the user's journal entry data"""
 
-    # Load in all the entries as a list of dictionaries
-    all_entries = load_entries()
+    # First check if there are even any entries, if there aren't return that there aren't any
+    if len(entries) == 0:
+        return "You haven't made any entries yet. Once you've made your first entry I will have stats for you!"
 
-    # Load the grouped dictionaries
-    grouped_entry_dict = entries_by_medication(all_entries)
+    # Provide findings for the top 
+    report_list = [
+        "===== Wind Down Report =====",
+        f"Total check-ins: {len(entries)}",
+        "",
+        "Overall",
+        f"  Pleasantness: {average_level(entries, 'pleasantness_level')}",
+        f"  Energy:       {average_level(entries, 'energy_level')}",
+        "",
+        "By medication",
+    ]
 
-    # Medication specific dictionaries
-    adderall_entries = grouped_entry_dict["Adderall IR"]
-    vyvanse_entries = grouped_entry_dict["Vyvanse"]
+    # Get the findings for each medication specifically. 
+    for med_name, med_entries in entries_by_medication(entries).items():
+        if med_name is None:
+            med_name = "No medication"
+        else:
+            pleasantness = average_level(med_entries, "pleasantness_level")
+            energy = average_level(med_entries, "energy_level")
 
+            # Add these findings to the "list" above which is the report format
+            report_list.append(f"  {med_name} ({len(med_entries)} check-ins)")
+            report_list.append(f"    Pleasantness: {pleasantness}   Energy: {energy}")
 
-    all_entries_pleasantness_avg = average_level(all_entries, "pleasantness_level")
-    all_entries_energy_avg = average_level(all_entries, "pleasantness_level")
+    final_report = "\n".join(report_list)
 
-    average_level(all_entries, "average_level")
-
+    return final_report
 
 if __name__ == "__main__":
     # print(load_entries())
