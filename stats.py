@@ -97,13 +97,12 @@ def report(entries: list) -> str:
     for med_name, med_entries in entries_by_medication(entries).items():
         if med_name is None:
             med_name = "No medication"
-        else:
-            pleasantness = average_level(med_entries, "pleasantness_level")
-            energy = average_level(med_entries, "energy_level")
+        pleasantness = average_level(med_entries, "pleasantness_level")
+        energy = average_level(med_entries, "energy_level")
 
-            # Add these findings to the "list" above which is the report format
-            report_list.append(f"  {med_name} ({len(med_entries)} check-ins)")
-            report_list.append(f"    Pleasantness: {pleasantness}   Energy: {energy}")
+        # Add these findings to the "list" above which is the report format
+        report_list.append(f"  {med_name} ({len(med_entries)} check-ins)")
+        report_list.append(f"    Pleasantness: {pleasantness}   Energy: {energy}")
 
     final_report = "\n".join(report_list)
 
