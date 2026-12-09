@@ -19,7 +19,7 @@ def entry_to_dict(entry: DayEntry) -> dict:
     Args:
         entry (DayEntry): A a singular "journal entry" object
 
-    Return:
+    Returns:
         A dictionary which has 3 keys, in which each value is a dictionary logged_at 
         (when the entry was logged), medication (the a dictionary containing the 
         medication object), emotion (a dictionary  containing the information in the 
@@ -66,7 +66,7 @@ def load_entries() -> list:
     Args:
         None: 
 
-    Return:
+    Returns:
         A list of dictionaries where each dictionary is a saved entry to the journal. 
         dictionaries come from entry_to_dict.
     """
@@ -96,7 +96,7 @@ def save_entries(entry):
     Args:
         entry_dict (Entry): A singular DayEntry object
         
-    Return:
+    Returns:
         None. The function writes an entry (dict) to the json dictionary thus, updating 
         the json dict, and then writing the json dict to a json file. A print message is 
         displayed denoting that the json file was updated.

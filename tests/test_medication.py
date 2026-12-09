@@ -1,4 +1,4 @@
-"""test_mediation.py - Tests for medication.py"""
+"""test_medication.py - Tests for medication.py"""
 
 from medication import med_names, medication_library
 

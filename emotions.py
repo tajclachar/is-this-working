@@ -3,14 +3,14 @@
 # Nested dictionary inspired by Russell's Circumplex Model
 EMOTIONS = {
     "Pleasant, High Energy": {
-        "ecstatic": "happiness thats hard to contain",
+        "ecstatic": "happiness that's hard to contain",
         "optimistic":"excited for what the future holds",
         "loved":"feeling immense care from others"},
 
     "Unpleasant, High Energy": {
         "annoyed": "slightly peeved",
         "furious":"so angry that you can't focus",
-        "frustrated":"seeling as though there an obstacle that you can't hurdle",
+        "frustrated":"feeling as though there an obstacle that you can't hurdle",
         "stressed":"overwhelm of emotions",
         "nervous":"scared or excited about something"},
 
@@ -47,7 +47,7 @@ def choose_quadrant(pleasantness_level: int, energy_level: int) -> str:
         pleasantness_level (int): Integer between 1-10 of pleasant the user is feeling
         energy_level (int): Integer between 1-10 of much energy the user has
 
-    Return:
+    Returns:
         quadrant feeling (str): The quadrant of the russel circumplex model that the 
         user is feeling. These four quadrants are keys. This key will be used to show a
         user different feels that fall within that quadrant

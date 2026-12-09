@@ -15,7 +15,7 @@ def medication_library():
     Args: 
         None
     
-    Return: 
+    Returns: 
         A dictionary where the key is a the medication name (str), and the value is
         the entire medication object (Medication)
         """
@@ -38,7 +38,7 @@ def med_names(med_dict: dict) -> list:
         med_dict (dict): Dictionary in which the key is the medication name (lowered) 
         and the value is the Medication object which contains the name without formatting.
     
-    Return:
+    Returns:
         name_list (list) = A list of uf the unformatted medication names. 
     """
 

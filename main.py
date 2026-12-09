@@ -1,5 +1,5 @@
-# Wind Down: a nighly check-in command-line tool
-# Taj Clachar
+"""# Wind Down: a nighly check-in command-line tool
+# Taj Clachar"""
 
 from datetime import datetime
 from models import DayEntry, Emotion
@@ -11,11 +11,8 @@ from stats import report
 
 def main():
 
-    """The actual function"""
-
-    # Collect only the keys from the dictionary by using list()
-    # all_entries = list(load_entries())
-    # print(f"Here are all entries {all_entries}")
+    """Prompts the user and records information that is added to a journal, saving the 
+    results and displaying the findings."""
 
     # Load a dictionary of available medications to choose from
     med_dict = medication_library()
