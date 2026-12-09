@@ -7,6 +7,7 @@ from storage import save_entries, load_entries
 from medication import medication_library, med_names
 from prompts import int_in_range, choice_in_dictionary
 from emotions import EMOTIONS, choose_quadrant
+from stats import report
 
 def main():
 
