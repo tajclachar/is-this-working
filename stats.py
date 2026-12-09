@@ -76,7 +76,23 @@ def entries_by_medication(entries: list) -> dict:
 
 def report():
     """A visual report of the findings for the user's journal entry data"""
-    pass
+
+    # Load in all the entries as a list of dictionaries
+    all_entries = load_entries()
+
+    # Load the grouped dictionaries
+    grouped_entry_dict = entries_by_medication(all_entries)
+
+    # Medication specific dictionaries
+    adderall_entries = grouped_entry_dict["Adderall IR"]
+    vyvanse_entries = grouped_entry_dict["Vyvanse"]
+
+
+    all_entries_pleasantness_avg = average_level(all_entries, "pleasantness_level")
+    all_entries_energy_avg = average_level(all_entries, "pleasantness_level")
+
+    average_level(all_entries, "average_level")
+
 
 if __name__ == "__main__":
     # print(load_entries())
