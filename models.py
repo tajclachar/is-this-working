@@ -145,7 +145,9 @@ if __name__ == "__main__":
     dexamp5 = Medication('H', 5, 'mg', 5)
     print(dexamp5)
 
-    ex_emotion = Emotion(2, 6, 'annoyed')
+    ex_emotion = Emotion(2, 6, 
+                         'annoyed')
 
-    testday = DayEntry(datetime.now().astimezone(), dexamp5, ex_emotion)
+    testday = DayEntry(datetime.now().astimezone(), 
+                       dexamp5, ex_emotion)
     print(testday)
