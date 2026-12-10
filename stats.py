@@ -31,6 +31,7 @@ def average_level(entries: list, level_name: str) -> float | None:
 
     return average_across_journal
 
+
 def entries_by_medication(entries: list) -> dict:
     """Create a dictionary that groups the entries by medication including None
 
@@ -43,7 +44,7 @@ def entries_by_medication(entries: list) -> dict:
         medication have the key None.
     """
 
-    # Create na empty dictionary
+    # Create an empty dictionary
     groups = {}
 
     # Extract the medication name from the entries
@@ -60,6 +61,7 @@ def entries_by_medication(entries: list) -> dict:
 
     # Return the grouped dictionary
     return groups
+
 
 def report(entries: list) -> str:
     """A visual report of the findings for the user's journal entry data
@@ -78,7 +80,7 @@ def report(entries: list) -> str:
 
     # Provide findings for the top 
     report_list = [
-        "===== Wind Down Report =====",
+        "===== Is This Working? Report =====",
         f"Total check-ins: {len(entries)}",
         "",
         "Overall",
@@ -103,6 +105,6 @@ def report(entries: list) -> str:
 
     return final_report
 
+
 if __name__ == "__main__":
-    # print(load_entries())
     print(report(load_entries()))
