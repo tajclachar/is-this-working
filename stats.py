@@ -4,14 +4,16 @@ from storage import load_entries
 
 
 def average_level(entries: list, level_name: str) -> float | None:
-    """Find the average pleasantness or energy level across the user entire journal
+    """Find the average pleasantness or energy level across the user entire 
+    journal
 
     Args:
         entries (list): A list which contains each entry as a dictionary
         level_name (str): the level we are averaging, pleasantness or energy
 
     Returns:
-        float | None: Either a float that is the average across the journal or None if
+        float | None: Either a float that is the average across the journal or
+          None if
         there aren't any entries available.
 
     """
@@ -25,24 +27,27 @@ def average_level(entries: list, level_name: str) -> float | None:
     else:
         entry_count = len(entries)
 
-    # Index into entry by 'emotion' as the key and then the second key is the level_name
+    # Index into entry by 'emotion' as the key and then the second key is 
+    # the level_name
     for entry in entries:
         sum_of_level += entry['emotion'][level_name]
-    average_across_journal = round((sum_of_level / entry_count), 2)
+    average_across_journal = round((sum_of_level / entry_count), 
+                                   2)
 
     return average_across_journal
 
 
 def entries_by_medication(entries: list) -> dict:
-    """Create a dictionary that groups the entries by medication including None
+    """Create a dictionary that groups the entries by medication including 
+    None
 
     Args:
         entries (list): A list of entry dictionaries from load_entries()
 
     Returns:
-        dict: A dictionary where the inner key is a medication where each value
-        is a list of the entries associated with that medication. Days with no
-        medication have the key None.
+        dict: A dictionary where the inner key is a medication where each 
+        value is a list of the entries associated with that medication. Days 
+        with no medication have the key None.
     """
 
     # Create an empty dictionary
@@ -56,8 +61,8 @@ def entries_by_medication(entries: list) -> dict:
         if med_name not in groups:
             groups[med_name] = []
 
-        # index into the medication dictionary in the groups dictionary and add the entries
-        # that correspond to it
+        # index into the medication dictionary in the groups dictionary and 
+        # add the entries that correspond to it
         groups[med_name].append(entry)
 
     # Return the grouped dictionary
@@ -75,9 +80,12 @@ def report(entries: list) -> str:
 
     """
 
-    # First check if there are even any entries, if there aren't return that there aren't any
+    # First check if there are even any entries, if there aren't return that 
+    # there aren't any
     if len(entries) == 0:
-        return "You haven't made any entries yet. Once you've made your first entry I will have stats for you!"
+        return ("You haven't made any entries yet. Once you've made your "
+                "first entry I will have stats for you!")
+                
 
     # Provide findings for the top
     report_list = [
@@ -85,8 +93,10 @@ def report(entries: list) -> str:
         f"Total check-ins: {len(entries)}",
         "",
         "Overall",
-        f"  Pleasantness: {average_level(entries, 'pleasantness_level')}",
-        f"  Energy:       {average_level(entries, 'energy_level')}",
+        f"  Pleasantness: {average_level(
+            entries, 'pleasantness_level')}",
+        f"  Energy:       {average_level(
+            entries, 'energy_level')}",
         "",
         "By medication",
     ]
