@@ -6,7 +6,7 @@ def int_in_range(prompt, lower_bound=1, upper_bound=10):
     """Return a integer value between and including the upper lower bounds of 
     an input"""
 
-    # Using a while True loop to that the user is prompted until they 
+    # Using a while True loop to that the user is prompted until they
     # correctly input.
     while True:
         user_number_input = (input(prompt)).strip()
@@ -21,7 +21,7 @@ def int_in_range(prompt, lower_bound=1, upper_bound=10):
             print(f"{user_number_input} must be an integer! Try again")
             continue
 
-        # If the the cleaned_integer isn't within the range, inform the user 
+        # If the the cleaned_integer isn't within the range, inform the user
         # of the error
         if clean_integer_input not in total_bounds:
             print(

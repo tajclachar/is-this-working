@@ -39,7 +39,7 @@ def main():
     user_energy_level = int_in_range(
         "How much energy do you have on a scale of 1-10? \n> ")
 
-    # Show the emotions that the user can choose from in the quadrant they 
+    # Show the emotions that the user can choose from in the quadrant they
     # fall in
     user_quadrant = choose_quadrant(
         user_pleasantness_level,
@@ -58,7 +58,7 @@ def main():
                              user_energy_level,
                              user_emotion_choice)
 
-    # Construct an Entry Object from the users input (the date, and the 
+    # Construct an Entry Object from the users input (the date, and the
     # medication they chose)
     single_entry = DayEntry(datetime.now().astimezone(),
                             med_dict[user_med_choice],

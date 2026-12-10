@@ -33,7 +33,7 @@ class Medication():
             raise ValueError("Dose must be greater than 0")
         if dosage_unit not in self.ALLOWED_DOSAGE_UNITS:
             raise ValueError(
-                "Incorrect dosage unit inputted, please choose from the " \
+                "Incorrect dosage unit inputted, please choose from the "
                 f"following: {self.ALLOWED_DOSAGE_UNITS}")
         if times_per_day < 1:
             raise ValueError("The TPD (Times per Day) must be at least 1")
@@ -43,7 +43,6 @@ class Medication():
         self.dosage_unit = dosage_unit
         self.times_per_day = times_per_day
 
-
     def __repr__(self) -> str:
         """Returns a developer-facing version of the medication."""
         return (
@@ -51,19 +50,18 @@ class Medication():
             f"{self.dose!r}, {self.dosage_unit!r}, "
             f"{self.times_per_day!r})")
 
-
     def __str__(self) -> str:
         """Returns a readable summary of the medication."""
         return (
             f"Medication: {self.name}\nDosage: "
             f"{self.dose} {self.dosage_unit}\nTimes taken per day:"
-            f"{self.times_per_day}" )
+            f"{self.times_per_day}")
 
 
 class Emotion:
     """The blueprint for how an emotion should look"""
 
-    def __init__(self, pleasantness_level: int, energy_level: int, 
+    def __init__(self, pleasantness_level: int, energy_level: int,
                  chosen_feeling: str) -> None:
         # Type Checks
         if not isinstance(pleasantness_level, int):
@@ -78,7 +76,7 @@ class Emotion:
             raise ValueError("Please only input a value 1-10")
         if energy_level > 10 or energy_level < 1:
             raise ValueError("Please only input a value 1-10")
-        if chosen_feeling not in EMOTIONS[choose_quadrant(pleasantness_level, 
+        if chosen_feeling not in EMOTIONS[choose_quadrant(pleasantness_level,
                                                           energy_level)]:
             raise ValueError("Please choose a feeling thats from the list")
 
@@ -87,20 +85,18 @@ class Emotion:
         self.energy_level = energy_level
         self.chosen_feeling = chosen_feeling
 
-
     def __repr__(self) -> str:
         """Returns a developer-facing version of Emotion"""
         return (
             f"Emotion({self.pleasantness_level!r}, {self.energy_level!r}, "
             f"{self.chosen_feeling!r})")
 
-
     def __str__(self) -> str:
         """Returns a readable summary of the Emotion."""
         return (f"Pleasantness Level (1-10): {self.pleasantness_level}\n"
                 f"Energy Level (1-10): {self.energy_level}\n"
                 f"Feeling... {(self.chosen_feeling).capitalize()}"
-        )
+                )
 
 
 class DayEntry:
@@ -113,10 +109,10 @@ class DayEntry:
         if type(logged_at) != datetime:
             raise TypeError(
                 "Date inputted in the wrong format. Should be of type date.")
-        if med_object is not None and not isinstance(med_object, 
-                                                Medication):
-            raise TypeError("Medication entered in the wrong format. " \
-            "Should be of type Medication or None")
+        if med_object is not None and not isinstance(med_object,
+                                                     Medication):
+            raise TypeError("Medication entered in the wrong format. "
+                            "Should be of type Medication or None")
 
         # Initializing
         self.logged_at = logged_at
@@ -127,7 +123,6 @@ class DayEntry:
         """Returns a developer-facing version of the Entry"""
         return (f"DayEntry({self.logged_at!r}, "
                 f"{self.med_object!r}, {self.emotion_object})")
-    
 
     def __str__(self) -> str:
         """Returns a readable summary of the Entry."""
@@ -145,9 +140,9 @@ if __name__ == "__main__":
     dexamp5 = Medication('H', 5, 'mg', 5)
     print(dexamp5)
 
-    ex_emotion = Emotion(2, 6, 
+    ex_emotion = Emotion(2, 6,
                          'annoyed')
 
-    testday = DayEntry(datetime.now().astimezone(), 
+    testday = DayEntry(datetime.now().astimezone(),
                        dexamp5, ex_emotion)
     print(testday)

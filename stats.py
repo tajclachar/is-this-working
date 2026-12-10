@@ -27,11 +27,11 @@ def average_level(entries: list, level_name: str) -> float | None:
     else:
         entry_count = len(entries)
 
-    # Index into entry by 'emotion' as the key and then the second key is 
+    # Index into entry by 'emotion' as the key and then the second key is
     # the level_name
     for entry in entries:
         sum_of_level += entry['emotion'][level_name]
-    average_across_journal = round((sum_of_level / entry_count), 
+    average_across_journal = round((sum_of_level / entry_count),
                                    2)
 
     return average_across_journal
@@ -61,7 +61,7 @@ def entries_by_medication(entries: list) -> dict:
         if med_name not in groups:
             groups[med_name] = []
 
-        # index into the medication dictionary in the groups dictionary and 
+        # index into the medication dictionary in the groups dictionary and
         # add the entries that correspond to it
         groups[med_name].append(entry)
 
@@ -80,12 +80,11 @@ def report(entries: list) -> str:
 
     """
 
-    # First check if there are even any entries, if there aren't return that 
+    # First check if there are even any entries, if there aren't return that
     # there aren't any
     if len(entries) == 0:
         return ("You haven't made any entries yet. Once you've made your "
                 "first entry I will have stats for you!")
-                
 
     # Provide findings for the top
     report_list = [

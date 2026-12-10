@@ -57,7 +57,7 @@ def choose_quadrant(pleasantness_level: int, energy_level: int) -> str:
 
     """
 
-    # First check the pleasantest level, if energy is also higher, than 6, 
+    # First check the pleasantest level, if energy is also higher, than 6,
     # returns the key for the happy quadrant,
     # else it returns the key for the relaxed quadrant.
     if pleasantness_level >= 6:
@@ -65,8 +65,8 @@ def choose_quadrant(pleasantness_level: int, energy_level: int) -> str:
             return "Pleasant, High Energy"
         else:
             return "Pleasant, Low Energy"
-        # For the cases where pleasantness is 5 or lower, check to see if 
-        # energy level is lower than or equal to 5, if so, return key for sad 
+        # For the cases where pleasantness is 5 or lower, check to see if
+        # energy level is lower than or equal to 5, if so, return key for sad
         # quadrant, otherwise, return key for angry quadrant
     else:
         if energy_level <= 5:

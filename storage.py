@@ -27,7 +27,7 @@ def entry_to_dict(entry: DayEntry) -> dict:
         the information in the emotion object )
     """
 
-    # Convert medication object into a dictionary since JSONs can store 
+    # Convert medication object into a dictionary since JSONs can store
     # dictionaries but they can't store my raw Medication object.
 
     # Assign none values if the user decides not to log a medication.
@@ -47,7 +47,7 @@ def entry_to_dict(entry: DayEntry) -> dict:
     emotion_info = {
         "pleasantness_level": entry.emotion_object.pleasantness_level,
         "energy_level": entry.emotion_object.energy_level,
-        "quadrant": choose_quadrant(entry.emotion_object.pleasantness_level, 
+        "quadrant": choose_quadrant(entry.emotion_object.pleasantness_level,
                                     entry.emotion_object.energy_level),
         "chosen_feeling": entry.emotion_object.chosen_feeling}
 
@@ -76,14 +76,14 @@ def load_entries() -> list:
     # create an empty list for the json list
     entry_list = []
 
-    # Check if the file exists, if so, load it (make the entire json fil a 
+    # Check if the file exists, if so, load it (make the entire json fil a
     # dictionary.), otherwise
     try:
         with open(file=JOURNAL, mode='r') as file:
             for line in file:
                 # Ignore blank lines
                 if line.strip():
-                    # Convert each line in the json to a a dictionary and 
+                    # Convert each line in the json to a a dictionary and
                     # append it to the list
                     single_entry = json.loads(line)
                     entry_list.append(single_entry)
