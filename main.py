@@ -47,13 +47,19 @@ def main():
         f"{', '.join(EMOTIONS[user_quadrant])}\n> "
         )
 
-    user_emotion_choice = choice_in_dictionary(feeling_prompt, EMOTIONS[user_quadrant])
+    user_emotion_choice = choice_in_dictionary(
+        feeling_prompt, EMOTIONS[user_quadrant])
 
     # Build the Medication Object
-    emotion_object = Emotion(user_pleasantness_level, user_energy_level, user_emotion_choice)
+    emotion_object = Emotion(user_pleasantness_level, 
+                             user_energy_level, 
+                             user_emotion_choice)
 
     # Construct an Entry Object from the users input (the date, and the medication they chose)
-    single_entry = DayEntry(datetime.now().astimezone(), med_dict[user_med_choice], emotion_object)
+    single_entry = DayEntry(datetime.now().astimezone(),
+                            med_dict[user_med_choice], 
+                            emotion_object)
+
     print(f"\n\nHere is your journal entry report! \n{single_entry}")
 
     # Save the entries
@@ -64,6 +70,4 @@ def main():
 
 
 if __name__ == '__main__':
-    # all_entries = list(load_entries())
-    # print(all_entries)
     main()
