@@ -10,18 +10,22 @@
 
 
 ## Description
-Program access journal entry taken information from users such as the medication they're taking and also how they're feeling doing so can tell someone how they're feeling and also be able to tie to the exact medication often times when people are put on different medications. They aren't actually tracking Zach how they feel when they end up going for their 30 day or biannual check up. They actually don't know what to tell their doctor about how what they were taking had an effect on them. This project is able to record both a promise user for how they're feeling as well as the medication that we're taking then end up tracking all that saving into a file on top of that it's able to load that data and actually make some inferences about how they were feeling on a scale of one to 10 in terms of pleasant and an energy.
 
-Whether you have ADHD, high blood pressure, or seasonal allergies might be taking meditatio to ease with symptoms. But regardless of the symptoms, how is the medication affecting your emotional state? Often times, a doctor will prescribe some medication and have a 30-day or 6-month check-in; The doctor asks how you've been feeling but your stuck wondering you could possible know exactly how you were feeling the last 30 days. I've been in this same exact spot and am building a solution.
+Whether you have ADHD, high blood pressure, or seasonal allergies might be taking meditatio to ease with symptoms. But regardless of the symptoms, how is the medication affecting your emotional state? Often times, a doctor will prescribe some medication and have a 30-day or 6-month check-in; The doctor asks how you've been feeling but your stuck wondering you could possible know exactly how you were feeling the last 30 days. And even if you do have an answer, you might give a super vague answer like "im fine" which doesn't help progress treatment. I've been in this same exact spot and am building a solution.
 
+Is This Working is a command line tool, built in Python. The program asks if you took a medication and which one specifically. In addition it asks how much energy and how pleasant the you are doing and then prompts you to choose a specific feeling. The program remembers each and every check-in you completed by saving it to a file so that you have a historical record. As for reporting, the program calculates your average mood on each medication against the days where no medication was taken. This allows you see if a medication is having a positive, negative, or neutral effect on your physical state.
 
 
 
 ## Key Features
-1. The project has the ability to grow. Because of the fact that I decided to use Chase on lines in the future, as I expand the project I'll be able to input into different type of things like sequel or pandas or data breaks because of its structure.
-2. Although the project more so focuses on how medication is affecting emotion and feeling, I also add an option where the user actually doesn't need to input that they took any medication so they actually can also just use it as a journal.
-3. The date is tied to each entry from a user bus were able to actually figure out when they were feeling this way in the future as I continue to add onto this project, I'll be able to do things such as figure out when they are feeling during certain days during certain quarters during certain days of the week, this is all being tracks that even have an actual understanding of how medication is affecting you
-4. The program forces the user to actually try to put a specific name to an emotion often times it could be easy to just say I'm feeling annoyed. I'm feeling bad but this the reason I asked you to give her values for feeling energy and pleasant so that I could put them inside of a quadrant and then ask for it to pick an emotion in that quadrant to be a little bit more specific than just saying something vague.
+
+
+**The importance of naming the feeling: ** Russell's Circumplex Model of Affect uses two different attributes to place you in four quadrants. These two attributes are pleasantness and energy. On the surface, this just places a person in four vague categories, but whats more important is the specific feelings and emotions inside of each quadrant. I wanted the user to have the freedom to pick their pleasantness and emotion on a scale of 1-10 but then after, the user is forced to choose a more specific emotion that they resonate with. Personally, I've always found putting a name to a feeling to be a great first step in confronting it. I want this exact experience for the user.
+
+**Are you feeling better or worse because of your medication? ** In creating the report, it was important to me to show a split of the findings by medication and also when the user didn't take any medication. Doing so makes this not just a journal, but an analytical comparison tool.
+
+1. The date is tied to each entry from a user bus were able to actually figure out when they were feeling this way in the future as I continue to add onto this project, I'll be able to do things such as figure out when they are feeling during certain days during certain quarters during certain days of the week, this is all being tracks that even have an actual understanding of how medication is affecting you
+2. The program forces the user to actually try to put a specific name to an emotion often times it could be easy to just say I'm feeling annoyed. I'm feeling bad but this the reason I asked you to give her values for feeling energy and pleasant so that I could put them inside of a quadrant and then ask for it to pick an emotion in that quadrant to be a little bit more specific than just saying something vague.
 
 
 ## Guide
