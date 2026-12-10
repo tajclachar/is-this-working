@@ -39,7 +39,7 @@ def entries_by_medication(entries: list) -> dict:
         entries (list): A list of entry dictionaries from load_entries()
 
     Returns:
-        dict: A nested dictionary where the inner key is a medication where each value
+        dict: A dictionary where the inner key is a medication where each value
         is a list of the entries associated with that medication. Days with no
         medication have the key None.
     """

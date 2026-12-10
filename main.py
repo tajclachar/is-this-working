@@ -11,7 +11,6 @@ from emotions import EMOTIONS, choose_quadrant
 from stats import report
 
 def main():
-
     """Runs a singular check-in asking about the medication a user is taking as well as
     their mood. Saves this entry and prints a report of the user's entire journal."""
 
@@ -25,14 +24,14 @@ def main():
     # Add an option for a medication to not be taken.
     med_dict["none"] = None
 
-    # Prompt user to choose a medication. 
+    # Prompt user to choose a medication.
     medication_prompt = (
         "Please choose from the following list of medications:\n"
         f"{', '.join(med_names_list)}, None\n> "
     )
     user_med_choice = choice_in_dictionary(medication_prompt, med_dict)
 
-    # User chooses Russel Circumplex Emotion Model Quadrant
+    # User chooses Russell Circumplex Emotion Model Quadrant
     user_pleasantness_level = int_in_range(
         "How pleasant are you feeling on a scale of 1-10? \n> ")
     user_energy_level = int_in_range(
@@ -51,13 +50,13 @@ def main():
         feeling_prompt, EMOTIONS[user_quadrant])
 
     # Build the Emotion Object
-    emotion_object = Emotion(user_pleasantness_level, 
-                             user_energy_level, 
+    emotion_object = Emotion(user_pleasantness_level,
+                             user_energy_level,
                              user_emotion_choice)
 
     # Construct an Entry Object from the users input (the date, and the medication they chose)
     single_entry = DayEntry(datetime.now().astimezone(),
-                            med_dict[user_med_choice], 
+                            med_dict[user_med_choice],
                             emotion_object)
 
     print(f"\n\nHere is your journal entry report! \n{single_entry}")
