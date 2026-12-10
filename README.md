@@ -20,12 +20,14 @@ Is This Working is a command line tool, built in Python. The program asks if you
 ## Key Features
 
 
-**The importance of naming the feeling: ** Russell's Circumplex Model of Affect uses two different attributes to place you in four quadrants. These two attributes are pleasantness and energy. On the surface, this just places a person in four vague categories, but whats more important is the specific feelings and emotions inside of each quadrant. I wanted the user to have the freedom to pick their pleasantness and emotion on a scale of 1-10 but then after, the user is forced to choose a more specific emotion that they resonate with. Personally, I've always found putting a name to a feeling to be a great first step in confronting it. I want this exact experience for the user.
+**The importance of naming the feeling:** Russell's Circumplex Model of Affect uses two different attributes to place you in four quadrants. These two attributes are pleasantness and energy. On the surface, this just places a person in four vague categories, but whats more important is the specific feelings and emotions inside of each quadrant. I wanted the user to have the freedom to pick their pleasantness and emotion on a scale of 1-10 but then after, the user is forced to choose a more specific emotion that they resonate with. Personally, I've always found putting a name to a feeling to be a great first step in confronting it. I want this exact experience for the user.
 
-**Are you feeling better or worse because of your medication? ** In creating the report, it was important to me to show a split of the findings by medication and also when the user didn't take any medication. Doing so makes this not just a journal, but an analytical comparison tool.
+**Are you feeling better or worse because of your medication?** In creating the report, it was important to me to show a split of the findings by medication and also when the user didn't take any medication. Doing so makes this not just a journal, but an analytical comparison tool.
 
-1. The date is tied to each entry from a user bus were able to actually figure out when they were feeling this way in the future as I continue to add onto this project, I'll be able to do things such as figure out when they are feeling during certain days during certain quarters during certain days of the week, this is all being tracks that even have an actual understanding of how medication is affecting you
-2. The program forces the user to actually try to put a specific name to an emotion often times it could be easy to just say I'm feeling annoyed. I'm feeling bad but this the reason I asked you to give her values for feeling energy and pleasant so that I could put them inside of a quadrant and then ask for it to pick an emotion in that quadrant to be a little bit more specific than just saying something vague.
+**How is it being saved** Each entry is saved as a line in a JSON file and nothing gets overwritten.  and the data can be passed using different tools like Pandas or SQL.
+
+**A program that can grow** Each of the entries has a timestamp attached to it thus, comparison by day, month, year, can be analyzed. In addition, by using JSON lines, the saved file can be used for a website, pandas, or SQL to name a few.  It was important for me to not export this data in a method that couldn't be used and expanded on. After trying a strict JSON file, I landed on JSON Lines which will help me continue to build this project and reach the "reach goals".
+
 
 
 ## Guide
