@@ -1,5 +1,6 @@
 """prompts.py - functions that take an input from the user and also handle errors."""
 
+
 def int_in_range(prompt, lower_bound=1, upper_bound=10):
     """Return a integer value between and including the upper lower bounds of an input"""
 
@@ -18,9 +19,11 @@ def int_in_range(prompt, lower_bound=1, upper_bound=10):
 
         # If the the cleaned_integer isn't within the range, inform the user of the error
         if clean_integer_input not in total_bounds:
-            print(f"Please only input a number that is from {lower_bound} - {upper_bound}")
+            print(
+                f"Please only input a number that is from {lower_bound} - {upper_bound}")
         else:
             return clean_integer_input
+
 
 def choice_in_dictionary(prompt: str, options: dict) -> str:
     """Returns an a clean version of the users option

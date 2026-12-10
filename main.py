@@ -18,7 +18,6 @@ def main():
     # Load a dictionary of available medications to choose from
     med_dict = medication_library()
 
-
     # Create a list of the different medication names
     med_names_list = med_names(med_dict)
 
@@ -45,7 +44,7 @@ def main():
     feeling_prompt = (
         "Which of these feelings do you resonate most with right now?\n"
         f"{', '.join(EMOTIONS[user_quadrant])}\n> "
-        )
+    )
 
     user_emotion_choice = choice_in_dictionary(
         feeling_prompt, EMOTIONS[user_quadrant])

@@ -7,8 +7,10 @@ from storage import entry_to_dict
 
 TESTING_DATE = datetime(2026, 9, 7, 9, 30)
 
+
 def test_entry_to_dict_with_medication():
-    entry = DayEntry(TESTING_DATE, Medication("Adderall IR", 5, "mg", 1), Emotion(10, 10, "ecstatic"))
+    entry = DayEntry(TESTING_DATE, Medication(
+        "Adderall IR", 5, "mg", 1), Emotion(10, 10, "ecstatic"))
     result = entry_to_dict(entry)
     assert result["logged_at"] == "2026-09-07T09:30:00"
     assert result["medication"]["medication_name"] == "Adderall IR"

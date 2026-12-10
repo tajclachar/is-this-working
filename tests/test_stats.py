@@ -14,6 +14,7 @@ EXAMPLE_ENTRY = [
 
 report_text = report(EXAMPLE_ENTRY)
 
+
 def test_average_level_empty_list():
     assert average_level([], 'energy_level') is None
 
@@ -38,6 +39,7 @@ def test_entries_by_medication_empty_list():
 
 def test_report_empty_journal():
     assert "haven't made any entries" in report([])
+
 
 def test_report_totals():
     assert "Total check-ins: 3" in report_text

@@ -6,7 +6,8 @@ from models import Medication, Emotion, DayEntry
 from emotions import EMOTIONS, choose_quadrant
 
 # Samples to use for testing
-TESTING_DATE = datetime(2026, 12,1,9, 30)
+TESTING_DATE = datetime(2026, 12, 1, 9, 30)
+
 
 def make_emotion():
     """Return a valid Emotion for building DayEntry objects."""
@@ -20,6 +21,8 @@ def make_medication():
 # --
 # Medication Tests
 # --
+
+
 def test_medication_attributes():
     med = Medication("Vyvanse", 10, "mg", 1)
     assert med.name == "Vyvanse"
@@ -27,9 +30,11 @@ def test_medication_attributes():
     assert med.dosage_unit == "mg"
     assert med.times_per_day == 1
 
+
 def test_medication_float_dose():
     med = Medication("Vyvanse", 2.5, "mg", 1)
     assert med.dose == 2.5
+
 
 def test_medication_name_strip_and_capitalization():
     med = Medication("      Adderall IR", 5, "mg", 2)
@@ -58,11 +63,14 @@ def test_medication_taken_zero_times_per_day():
 # --
 # Emotion Tests
 # --
+
+
 def test_emotion_attributes():
     emotion = Emotion(10, 10, "ecstatic")
     assert emotion.pleasantness_level == 10
     assert emotion.energy_level == 10
     assert emotion.chosen_feeling == "ecstatic"
+
 
 def test_emotion_pleasantness_level_too_low():
     with pytest.raises(ValueError):
@@ -101,6 +109,8 @@ def test_pleasantness_type():
 # --
 # DayEntry Tests
 # --
+
+
 def test_day_entry_with_medication():
     med = make_medication()
     entry = DayEntry(TESTING_DATE, med, make_emotion())

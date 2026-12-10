@@ -4,25 +4,25 @@
 EMOTIONS = {
     "Pleasant, High Energy": {
         "ecstatic": "happiness that's hard to contain",
-        "optimistic":"excited for what the future holds",
-        "loved":"feeling immense care from others"},
+        "optimistic": "excited for what the future holds",
+        "loved": "feeling immense care from others"},
 
     "Unpleasant, High Energy": {
         "annoyed": "slightly peeved",
-        "furious":"so angry that you can't focus",
-        "frustrated":"feeling as though there an obstacle that you can't hurdle",
-        "stressed":"overwhelm of emotions",
-        "nervous":"scared or excited about something"},
+        "furious": "so angry that you can't focus",
+        "frustrated": "feeling as though there an obstacle that you can't hurdle",
+        "stressed": "overwhelm of emotions",
+        "nervous": "scared or excited about something"},
 
     "Unpleasant, Low Energy": {
-        "depressed":"feeling helpless",
-        "lethargic":"physical tiredness",
-        "lonely":"lacking company"},
+        "depressed": "feeling helpless",
+        "lethargic": "physical tiredness",
+        "lonely": "lacking company"},
 
     "Pleasant, Low Energy": {
-        "content":"satisfaction of the present moment",
-        "glad":"feeling joy with something particular or with life",
-        "pleased":"proud or satisfied about something"}
+        "content": "satisfaction of the present moment",
+        "glad": "feeling joy with something particular or with life",
+        "pleased": "proud or satisfied about something"}
 
 }
 

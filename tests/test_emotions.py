@@ -26,8 +26,8 @@ def test_choose_quadrant_unpleasant_high():
 
 def test_key_in_emotions_dictionary():
     """Ensure that each quadrant works as a key for the EMOTIONS dictionary"""
-    for pleasant_level in range(1,11):
-        for energy_level in range(1,11):
+    for pleasant_level in range(1, 11):
+        for energy_level in range(1, 11):
             assert choose_quadrant(pleasant_level, energy_level) in EMOTIONS
 
 

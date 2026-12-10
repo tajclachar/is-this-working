@@ -2,6 +2,7 @@
 from datetime import datetime
 from emotions import EMOTIONS, choose_quadrant
 
+
 class Medication():
     """The blueprint of what a medication should look like"""
 
@@ -9,7 +10,6 @@ class Medication():
 
     def __init__(self, name, dose, dosage_unit, times_per_day) -> None:
         """Initializes, cleans and handles attribute errors in instantiating an object"""
-
 
         # Type Checks
         if type(name) != str:
@@ -31,16 +31,15 @@ class Medication():
         if dose <= 0:
             raise ValueError("Dose must be greater than 0")
         if dosage_unit not in self.ALLOWED_DOSAGE_UNITS:
-            raise ValueError(f"Incorrect dosage unit inputted, please choose from the following: {self.ALLOWED_DOSAGE_UNITS}")
+            raise ValueError(
+                f"Incorrect dosage unit inputted, please choose from the following: {self.ALLOWED_DOSAGE_UNITS}")
         if times_per_day < 1:
             raise ValueError("The TPD (Times per Day) must be at least 1")
-
 
         self.name = name
         self.dose = dose
         self.dosage_unit = dosage_unit
         self.times_per_day = times_per_day
-
 
     def __repr__(self) -> str:
         """Returns a developer-facing version of the medication."""
@@ -54,7 +53,7 @@ class Medication():
 class Emotion:
     """The blueprint for how an emotion should look"""
 
-    def __init__(self, pleasantness_level: int, energy_level: int,chosen_feeling: str) -> None:
+    def __init__(self, pleasantness_level: int, energy_level: int, chosen_feeling: str) -> None:
         # Type Checks
         if not isinstance(pleasantness_level, int):
             raise TypeError("Pleasantness level must be an integer.")
@@ -76,7 +75,6 @@ class Emotion:
         self.energy_level = energy_level
         self.chosen_feeling = chosen_feeling
 
-
     def __repr__(self) -> str:
         """Returns a developer-facing version of Emotion"""
         return f"Emotion({self.pleasantness_level!r}, {self.energy_level!r}, {self.chosen_feeling!r})"
@@ -94,9 +92,11 @@ class DayEntry:
         """Error handles and initializes variables"""
         # Type Check
         if type(logged_at) != datetime:
-            raise TypeError("Date inputted in the wrong format. Should be of type date.")
+            raise TypeError(
+                "Date inputted in the wrong format. Should be of type date.")
         if med_object is not None and not isinstance(med_object, Medication):
-            raise TypeError("Medication entered in the wrong format. Should be of type Medication or None")
+            raise TypeError(
+                "Medication entered in the wrong format. Should be of type Medication or None")
 
         # Initializing
         self.logged_at = logged_at
@@ -117,10 +117,10 @@ class DayEntry:
 
 if __name__ == "__main__":
     # Personal tests
-    dexamp5 = Medication( 'H', 5,'mg', 5)
+    dexamp5 = Medication('H', 5, 'mg', 5)
     print(dexamp5)
 
-    ex_emotion = Emotion(2,6,'annoyed')
+    ex_emotion = Emotion(2, 6, 'annoyed')
 
     testday = DayEntry(datetime.now().astimezone(), dexamp5, ex_emotion)
     print(testday)

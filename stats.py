@@ -100,7 +100,8 @@ def report(entries: list) -> str:
 
         # Add these findings to the "list" above which is the report format
         report_list.append(f"  {med_name} ({len(med_entries)} check-ins)")
-        report_list.append(f"    Pleasantness: {pleasantness}   Energy: {energy}")
+        report_list.append(
+            f"    Pleasantness: {pleasantness}   Energy: {energy}")
 
     final_report = "\n".join(report_list)
 
