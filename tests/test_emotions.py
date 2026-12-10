@@ -32,14 +32,16 @@ def test_key_in_emotions_dictionary():
 
 
 def test_feeling_words_are_lowercase():
-    """Test that keys are lower case to match user inputs that will be lowercase"""
+    """Test that keys are lower case to match user inputs that will be
+    owercase"""
     for feelings in EMOTIONS.values():
         for word in feelings:
             assert word == word.lower()
 
 
 def test_every_feeling_has_a_definition():
-    """Test that each of the definitions in the Emotions dictionary (words) has a definition"""
+    """Test that each of the definitions in the Emotions dictionary (words)
+    has a definition"""
     for feelings in EMOTIONS.values():
         for definition in feelings.values():
             assert definition.strip() != ""

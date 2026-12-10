@@ -1,4 +1,5 @@
-""" test_models.py - testing for the classes, Medication, Emotion, and DayEntry"""
+""" test_models.py - testing for the classes, Medication, Emotion,
+and DayEntry"""
 
 from datetime import datetime
 import pytest

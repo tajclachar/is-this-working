@@ -2,7 +2,8 @@
 
 from stats import average_level, entries_by_medication, report
 
-# Small fake journal used by several tests: two Vyvanse days, one with no medication
+# Small fake journal used by several tests: two Vyvanse days, one with
+# no medication
 EXAMPLE_ENTRY = [
     {"medication": {"medication_name": "Vyvanse"},
      "emotion": {"pleasantness_level": 8, "energy_level": 6}},

@@ -13,13 +13,13 @@ class Medication():
         an object"""
 
         # Type Checks
-        if type(name) != str:
+        if type(name) is not str:
             raise TypeError("Name must be a string!")
-        if type(dose) != int and type(dose) != float:
+        if type(dose) is not int and type(dose) is not float:
             raise TypeError("Dose must be in integer or a float!")
-        if type(dosage_unit) != str:
+        if type(dosage_unit) is not str:
             raise TypeError("Dosage unit must be a string!")
-        if type(times_per_day) != int:
+        if type(times_per_day) is not int:
             raise TypeError("Times per day must be an integer!")
 
         # Cleaning
@@ -100,13 +100,13 @@ class Emotion:
 
 
 class DayEntry:
-    """ The blueprint for what an entry should look like. Essentially just groups the
-    different options together and adds the date"""
+    """ The blueprint for what an entry should look like. Essentially
+    just groups the different options together and adds the date"""
 
     def __init__(self, logged_at, med_object, emotion_object) -> None:
         """Error handles and initializes variables"""
         # Type Check
-        if type(logged_at) != datetime:
+        if type(logged_at) is not datetime:
             raise TypeError(
                 "Date inputted in the wrong format. Should be of type date.")
         if med_object is not None and not isinstance(med_object,
@@ -122,7 +122,7 @@ class DayEntry:
     def __repr__(self) -> str:
         """Returns a developer-facing version of the Entry"""
         return (f"DayEntry({self.logged_at!r}, "
-                f"{self.med_object!r}, {self.emotion_object})")
+                f"{self.med_object!r}, {self.emotion_object!r})")
 
     def __str__(self) -> str:
         """Returns a readable summary of the Entry."""
