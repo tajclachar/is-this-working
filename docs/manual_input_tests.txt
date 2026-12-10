@@ -1,0 +1,56 @@
+Please choose from the following list of medications:
+Adderall IR, Vyvanse, None
+> Advil
+Please select an options from the selection of choices
+Please choose from the following list of medications:
+Adderall IR, Vyvanse, None
+> Ibuprofen
+Please select an options from the selection of choices
+Please choose from the following list of medications:
+Adderall IR, Vyvanse, None
+> Adderall IR
+How pleasant are you feeling on a scale of 1-10? 
+> 10000
+Please only input a number that is from 1 - 10
+How pleasant are you feeling on a scale of 1-10? 
+> 0
+Please only input a number that is from 1 - 10
+How pleasant are you feeling on a scale of 1-10? 
+> 5
+How much energy do you have on a scale of 1-10? 
+> 9
+Which of these feelings do you resonate most with right now? 
+annoyed, furious, frustrated, stressed, nervous
+> fine
+Please select an options from the selection of choices
+Which of these feelings do you resonate most with right now? 
+annoyed, furious, frustrated, stressed, nervous
+> annoyed
+
+
+Here is your journal entry report! 
+You took...
+Medication: Adderall IR
+Dosage: 5 mg
+Times taken per day: 2
+Date: 2026-12-10 17:09:52.197675-05:00
+You felt...
+Pleasantness Level (1-10): 5
+Energy Level (1-10): 9
+Feeling... Annoyed
+
+
+JSON file 'entries.jsonl' has been updated!
+
+===== Wind Down Report =====
+Total check-ins: 6
+
+Overall
+  Pleasantness: 7.17
+  Energy:       6.33
+
+By medication
+  Adderall IR (4 check-ins)
+    Pleasantness: 8.0   Energy: 7.75
+  No medication (2 check-ins)
+    Pleasantness: 5.5   Energy: 3.5
