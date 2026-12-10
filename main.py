@@ -12,8 +12,9 @@ from stats import report
 
 
 def main():
-    """Runs a singular check-in asking about the medication a user is taking as well as
-    their mood. Saves this entry and prints a report of the user's entire journal."""
+    """Runs a singular check-in asking about the medication a user is taking 
+    as well as their mood. Saves this entry and prints a report of the user's 
+    entire journal."""
 
     # Load a dictionary of available medications to choose from
     med_dict = medication_library()
@@ -29,7 +30,8 @@ def main():
         "Please choose from the following list of medications:\n"
         f"{', '.join(med_names_list)}, None\n> "
     )
-    user_med_choice = choice_in_dictionary(medication_prompt, med_dict)
+    user_med_choice = choice_in_dictionary(medication_prompt,
+                                           med_dict)
 
     # User chooses Russell Circumplex Emotion Model Quadrant
     user_pleasantness_level = int_in_range(
@@ -37,9 +39,11 @@ def main():
     user_energy_level = int_in_range(
         "How much energy do you have on a scale of 1-10? \n> ")
 
-    # Show the emotions that the user can choose from in the quadrant they fall in
+    # Show the emotions that the user can choose from in the quadrant they 
+    # fall in
     user_quadrant = choose_quadrant(
-        user_pleasantness_level, user_energy_level)
+        user_pleasantness_level,
+        user_energy_level)
 
     feeling_prompt = (
         "Which of these feelings do you resonate most with right now?\n"
@@ -54,7 +58,8 @@ def main():
                              user_energy_level,
                              user_emotion_choice)
 
-    # Construct an Entry Object from the users input (the date, and the medication they chose)
+    # Construct an Entry Object from the users input (the date, and the 
+    # medication they chose)
     single_entry = DayEntry(datetime.now().astimezone(),
                             med_dict[user_med_choice],
                             emotion_object)
