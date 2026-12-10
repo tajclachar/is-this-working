@@ -1,13 +1,13 @@
 Please choose from the following list of medications:
 Adderall IR, Vyvanse, None
-> Addeera   rall IR
+> Adderall IR
 How pleasant are you feeling on a scale of 1-10? 
 > 10
 How much energy do you have on a scale of 1-10? 
 > 8
 Which of these feelings do you resonate most with right now? 
 ecstatic, optimistic, loved
-> ecs  cstat      loved
+> loved
 
 
 Here is your journal entry report! 
