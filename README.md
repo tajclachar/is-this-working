@@ -5,13 +5,16 @@
 * Semester: Fall 2026
 * Course: CS5001 - Intensive Foundations of Computer Science
 
-> A command-line check-in that tracks both a user's mood while taking a medication so 
+> A command-line check-in that tracks both a user's mood while taking a medication so
 > that at their next doctor's appointment they know, "is this working?"
-
 
 
 ## Description
 Program access journal entry taken information from users such as the medication they're taking and also how they're feeling doing so can tell someone how they're feeling and also be able to tie to the exact medication often times when people are put on different medications. They aren't actually tracking Zach how they feel when they end up going for their 30 day or biannual check up. They actually don't know what to tell their doctor about how what they were taking had an effect on them. This project is able to record both a promise user for how they're feeling as well as the medication that we're taking then end up tracking all that saving into a file on top of that it's able to load that data and actually make some inferences about how they were feeling on a scale of one to 10 in terms of pleasant and an energy.
+
+Whether you have ADHD, high blood pressure, or seasonal allergies might be taking meditatio to ease with symptoms. But regardless of the symptoms, how is the medication affecting your emotional state? Often times, a doctor will prescribe some medication and have a 30-day or 6-month check-in; The doctor asks how you've been feeling but your stuck wondering you could possible know exactly how you were feeling the last 30 days. I've been in this same exact spot and am building a solution.
+
+
 
 
 ## Key Features
@@ -29,7 +32,7 @@ At the moment the waiter on this project is by using the command line and runnin
 ## Installation Instructions
 If we wanted to run this project locally, what would we need to do?  If we need to get API key's include that information, and also command line startup commands to execute the project. If you have a lot of dependencies, you can also include a requirements.txt file, but make sure to include that we need to run `pip install -r requirements.txt` or something similar.
 
-First 
+First
 
 ## Code Review
 Go over key aspects of code in this section. Both link to the file, include snippets in this report (make sure to use the [coding blocks](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#code)).  Grading wise, we are looking for that you understand your code and what you did.
