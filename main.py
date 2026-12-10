@@ -50,7 +50,7 @@ def main():
     user_emotion_choice = choice_in_dictionary(
         feeling_prompt, EMOTIONS[user_quadrant])
 
-    # Build the Medication Object
+    # Build the Emotion Object
     emotion_object = Emotion(user_pleasantness_level, 
                              user_energy_level, 
                              user_emotion_choice)
