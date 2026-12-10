@@ -2,20 +2,6 @@
 
 from storage import load_entries
 
-# Essentially, everything here will use load_entries() and work with that data that is provided
-#ex. 
-# 
-# [
-#   {'logged_at': '2026-12-06T14:44:18-05:00', 
-#    'medication': {'medication_name': 'Adderall IR', 'dose': 5, 'dosage_unit': 'mg', 'times_per_day': 2}, 
-#    'emotion': {'pleasantness_level': 10, 'energy_level': 8, 'quadrant': 'Pleasant, High Energy', 'chosen_feeling': 'loved'}}, 
-# 
-#   {'logged_at': '2026-12-06T14:44:27-05:00', 
-#    'medication': {'medication_name': None, 'dose': None, 'dosage_unit': None, 'times_per_day': None}, 
-#    'emotion': {'pleasantness_level': 1, 'energy_level': 5, 'quadrant': 'Unpleasant, Low Energy', 'chosen_feeling': 'lonely'}}
-#   ]
-
-
 def average_level(entries: list, level_name: str) -> float | None:
     """Find the average pleasantness or energy level across the user entire journal
     
@@ -24,17 +10,18 @@ def average_level(entries: list, level_name: str) -> float | None:
         level_name (str): the level we are averaging, pleasantness or energy
 
     Returns:
-        float: The average across the entire journal
+        float | None: Either a float that is the average across the journal or None if 
+        there aren't any entries available.
     
     """
 
-    # Set a the sum to 0 which will add as it parses the list
+    # Set the sum to 0 which will add as it parses the list
     sum_of_level = 0
 
     # The number of entries
     if len(entries) == 0:
         return None
-    else: 
+    else:
         entry_count = len(entries)
 
     # Index into entry by 'emotion' as the key and then the second key is the level_name
@@ -52,7 +39,8 @@ def entries_by_medication(entries: list) -> dict:
 
     Returns:
         dict: A nested dictionary where the inner key is a medication where each value
-        is 
+        is a list of the entries associated with that medication. Days with no
+        medication have the key None.
     """
 
     # Create na empty dictionary
