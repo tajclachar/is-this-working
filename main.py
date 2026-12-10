@@ -10,6 +10,7 @@ from prompts import int_in_range, choice_in_dictionary
 from emotions import EMOTIONS, choose_quadrant
 from stats import report
 
+
 def main():
     """Runs a singular check-in asking about the medication a user is taking as well as
     their mood. Saves this entry and prints a report of the user's entire journal."""

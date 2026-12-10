@@ -2,6 +2,7 @@
 
 from storage import load_entries
 
+
 def average_level(entries: list, level_name: str) -> float | None:
     """Find the average pleasantness or energy level across the user entire journal
 
