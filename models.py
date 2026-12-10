@@ -137,7 +137,7 @@ class DayEntry:
         else:
             return (f"You took...\n{self.med_object}\n"
                     f"Date: {self.logged_at}\n"
-                    f"You felt...\n{self.emotion_object}"
+                    f"You felt...\n{self.emotion_object}")
 
 
 if __name__ == "__main__":
