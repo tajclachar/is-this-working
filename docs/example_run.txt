@@ -24,7 +24,7 @@ Feeling... Loved
 
 JSON file 'entries.jsonl' has been updated!
 
-===== Wind Down Report =====
+===== Is this Working? Report =====
 Total check-ins: 4
 
 Overall

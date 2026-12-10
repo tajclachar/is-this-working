@@ -5,6 +5,9 @@
 * Semester: Fall 2026
 * Course: CS5001 - Intensive Foundations of Computer Science
 
+> A command-line check-in that tracks both a user's mood while taking a medication so 
+> that at their next doctor's appointment they know, "is this working?"
+
 
 
 ## Description
