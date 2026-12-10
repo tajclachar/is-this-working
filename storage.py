@@ -1,4 +1,5 @@
-"""storage.py - contains the functions for converting, saving, and loading entries"""
+"""storage.py - contains the functions for converting, saving, and loading
+ entries"""
 
 import json
 from datetime import datetime
@@ -10,8 +11,8 @@ JOURNAL = "entries.jsonl"
 
 
 def entry_to_dict(entry: DayEntry) -> dict:
-    """Return a a nested dictionary in which the key is the moment the entry was logged
-    while the value is the object
+    """Return a a nested dictionary in which the key is the moment the entry 
+    was logged while the value is the object
 
     Example:
 
@@ -20,14 +21,14 @@ def entry_to_dict(entry: DayEntry) -> dict:
         entry (DayEntry): A a singular "journal entry" object
 
     Returns:
-        A dictionary which has 3 keys, in which each value is a dictionary logged_at
-        (when the entry was logged), medication (the a dictionary containing the
-        medication object), emotion (a dictionary  containing the information in the
-        emotion object )
+        A dictionary which has 3 keys, in which each value is a dictionary 
+        logged_at (when the entry was logged), medication (the a dictionary 
+        containing the medication object), emotion (a dictionary  containing 
+        the information in the emotion object )
     """
 
-    # Convert medication object into a dictionary since JSONs can store dictionaries but
-    # they can't store my raw Medication object.
+    # Convert medication object into a dictionary since JSONs can store 
+    # dictionaries but they can't store my raw Medication object.
 
     # Assign none values if the user decides not to log a medication.
     if entry.med_object is None:
@@ -46,7 +47,8 @@ def entry_to_dict(entry: DayEntry) -> dict:
     emotion_info = {
         "pleasantness_level": entry.emotion_object.pleasantness_level,
         "energy_level": entry.emotion_object.energy_level,
-        "quadrant": choose_quadrant(entry.emotion_object.pleasantness_level, entry.emotion_object.energy_level),
+        "quadrant": choose_quadrant(entry.emotion_object.pleasantness_level, 
+                                    entry.emotion_object.energy_level),
         "chosen_feeling": entry.emotion_object.chosen_feeling}
 
     # Final formatted entry
@@ -60,27 +62,29 @@ def entry_to_dict(entry: DayEntry) -> dict:
 
 
 def load_entries() -> list:
-    """Return every saved entry from a JSON Lines file as a list. If the file doesn't
-    exist, an empty file is returned
+    """Return every saved entry from a JSON Lines file as a list. If the file 
+    doesn't exist, an empty file is returned
 
     Args:
         None:
 
     Returns:
-        A list of dictionaries where each dictionary is a saved entry to the journal.
-        dictionaries come from entry_to_dict.
+        A list of dictionaries where each dictionary is a saved entry to the 
+        journal. Dictionaries come from entry_to_dict.
     """
 
     # create an empty list for the json list
     entry_list = []
 
-    # Check if the file exists, if so, load it (make the entire json fil a dictionary.), otherwise
+    # Check if the file exists, if so, load it (make the entire json fil a 
+    # dictionary.), otherwise
     try:
         with open(file=JOURNAL, mode='r') as file:
             for line in file:
                 # Ignore blank lines
                 if line.strip():
-                    # Convert each line in the json to a a dictionary and append it to the list
+                    # Convert each line in the json to a a dictionary and 
+                    # append it to the list
                     single_entry = json.loads(line)
                     entry_list.append(single_entry)
     except FileNotFoundError:
@@ -90,15 +94,17 @@ def load_entries() -> list:
 
 
 def save_entries(entry):
-    """Saves a single entry (in the form of a dictionary) to a json file (entries.json)
+    """Saves a single entry (in the form of a dictionary) to a json file 
+    (entries.json)
 
     Args:
         entry_dict (Entry): A singular DayEntry object
 
     Returns:
-        None. The function writes an entry (dict) to the json dictionary thus, updating
-        the json dict, and then writing the json dict to a json file. A print message is
-        displayed denoting that the json file was updated.
+        None. The function writes an entry (dict) to the json dictionary thus,
+          updating
+        the json dict, and then writing the json dict to a json file. A print 
+        message is  displayed denoting that the json file was updated.
     """
 
     # Convert the entry object into a dictionary
