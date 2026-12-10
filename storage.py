@@ -10,19 +10,19 @@ JOURNAL = "entries.jsonl"
 
 
 def entry_to_dict(entry: DayEntry) -> dict:
-    """Return a a nested dictionary in which the key is the moment the entry was logged 
+    """Return a a nested dictionary in which the key is the moment the entry was logged
     while the value is the object
-    
+
     Example:
-        
+
 
     Args:
         entry (DayEntry): A a singular "journal entry" object
 
     Returns:
-        A dictionary which has 3 keys, in which each value is a dictionary logged_at 
-        (when the entry was logged), medication (the a dictionary containing the 
-        medication object), emotion (a dictionary  containing the information in the 
+        A dictionary which has 3 keys, in which each value is a dictionary logged_at
+        (when the entry was logged), medication (the a dictionary containing the
+        medication object), emotion (a dictionary  containing the information in the
         emotion object )
     """
 
@@ -32,15 +32,15 @@ def entry_to_dict(entry: DayEntry) -> dict:
     # Assign none values if the user decides not to log a medication.
     if entry.med_object is None:
         medication_info = {
-            "medication_name": None, 
-            "dose": None, 
-            "dosage_unit": None, 
+            "medication_name": None,
+            "dose": None,
+            "dosage_unit": None,
             "times_per_day": None}
     else:
         medication_info = {
-            "medication_name": entry.med_object.name, 
-            "dose": entry.med_object.dose, 
-            "dosage_unit":entry.med_object.dosage_unit, 
+            "medication_name": entry.med_object.name,
+            "dose": entry.med_object.dose,
+            "dosage_unit":entry.med_object.dosage_unit,
             "times_per_day": entry.med_object.times_per_day}
 
     emotion_info = {
@@ -60,14 +60,14 @@ def entry_to_dict(entry: DayEntry) -> dict:
 
 
 def load_entries() -> list:
-    """Return every saved entry from a JSON Lines file as a list. If the file doesn't 
+    """Return every saved entry from a JSON Lines file as a list. If the file doesn't
     exist, an empty file is returned
 
     Args:
-        None: 
+        None:
 
     Returns:
-        A list of dictionaries where each dictionary is a saved entry to the journal. 
+        A list of dictionaries where each dictionary is a saved entry to the journal.
         dictionaries come from entry_to_dict.
     """
 
@@ -92,24 +92,24 @@ def load_entries() -> list:
 
 def save_entries(entry):
     """Saves a single entry (in the form of a dictionary) to a json file (entries.json)
-    
+
     Args:
         entry_dict (Entry): A singular DayEntry object
-        
+
     Returns:
-        None. The function writes an entry (dict) to the json dictionary thus, updating 
-        the json dict, and then writing the json dict to a json file. A print message is 
+        None. The function writes an entry (dict) to the json dictionary thus, updating
+        the json dict, and then writing the json dict to a json file. A print message is
         displayed denoting that the json file was updated.
     """
 
-    # Convert the entry object into a dictionary    
+    # Convert the entry object into a dictionary
     new_entry = entry_to_dict(entry)
 
     # Append the new entry to the file
     with open(file=JOURNAL, mode='a') as file:
         # Dump converts a dictionary to a JSON string
         file.write(json.dumps(new_entry) + "\n")
-    
+
     print(f"\n\nJSON file '{JOURNAL}' has been updated!")
 
 

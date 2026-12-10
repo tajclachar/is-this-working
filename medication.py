@@ -5,17 +5,17 @@
 from models import Medication
 
 def medication_library():
-    """Return a dictionary of in which the key is the medication name, and the value is 
+    """Return a dictionary of in which the key is the medication name, and the value is
     the medication object
 
     Example:
         >>> medication_library()
         {'adderall ir': Medication('Adderall IR', 5, 'mg', 2), 'vyvanse': Medication('Vyvanse', 10, 'mg', 1)}
-    
-    Args: 
+
+    Args:
         None
-    
-    Returns: 
+
+    Returns:
         A dictionary where the key is a the medication name (str), and the value is
         the entire medication object (Medication)
         """
@@ -23,7 +23,7 @@ def medication_library():
     adderall_ir_5mg = Medication( name='Adderall IR', dose=5,dosage_unit='mg', times_per_day=2)
     vyvanse_10mg = Medication( name='Vyvanse', dose=10,dosage_unit='mg', times_per_day=1)
 
-    return {adderall_ir_5mg.name.lower():adderall_ir_5mg, 
+    return {adderall_ir_5mg.name.lower():adderall_ir_5mg,
             vyvanse_10mg.name.lower():vyvanse_10mg}
 
 
@@ -35,11 +35,11 @@ def med_names(med_dict: dict) -> list:
         ['Adderall IR', 'Vyvanse']
 
     Args:
-        med_dict (dict): Dictionary in which the key is the medication name (lowered) 
+        med_dict (dict): Dictionary in which the key is the medication name (lowered)
         and the value is the Medication object which contains the name without formatting.
-    
+
     Returns:
-        name_list (list) = A list of uf the unformatted medication names. 
+        name_list (list) = A list of uf the unformatted medication names.
     """
 
     name_list = []

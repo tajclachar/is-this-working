@@ -4,15 +4,15 @@ from storage import load_entries
 
 def average_level(entries: list, level_name: str) -> float | None:
     """Find the average pleasantness or energy level across the user entire journal
-    
+
     Args:
         entries (list): A list which contains each entry as a dictionary
         level_name (str): the level we are averaging, pleasantness or energy
 
     Returns:
-        float | None: Either a float that is the average across the journal or None if 
+        float | None: Either a float that is the average across the journal or None if
         there aren't any entries available.
-    
+
     """
 
     # Set the sum to 0 which will add as it parses the list
@@ -65,20 +65,20 @@ def entries_by_medication(entries: list) -> dict:
 
 def report(entries: list) -> str:
     """A visual report of the findings for the user's journal entry data
-    
+
     Args:
         entries (list): a list of dictionaries which come from load_entries()
 
     Returns:
         str: An aesthetic version of the findings
-    
+
     """
 
     # First check if there are even any entries, if there aren't return that there aren't any
     if len(entries) == 0:
         return "You haven't made any entries yet. Once you've made your first entry I will have stats for you!"
 
-    # Provide findings for the top 
+    # Provide findings for the top
     report_list = [
         "===== Is This Working? Report =====",
         f"Total check-ins: {len(entries)}",
@@ -90,7 +90,7 @@ def report(entries: list) -> str:
         "By medication",
     ]
 
-    # Get the findings for each medication specifically. 
+    # Get the findings for each medication specifically.
     for med_name, med_entries in entries_by_medication(entries).items():
         if med_name is None:
             med_name = "No medication"

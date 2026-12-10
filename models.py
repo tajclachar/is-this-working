@@ -20,7 +20,7 @@ class Medication():
             raise TypeError("Dosage unit must be a string!")
         if type(times_per_day) != int:
             raise TypeError("Times per day must be an integer!")
- 
+
         # Cleaning
         name = name.strip()
         dosage_unit = dosage_unit.strip().lower()
@@ -40,7 +40,7 @@ class Medication():
         self.dose = dose
         self.dosage_unit = dosage_unit
         self.times_per_day = times_per_day
-    
+
 
     def __repr__(self) -> str:
         """Returns a developer-facing version of the medication."""
@@ -87,7 +87,7 @@ class Emotion:
 
 
 class DayEntry:
-    """ The blueprint for what an entry should look like. Essentially just groups the 
+    """ The blueprint for what an entry should look like. Essentially just groups the
     different options together and adds the date"""
 
     def __init__(self, logged_at, med_object, emotion_object) -> None:
@@ -113,7 +113,7 @@ class DayEntry:
             return f"\nDate: {self.logged_at}\nYou felt...\n{self.emotion_object}"
         else:
             return f"You took...\n{self.med_object}\nDate: {self.logged_at}\nYou felt...\n{self.emotion_object}"
-        
+
 
 if __name__ == "__main__":
     # Personal tests

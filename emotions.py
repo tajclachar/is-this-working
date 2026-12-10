@@ -28,7 +28,7 @@ EMOTIONS = {
 
 
 def choose_quadrant(pleasantness_level: int, energy_level: int) -> str:
-    """Returns a key that reference the inner dictionary of Emotions that the user will 
+    """Returns a key that reference the inner dictionary of Emotions that the user will
     be prompted to see
 
     >>> choose_quadrant(1,1)
@@ -42,13 +42,13 @@ def choose_quadrant(pleasantness_level: int, energy_level: int) -> str:
 
     >>> choose_quadrant(10,1)
     'Pleasant, Low Energy'
-    
+
     Args:
         pleasantness_level (int): Integer between 1-10 of pleasant the user is feeling
         energy_level (int): Integer between 1-10 of much energy the user has
 
     Returns:
-        quadrant feeling (str): The quadrant of the russel circumplex model that the 
+        quadrant feeling (str): The quadrant of the russel circumplex model that the
         user is feeling. These four quadrants are keys. This key will be used to show a
         user different feels that fall within that quadrant
 
@@ -63,7 +63,7 @@ def choose_quadrant(pleasantness_level: int, energy_level: int) -> str:
             return "Pleasant, Low Energy"
         # For the cases where pleasantness is 5 or lower, check to see if energy level is lower than or equal to 5,
         # if so, return key for sad quadrant, otherwise, return key for angry quadrant
-    else: 
+    else:
         if energy_level <= 5:
             return "Unpleasant, Low Energy"
         else:

@@ -24,8 +24,8 @@ def int_in_range(prompt, lower_bound=1, upper_bound=10):
 
 def choice_in_dictionary(prompt: str, options: dict) -> str:
     """Returns an a clean version of the users option
-    
-    Args: 
+
+    Args:
         prompt (str): a string asking the user a question
         options (dict): a dictionary containing different options for the user to choose from
 
@@ -39,7 +39,7 @@ def choice_in_dictionary(prompt: str, options: dict) -> str:
             print("Please select an options from the selection of choices")
         else:
             return raw_user_input
-        
+
 
 if __name__ == "__main__":
     ex_dict = {}
