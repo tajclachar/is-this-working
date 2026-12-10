@@ -35,17 +35,21 @@ def test_medication_name_strip_and_capitalization():
     med = Medication("      Adderall IR", 5, "mg", 2)
     assert med.name == "Adderall IR"
 
+
 def test_medication_dose_not_a_number():
     with pytest.raises(TypeError):
         Medication("Vyvanse", "10", "mg", 1)
+
 
 def test_medication_dose_of_zero():
     with pytest.raises(ValueError):
         Medication("Vyvanse", 0, "mg", 1)
 
+
 def test_medication_unit_not_available():
     with pytest.raises(ValueError):
         Medication("Vyvanse", 10, "lbs", 1)
+
 
 def test_medication_taken_zero_times_per_day():
     with pytest.raises(ValueError):
@@ -64,25 +68,31 @@ def test_emotion_pleasantness_level_too_low():
     with pytest.raises(ValueError):
         Emotion(0, 10, "ecstatic")
 
+
 def test_emotion_pleasantness_level_too_high():
     with pytest.raises(ValueError):
         Emotion(11, 10, "nervous")
+
 
 def test_emotion_energy_level_too_high():
     with pytest.raises(ValueError):
         Emotion(10, 11, "ecstatic")
 
+
 def test_emotion_energy_level_too_low():
     with pytest.raises(ValueError):
         Emotion(10, 0, "nervous")
+
 
 def test_emotion_feeling_from_wrong_quadrant():
     with pytest.raises(ValueError):
         Emotion(1, 1, "ecstatic")
 
+
 def test_emotion_feeling_does_not_exist():
     with pytest.raises(ValueError):
         Emotion(10, 10, "superb")
+
 
 def test_pleasantness_type():
     with pytest.raises(TypeError):
@@ -97,13 +107,16 @@ def test_day_entry_with_medication():
     assert entry.logged_at == TESTING_DATE
     assert entry.med_object is med
 
+
 def test_day_entry_no_medication():
     entry = DayEntry(TESTING_DATE, None, make_emotion())
     assert entry.med_object is None
 
+
 def test_day_entry_medication_object_type():
     with pytest.raises(TypeError):
         DayEntry(TESTING_DATE, "Vyvanse", make_emotion())
+
 
 def test_day_entry_str_without_medication():
     entry = DayEntry(TESTING_DATE, None, make_emotion())
