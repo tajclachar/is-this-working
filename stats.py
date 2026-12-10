@@ -4,7 +4,7 @@ from storage import load_entries
 
 
 def average_level(entries: list, level_name: str) -> float | None:
-    """Find the average pleasantness or energy level across the user entire 
+    """Find the average pleasantness or energy level across the user entire
     journal
 
     Args:
@@ -38,15 +38,15 @@ def average_level(entries: list, level_name: str) -> float | None:
 
 
 def entries_by_medication(entries: list) -> dict:
-    """Create a dictionary that groups the entries by medication including 
+    """Create a dictionary that groups the entries by medication including
     None
 
     Args:
         entries (list): A list of entry dictionaries from load_entries()
 
     Returns:
-        dict: A dictionary where the inner key is a medication where each 
-        value is a list of the entries associated with that medication. Days 
+        dict: A dictionary where the inner key is a medication where each
+        value is a list of the entries associated with that medication. Days
         with no medication have the key None.
     """
 

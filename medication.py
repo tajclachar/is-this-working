@@ -1,4 +1,4 @@
-"""medication.py - Holds the specific functions related to the medication 
+"""medication.py - Holds the specific functions related to the medication
 class"""
 
 
@@ -7,20 +7,20 @@ from models import Medication
 
 
 def medication_library():
-    """Return a dictionary of in which the key is the medication name, and the 
+    """Return a dictionary of in which the key is the medication name, and the
     value is
     the medication object
 
     Example:
         >>> medication_library()
-        {'adderall ir': Medication('Adderall IR', 5, 'mg', 2), 
+        {'adderall ir': Medication('Adderall IR', 5, 'mg', 2),
         'vyvanse': Medication('Vyvanse', 10, 'mg', 1)}
 
     Args:
         None
 
     Returns:
-        A dictionary where the key is a the medication name (str), and the 
+        A dictionary where the key is a the medication name (str), and the
         value is the entire medication object (Medication)
         """
 
@@ -41,8 +41,8 @@ def med_names(med_dict: dict) -> list:
         ['Adderall IR', 'Vyvanse']
 
     Args:
-        med_dict (dict): Dictionary in which the key is the medication name 
-        (lowered) and the value is the Medication object which contains the 
+        med_dict (dict): Dictionary in which the key is the medication name
+        (lowered) and the value is the Medication object which contains the
         name without formatting.
 
     Returns:

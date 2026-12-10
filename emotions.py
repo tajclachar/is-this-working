@@ -30,7 +30,7 @@ EMOTIONS = {
 
 
 def choose_quadrant(pleasantness_level: int, energy_level: int) -> str:
-    """Returns a key that reference the inner dictionary of Emotions that the 
+    """Returns a key that reference the inner dictionary of Emotions that the
     user will be prompted to see
 
     >>> choose_quadrant(1,1)
@@ -47,12 +47,12 @@ def choose_quadrant(pleasantness_level: int, energy_level: int) -> str:
 
     Args:
         pleasantness_level (int): Integer between 1-10 of pleasant the user is
-        feeling energy_level (int): Integer between 1-10 of much energy the 
+        feeling energy_level (int): Integer between 1-10 of much energy the
         user has
 
     Returns:
-        quadrant feeling (str): The quadrant of the russel circumplex model 
-        that the user is feeling. These four quadrants are keys. This key will 
+        quadrant feeling (str): The quadrant of the russel circumplex model
+        that the user is feeling. These four quadrants are keys. This key will
         be used to show a user different feels that fall within that quadrant
 
     """

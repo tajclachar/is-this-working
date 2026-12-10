@@ -1,9 +1,9 @@
-"""prompts.py - functions that take an input from the user and also handle 
+"""prompts.py - functions that take an input from the user and also handle
 errors."""
 
 
 def int_in_range(prompt, lower_bound=1, upper_bound=10):
-    """Return a integer value between and including the upper lower bounds of 
+    """Return a integer value between and including the upper lower bounds of
     an input"""
 
     # Using a while True loop to that the user is prompted until they

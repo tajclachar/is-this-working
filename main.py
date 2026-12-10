@@ -12,8 +12,8 @@ from stats import report
 
 
 def main():
-    """Runs a singular check-in asking about the medication a user is taking 
-    as well as their mood. Saves this entry and prints a report of the user's 
+    """Runs a singular check-in asking about the medication a user is taking
+    as well as their mood. Saves this entry and prints a report of the user's
     entire journal."""
 
     # Load a dictionary of available medications to choose from

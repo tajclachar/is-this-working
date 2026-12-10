@@ -9,7 +9,7 @@ class Medication():
     ALLOWED_DOSAGE_UNITS = {"mg", "ml", "mcg", "g"}
 
     def __init__(self, name, dose, dosage_unit, times_per_day) -> None:
-        """Initializes, cleans and handles attribute errors in instantiating 
+        """Initializes, cleans and handles attribute errors in instantiating
         an object"""
 
         # Type Checks

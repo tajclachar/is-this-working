@@ -11,7 +11,7 @@ JOURNAL = "entries.jsonl"
 
 
 def entry_to_dict(entry: DayEntry) -> dict:
-    """Return a a nested dictionary in which the key is the moment the entry 
+    """Return a a nested dictionary in which the key is the moment the entry
     was logged while the value is the object
 
     Example:
@@ -21,9 +21,9 @@ def entry_to_dict(entry: DayEntry) -> dict:
         entry (DayEntry): A a singular "journal entry" object
 
     Returns:
-        A dictionary which has 3 keys, in which each value is a dictionary 
-        logged_at (when the entry was logged), medication (the a dictionary 
-        containing the medication object), emotion (a dictionary  containing 
+        A dictionary which has 3 keys, in which each value is a dictionary
+        logged_at (when the entry was logged), medication (the a dictionary
+        containing the medication object), emotion (a dictionary  containing
         the information in the emotion object )
     """
 
@@ -62,14 +62,14 @@ def entry_to_dict(entry: DayEntry) -> dict:
 
 
 def load_entries() -> list:
-    """Return every saved entry from a JSON Lines file as a list. If the file 
+    """Return every saved entry from a JSON Lines file as a list. If the file
     doesn't exist, an empty file is returned
 
     Args:
         None:
 
     Returns:
-        A list of dictionaries where each dictionary is a saved entry to the 
+        A list of dictionaries where each dictionary is a saved entry to the
         journal. Dictionaries come from entry_to_dict.
     """
 
@@ -94,7 +94,7 @@ def load_entries() -> list:
 
 
 def save_entries(entry):
-    """Saves a single entry (in the form of a dictionary) to a json file 
+    """Saves a single entry (in the form of a dictionary) to a json file
     (entries.json)
 
     Args:
@@ -103,7 +103,7 @@ def save_entries(entry):
     Returns:
         None. The function writes an entry (dict) to the json dictionary thus,
           updating
-        the json dict, and then writing the json dict to a json file. A print 
+        the json dict, and then writing the json dict to a json file. A print
         message is  displayed denoting that the json file was updated.
     """
 
