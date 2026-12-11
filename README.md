@@ -20,7 +20,6 @@ Is This Working is a command line tool, built in Python. The program asks if you
 
 ## Key Features
 
-
 **The importance of naming the feeling:** Russell's Circumplex Model of Affect uses two different attributes to place you in four quadrants. These two attributes are pleasantness and energy. On the surface, this just places a person in four vague categories, but whats more important is the specific feelings and emotions inside of each quadrant. I wanted the user to have the freedom to pick their pleasantness and emotion on a scale of 1-10 but then after, the user is forced to choose a more specific emotion that they resonate with. Personally, I've always found putting a name to a feeling to be a great first step in confronting it. I want this exact experience for the user.
 
 **Are you feeling better or worse because of your medication?** In creating the report, it was important to me to show a split of the findings by medication and also when the user didn't take any medication. Doing so makes this not just a journal, but an analytical comparison tool.
@@ -32,18 +31,17 @@ Is This Working is a command line tool, built in Python. The program asks if you
 
 
 ## Guide
-How do we run your project? What should we do to see it in action? - Note this isn't installing, this is actual use of the project.. If it is a website, you can point towards the gui, use screenshots, etc talking about features.
 
-In the current state, Is This Working is a command-line tool meaning it can be run straight from the terminal.
+In the current state, Is This Working? is a command-line tool meaning it can be run straight from the terminal.
 
 1. How to start an entry?
 ```bash
    python main.py
    ```
-2. **Pick your medication or pick `None`**: The user will be shown a list of different of medications will be prompted to choose one until the user enters one that is contained in the list
-3. **Rate your pleasantness and energy level**: Enter how pleasant you feel and how much energy you have on a scale from 1-10
-4. **Select a feeling**: From the presented list of feelings, choose the one that resonantes most with you
-5. **Read the report**: The report will show your average pleasantness level and energy level when you have taken each medication and when you have taken none at all.
+1. **Pick your medication or pick `None`**: The user will be shown a list of different of medications will be prompted to choose one until the user enters one that is contained in the list
+2. **Rate your pleasantness and energy level**: Enter how pleasant you feel and how much energy you have on a scale from 1-10
+3. **Select a feeling**: From the presented list of feelings, choose the one that resonantes most with you
+4. **Read the report**: The report will show your average pleasantness level and energy level when you have taken each medication and when you have taken none at all.
 
 ```
 (.venv) tajclachar@Tajs-MacBook-Pro-2 fa26-final-project-tajclachar % /Users/tajclachar/Documents/Courses/CS5001/fa2
@@ -103,7 +101,6 @@ python main.py
 ```
 
 ## Code Review
-Go over key aspects of code in this section. Both link to the file, include snippets in this report (make sure to use the [coding blocks](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#code)).  Grading wise, we are looking for that you understand your code and what you did.
 
 This program was the first in which I split it into many different files. The reason I did is to ensure organization and also collaborativeness. In the real world, projects are being touched on by many people, and organized is something very easy and simply that can working with others, smooth and efficient. In addition, the structure of my layout makes it easy to find things. The reason I have certain functions are quite small is because I wanted to break things down as this is a smart practice in computer programming. For this project, I started small, only having Medication as a class and had a few print statements. Overtime, I was able to split functions into different files, add different classes and add different methods. Here are a few analysis of my code
 
@@ -165,7 +162,6 @@ One of the things I challenged myself to do is create functions that can be reus
 | [stats.py](stats.py) | Averages, groups findings by medication and formatting the report |
 
 ### Major Challenges
-Key aspects could include pieces that your struggled on and/or pieces that you are proud of and want to show off.
 
 **Dictionaries or list:s** The shape of my output for the data changed quite a few times due to differences in how I wanted the data to look. At first, I was simply exporting a dictionary a medication and its attributes but then realized I needed to figure out a way to group it. I though about putting it in a list but then decided against this because I wanted to be able to key in the future. The direction I took was putting each object into its own dictionary within a dictionary. Here, I built a list with dictionaries inside. Lists are iterable and append in such a way that preserves order. The dictionaries inside currently have the date the entry was logged as well as the medication and emotion objects in the form of dictionaries. Moreover, this structure is vital for JSON Lines.
 
@@ -194,7 +190,7 @@ script -q docs/example_run.txt python main.py
 
 ## Testing
 
-This project showed me the importance of tesing in the way that i caught my errors. I made extensive use of pytests for my differen modules as well as providing a few doctests. I also ran each file its on `if __name__ == "__main__":` while building so that I could test alongside building. Circling back to the domino-effect, testing helped me catch type errors while I changed the design of my program.
+This project showed me the importance of testing in the way that i caught my errors. I made extensive use of pytests for my differen modules as well as providing a few doctests. I also ran each file its on `if __name__ == "__main__":` while building so that I could test alongside building. Circling back to the domino-effect, testing helped me catch type errors while I changed the design of my program.
 
 ```bash
 python -m pytest -v
@@ -217,7 +213,7 @@ python -m pytest -v
 **Style Testing:** A good programmer maintains style, not only to keep things organized but also to enable collaboration. Programming can be both a collaborative and solo field but its important to code with style thats allows for both. I used PEP8 with `pycodestyle *.py tests/*.py` and also used autopep8 to fix spacing. In addition, I fixed long lines by hand to ensure proper formatting.
 
 ## Missing Features / What's Next
-I built this project, with the long term in mind, and this is only version 1.
+I built this project, with the long term in mind, and this is only the start.
 
 **Class customization**
 1. Medications can't be added or removed by the user
@@ -239,10 +235,6 @@ I built this project, with the long term in mind, and this is only version 1.
 4. Break all findings down aggregated by different dates since each entry contains a date that isn't yet being utilized
 
 ## Final Reflection
-Write at least a paragraph about your experience in this course. What did you learn? What do you need to do to learn more? Key takeaways? etc.
-
- Contrary to popular belief, programming isn't just about writing code especially. In today's age, AI can write an extensive piece and it can be easy to think that the job of a programmer is node but thats not quite true. Whats important for a programmer today is to understand the different parts and pieces of computer programming and ensuring sure you've error handling testing all these different pieces are actually what's going to make up the recipe that is going to be perfect fully functioning code in program before this course I wasn't that familiar with the testing and having air handling rather I would just write some code and kind of call it a day and I would put type in of course at the top, but I kind of just assume that the user would put in the right thing. I learned that this isn't as intuitive as it might be and that you definitely had to add these tests that you can make sure that a function properly functions in addition in today's age, especially with AI in which different programs can get hacked and found for bugs. It's important to make sure these errors are handled, especially in the sense where if memories being lying if memories lying in space that can be the exact manner in which a hacker infiltrate a software.
-
 
 In todays today day and age, the job of a programmer is shifting. Its not just about knowing how to code but knowing how to test, handle bad input, and design systems. Now that AI can create extensive programs, its important to devolve a deep understanding of the space that not even AI can be an expert at. In the past I wrote code assuming the user would put in the correct value, but now I understand that we programmers need to defensively program, imaging that the user will ry as hard as possible to break our functions. Doing so, has allowed to gain a deeper understand of my code. Knowing the exact inputs that my code can take but more importantly *cant* take, has widen my scope in my coding experience.
 

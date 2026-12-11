@@ -1,38 +1,40 @@
 Please choose from the following list of medications:
 Adderall IR, Vyvanse, None
-> Adderall IR
+> Adder     Vyvanse
 How pleasant are you feeling on a scale of 1-10? 
 > 10
 How much energy do you have on a scale of 1-10? 
-> 8
-Which of these feelings do you resonate most with right now? 
+> 6
+Which of these feelings do you resonate most with right now?
 ecstatic, optimistic, loved
 > loved
 
 
 Here is your journal entry report! 
 You took...
-Medication: Adderall IR
-Dosage: 5 mg
-Times taken per day: 2
-Date: 2026-12-10 17:08:04.263913-05:00
+Medication: Vyvanse
+Dosage: 10 mg
+Times taken per day:1
+Date: 2026-12-10 20:54:08.471439-05:00
 You felt...
 Pleasantness Level (1-10): 10
-Energy Level (1-10): 8
+Energy Level (1-10): 6
 Feeling... Loved
 
 
 JSON file 'entries.jsonl' has been updated!
 
-===== Is this Working? Report =====
-Total check-ins: 4
+===== Is This Working? Report =====
+Total check-ins: 15
 
 Overall
-  Pleasantness: 7.75
-  Energy:       5.75
+  Pleasantness: 7.6
+  Energy:       6.87
 
 By medication
-  Adderall IR (2 check-ins)
-    Pleasantness: 10.0   Energy: 8.0
-  No medication (2 check-ins)
-    Pleasantness: 5.5   Energy: 3.5
+  Adderall IR (7 check-ins)
+    Pleasantness: 7.43   Energy: 7.29
+  No medication (5 check-ins)
+    Pleasantness: 8.2   Energy: 6.8
+  Vyvanse (3 check-ins)
+    Pleasantness: 7.0   Energy: 6.0
