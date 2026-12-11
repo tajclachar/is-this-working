@@ -1,10 +1,9 @@
-""" test_models.py - testing for the classes, Medication, Emotion,
+"""test_models.py - testing for the classes, Medication, Emotion,
 and DayEntry"""
 
 from datetime import datetime
 import pytest
 from models import Medication, Emotion, DayEntry
-from emotions import EMOTIONS, choose_quadrant
 
 # Samples to use for testing
 TESTING_DATE = datetime(2026, 12, 1, 9, 30)

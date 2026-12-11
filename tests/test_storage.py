@@ -9,6 +9,8 @@ TESTING_DATE = datetime(2026, 9, 7, 9, 30)
 
 
 def test_entry_to_dict_with_medication():
+    """Test that an entry that contains medication is properly converted to a
+    dictionary"""
     entry = DayEntry(TESTING_DATE, Medication(
         "Adderall IR", 5, "mg", 1), Emotion(10, 10, "ecstatic"))
     result = entry_to_dict(entry)
@@ -26,6 +28,8 @@ def test_entry_to_dict_without_medication():
 
 
 def test_entry_to_dict_emotion():
+    """Check that the emotion dictionary includes both the quadrant and the
+    chosen feeling"""
     entry = DayEntry(TESTING_DATE, None, Emotion(10, 10, "ecstatic"))
     result = entry_to_dict(entry)
     assert result["emotion"]["quadrant"] == "Pleasant, High Energy"
