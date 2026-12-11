@@ -75,6 +75,7 @@ def test_medication_taken_zero_times_per_day():
 
 
 def test_emotion_attributes():
+    """Test if a valid Emotion object properly stores its attributes"""
     emotion = Emotion(10, 10, "ecstatic")
     assert emotion.pleasantness_level == 10
     assert emotion.energy_level == 10
@@ -82,36 +83,43 @@ def test_emotion_attributes():
 
 
 def test_emotion_pleasantness_level_too_low():
+    """A pleasantness score below 1 is invalid"""
     with pytest.raises(ValueError):
         Emotion(0, 10, "ecstatic")
 
 
 def test_emotion_pleasantness_level_too_high():
+    """A pleasantness score above 10 is invalid"""
     with pytest.raises(ValueError):
         Emotion(11, 10, "nervous")
 
 
 def test_emotion_energy_level_too_high():
+    """An energy score above 10 is invalid"""
     with pytest.raises(ValueError):
         Emotion(10, 11, "ecstatic")
 
 
 def test_emotion_energy_level_too_low():
+    """An energy score below 1 is invalid"""
     with pytest.raises(ValueError):
         Emotion(10, 0, "nervous")
 
 
 def test_emotion_feeling_from_wrong_quadrant():
+    """Chosen feelings must be selected from the quadrant they fall in"""
     with pytest.raises(ValueError):
         Emotion(1, 1, "ecstatic")
 
 
 def test_emotion_feeling_does_not_exist():
+    """Chosen feeling must actually be in the list of provided words"""
     with pytest.raises(ValueError):
         Emotion(10, 10, "superb")
 
 
 def test_pleasantness_type():
+    """Pleasantness being given a string should raise a TypeError"""
     with pytest.raises(TypeError):
         Emotion('10', 10, "ecstatic")
 
