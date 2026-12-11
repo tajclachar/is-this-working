@@ -5,7 +5,7 @@
 * Semester: Fall 2026
 * Course: CS5001 - Intensive Foundations of Computer Science
 
-> A command-line check-in that tracks both a user's mood while taking a medication so
+> A command-line check-in that tracks a user's mood while taking a medication so
 > that at their next doctor's appointment they know, "is this working?"
 
 ![An Example Run of the Code](images/example_code_run.png)
@@ -14,7 +14,7 @@
 
 Whether you have ADHD, high blood pressure, or seasonal allergies might be taking meditatio to ease with symptoms. But regardless of the symptoms, how is the medication affecting your emotional state? Often times, a doctor will prescribe some medication and have a 30-day or 6-month check-in; The doctor asks how you've been feeling but your stuck wondering you could possible know exactly how you were feeling the last 30 days. And even if you do have an answer, you might give a super vague answer like "im fine" which doesn't help progress treatment. I've been in this same exact spot and am building a solution.
 
-Is This Working is a command line tool, built in Python. The program asks if you took a medication and which one specifically. In addition it asks how much energy and how pleasant the you are doing and then prompts you to choose a specific feeling. The program remembers each and every check-in you completed by saving it to a file so that you have a historical record. As for reporting, the program calculates your average mood on each medication against the days where no medication was taken. This allows you see if a medication is having a positive, negative, or neutral effect on your physical state.
+Is This Working is a command line tool, built in Python. The program asks if you took a medication and which one specifically. In addition it asks how much energy and how pleasant the you are doing and then prompts you to choose a specific feeling. The program remembers each and every check-in you completed by saving it to a file so that you have a historical record. As for reporting, the program calculates your average mood on each medication against the days where no medication was taken. This allows you see if a medication is having a positive, negative, or neutral effect on your emotional state.
 
 
 
@@ -24,7 +24,7 @@ Is This Working is a command line tool, built in Python. The program asks if you
 
 **Are you feeling better or worse because of your medication?** In creating the report, it was important to me to show a split of the findings by medication and also when the user didn't take any medication. Doing so makes this not just a journal, but an analytical comparison tool.
 
-**How is it being saved** Each entry is saved as a line in a JSON file and nothing gets overwritten.  and the data can be passed using different tools like Pandas or SQL.
+**How is it being saved** Each entry is saved as a line in a JSON file and nothing gets overwritten and the data can be parsed using different tools like Pandas or SQL.
 
 **A program that can grow** Each of the entries has a timestamp attached to it thus, comparison by day, month, year, can be analyzed. In addition, by using JSON lines, the saved file can be used for a website, pandas, or SQL to name a few.  It was important for me to not export this data in a method that couldn't be used and expanded on. After trying a strict JSON file, I landed on JSON Lines which will help me continue to build this project and reach the "reach goals".
 
@@ -34,14 +34,14 @@ Is This Working is a command line tool, built in Python. The program asks if you
 
 In the current state, Is This Working? is a command-line tool meaning it can be run straight from the terminal.
 
-1. How to start an entry?
+1. **How to start an entry?**
 ```bash
-   python main.py
-   ```
-1. **Pick your medication or pick `None`**: The user will be shown a list of different of medications will be prompted to choose one until the user enters one that is contained in the list
-2. **Rate your pleasantness and energy level**: Enter how pleasant you feel and how much energy you have on a scale from 1-10
-3. **Select a feeling**: From the presented list of feelings, choose the one that resonantes most with you
-4. **Read the report**: The report will show your average pleasantness level and energy level when you have taken each medication and when you have taken none at all.
+python main.py
+```
+1. **Pick your medication or pick `None`:** The user will be shown a list of different of medications will be prompted to choose one until the user enters one that is contained in the list
+2. **Rate your pleasantness and energy level:** Enter how pleasant you feel and how much energy you have on a scale from 1-10
+3. **Select a feeling:** From the presented list of feelings, choose the one that resonantes most with you
+4. **Read the report:** The report will show your average pleasantness level and energy level when you have taken each medication and when you have taken none at all.
 
 ```
 Please choose from the following list of medications:
@@ -126,7 +126,7 @@ if chosen_feeling not in EMOTIONS[quadrant]:
     raise ValueError("Please choose a feeling that's from the list")
 ```
 
-For each of the classes I created, I developed a sort of framework called TVC. This means, Type, Value and Clean. In each of the classes I wanted to make sure that I was validating the types of objects being passed in the class, the values were what they should be and that any values that needed cleaning were cleaned. In reference to the coed above, I raised a value error if the user didn't report an integer 1-10 because those are the bounds for the feelings quadrant. I also check if the the user choose a feeling thats in the exact quadrant they are in. If someone is high energy and high pleasantest, they should be reporting that they choose "sad". The reason I decided to do this validation inside the class itself is to ensure the objects that were being created are clean, thus decreasing the chance of an issue being caused upstream. Before the course, my code often assumed the user will input anything, but I've learned that defensive programming must be done.
+For each of the classes I created, I developed a sort of framework called TVC. This means, Type, Value and Clean. In each of the classes I wanted to make sure that I was validating the types of objects being passed in the class, the values were what they should be and that any values that needed cleaning were cleaned. In reference to the coed above, I raised a value error if the user didn't report an integer 1-10 because those are the bounds for the feelings quadrant. I also check if the the user choose a feeling thats in the exact quadrant they are in. If someone is high energy and high pleasantest, they can't choose "sad". The reason I decided to do this validation inside the class itself is to ensure the objects that were being created are clean, thus decreasing the chance of an issue being caused downstream. Before the course, my code often assumed the user will input anything, but I've learned that defensive programming must be done.
 
 
 #### Having the report use smaller functions as opposed to caclulating inside
