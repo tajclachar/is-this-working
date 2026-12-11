@@ -98,7 +98,8 @@ python main.py
 
 ## Code Review
 
-This program was the first in which I split it into many different files. The reason I did is to ensure organization and also collaboration. In the real world, projects are being touched on by many people, and organization makes working with others, smooth and efficient. In addition, the structure of my layout makes it easy to find things. Some functions are quite small because I wanted to break things down as this is a smart practice in computer programming. For this project, I started small, only having Medication as a class and had a few print statements. Overtime, I was able to split functions into different files, add different classes and add different methods. Here is an analysis of a few key pieces.
+This program was the first in which I split it into many different files. I did this to ensure organization and also collaboration. In the real world, projects are touched by many people, and organization makes working with others smooth and efficient. In addition, the structure of my layout makes it easy to find things. Some functions are quite small because I wanted to break things down, as this is a smart practice in computer programming. For this project, I started small, with only Medication as a class and a few print statements. Over time, I was able to split functions into different files, add different classes, and add different methods. Here is an analysis of a few key pieces.
+
 
 | File | Job |
 |---|---|
@@ -124,7 +125,8 @@ if entry.med_object is None:
         "times_per_day": None}
 ```
 
-To have a baseline comparison, I made sure that the user could create entries without a medication. Here, the medication object has to be converted into a dictionary because JSON can't save my direct object. I thought about using a placeholder like "N/A" instead of `None` but then I realized that doing so wouldn't allow for swift calculations in the future, making handling the data tougher downstream. I also decided to keep `None` for each of the values in the dictionary to ensure that the shape was staying the same as the other medications, again, ensuring consistency.
+To have a baseline comparison, I made sure that the user could create entries without a medication. Here, the medication object has to be converted into a dictionary because JSON can't save my direct object. I thought about using a placeholder like "N/A" instead of `None`, but then I realized that doing so wouldn't allow for swift calculations in the future, making handling the data tougher downstream. I also decided to keep `None` for each of the values in the dictionary to ensure that the shape stayed the same as the other medications, again ensuring consistency.
+
 
 
 #### Validation inside of each class
@@ -142,7 +144,7 @@ if chosen_feeling not in EMOTIONS[quadrant]:
     raise ValueError("Please choose a feeling that's from the list")
 ```
 
-For each of the classes I created, I developed a sort of framework called TVC. It means, Type, Value and Clean. In each of the classes I wanted to make sure that I was validating the types of objects being passed in the class, the values were what they should be and that any values that needed cleaning were cleaned. In reference to the code above, I raised a value error if the user didn't report an integer 1-10 because those are the bounds for the feelings quadrant. I also check if the user choose a feeling thats in the exact quadrant they are in. If someone is high energy and high pleasantness, they can't choose "sad". The reason I decided to do this validation inside the class itself is to ensure the objects that were being created are clean, thus decreasing the chance of an issue being caused downstream. Before the course, my code often assumed the user will input the correct thing, but I've learned that defensive programming must be done.
+For each of the classes I created, I developed a sort of framework called TVC. It stands for Type, Value, and Clean. In each of the classes, I wanted to make sure that I was validating the types of objects being passed into the class, that the values were what they should be, and that any values that needed cleaning were cleaned. In reference to the code above, I raised a ValueError if the user didn't report an integer 1-10 because those are the bounds for the feelings quadrant. I also check if the user chose a feeling that's in the exact quadrant they are in. If someone is high in energy and high in pleasantness, they can't choose "sad". The reason I decided to do this validation inside the class itself is to ensure the objects being created are clean, thus decreasing the chance of an issue being caused downstream. Before the course, my code often assumed the user would input the correct thing, but I've learned that defensive programming must be done.
 
 
 #### Having the report use smaller functions as opposed to calculating inside
@@ -164,24 +166,24 @@ final_report = "\n".join(report_list)
 return final_report
 ```
 
-One of the things I challenged myself to do is create functions that can be reused rather than hard coding. When I initially built report, I began by calculating the average levels individually and realized how messy the code was getting and that I could easily use a function to replicate the process in a cleaner and more efficient way. I also wanted to the project to be expandable. Initially, I hard coded in the two entries to what the report would look like but realized that if new medications were added, this would destroy testing and also cause the report to need to be restructured over and over again. By looping over the entries, the report is expandable with the amount of medications that are available. In addition, my initial instinct was to simply have report() end with a print statement, but I realized this would go against my desire to prioritize testing. Switching it to a return statement allows the values to easily tested in comparison. As for the medication names, I opted to have "No medication" as the label for entries lacking a medication as opposed to the None value that existed before.
+One of the things I challenged myself to do is create functions that can be reused rather than hard coding. When I initially built `report()`, I began by calculating the average levels individually and realized how messy the code was getting and that I could easily use a function to replicate the process in a cleaner and more efficient way. I also wanted the project to be expandable. Initially, I hard-coded the two medications into what the report would look like, but I realized that if new medications were added, this would destroy testing and also cause the report to need to be restructured over and over again. By looping over the entries, the report is expandable with the number of medications that are available. In addition, my initial instinct was to simply have `report()` end with a print statement, but I realized this would go against my desire to prioritize testing. Switching it to a return statement allows the values to be easily tested in comparison. As for the medication names, I opted to have "No medication" as the label for entries lacking a medication as opposed to the `None` value that existed before.
 
 
 ### Major Challenges
 
-**Dictionaries or lists:** The shape of my output for the data changed quite a few times due to differences in how I wanted the data to look. At first, I was simply exporting a dictionary a medication and its attributes but then realized I needed to figure out a way to group it. For singular entries, I though about putting each entry in a list but then decided against this because I wanted to be able to key in the future. The direction I took was putting each each into a dictionary that contains two smaller dictionaries (medication and emotion) and the date it was logged. As for the entire journal I took a slightly different approach. load_entries() loads all of the entries as dictionaries inside of a list. Lists are iterable and append in such a way that preserves order. This matters in terms of preserving a timeline, looping through the journal in order and it being able to grow in order.Moreover, this structure is vital for JSON Lines because it allows each entry to get saved to its own line. This makes adding a new entry very simple as it simply just adds a line to the file. This taught me a valuable lesson about planning the shape of data before building.
+**Dictionaries or lists:** The shape of my output for the data changed quite a few times due to differences in how I wanted the data to look. At first, I was simply exporting a dictionary of a medication and its attributes, but then I realized I needed to figure out a way to group it. For singular entries, I thought about putting each entry in a list but decided against this because I wanted to be able to use keys in the future. The direction I took was putting each entry into a dictionary that contains two smaller dictionaries (medication and emotion) and the date it was logged. As for the entire journal, I took a slightly different approach. `load_entries()` loads all of the entries as dictionaries inside of a list. Lists are iterable and append in such a way that preserves order. This matters in terms of preserving a timeline, looping through the journal in order, and letting it grow in order. Moreover, this structure is vital for JSON Lines because it allows each entry to get saved to its own line. This makes adding a new entry very simple since it simply adds a line to the file. This taught me a valuable lesson about planning the shape of data before building.
 
-**Using else statements:** I encountered a bug in code in which the days where there were no medications were getting skipped (`test_report_includes_no_medication_days`). This was extremely frustrating as the ability to not enter a medication was is important to providing a baseline to the analysis and well as provide flexibility for the user in terms of completing journal entries. The error in my code was using an else statement that ignored the entries without medication but thankfully due to my tests that I created, this error was caught
+**Using else statements:** I encountered a bug in my code in which the days with no medication were getting skipped. This was extremely frustrating, as the ability to not enter a medication is important for providing a baseline to the analysis as well as providing flexibility for the user in terms of completing journal entries. The error in my code was using an else statement that ignored the entries without medication, but thankfully this error was caught by a test I created, `test_report_includes_no_medication_days`.
 
-**The domino effect:** One of the things I learned very early on is that making small changes can have a catastrophic effect. I changed the inputs and outputs of a few functions, switching between dictionaries, lists, and the objects, themselves. These changes had downstream effects needing me to change many parts of my program. What this taught me is that creating a system that can be built out long term is extremely important. In addition, I realized how important having proper docstrings and notes was. Early on, I had a few moments where I couldn't figure out what the type was for my inputs and outputs. This forced me to learn the hard way that using type hints, and having thorough notes is indeed a proper practice for programmers.
+**The domino effect:** One of the things I learned very early on is that making small changes can have a catastrophic effect. I changed the inputs and outputs of a few functions, switching between dictionaries, lists, and the objects themselves. These changes had downstream effects that required me to change many parts of my program. What this taught me is that creating a system that can be built out long term is extremely important. In addition, I realized how important having proper docstrings and notes was. Early on, I had a few moments where I couldn't figure out what the type was for my inputs and outputs. This forced me to learn the hard way that using type hints and having thorough notes is indeed a proper practice for programmers.
 
 
-**Organization:** Organizing the files in this project was particularly difficult for me because in the past, I have dealt with a few different files. I had a couple moments of not being able to find files and realizing that a file became messy and had unrelated code. Organizing my code opened my eyes to how my program was going to look on a larger scale and how I needed to be thinking long term about the editions and changes I was making.
+**Organization:** Organizing the files in this project was particularly difficult for me because in the past, I had only dealt with a few different files. I had a couple of moments of not being able to find files and realizing that a file became messy and had unrelated code. Organizing my code opened my eyes to how my program was going to look on a larger scale and how I needed to be thinking long term about the additions and changes I was making.
 
 
 ## Example Runs
 
-I recorded the terminal sessions by using the script command. This is a command which saves everything that is show on the screen including the inputs that you typed.
+I recorded the terminal sessions by using the `script` command. This is a command which saves everything that is shown on the screen, including the inputs that you typed.
 
 ```bash
 script -q docs/example_run.txt python main.py
@@ -189,14 +191,15 @@ script -q docs/example_run.txt python main.py
 
 | File | What it shows |
 |---|---|
-| [docs/example_run.txt](docs/example_run.txt) | A typical nightly check in from start to finish, containing a chosen medication, emotion, feeling, entry and report |
-| [docs/manual_input_tests.txt](docs/manual_input_tests.txt) | An example of a journal entry with bad inputs. A medication thats not on the list, numbers that aren't in the bounds, feelings that aren't in the correct quadrant. When a poor input was provided, the user was prompted until providing an adequate value |
+| [docs/example_run.txt](docs/example_run.txt) | A typical nightly check-in from start to finish, containing a chosen medication, emotion, feeling, entry, and report |
+| [docs/manual_input_tests.txt](docs/manual_input_tests.txt) | An example of a journal entry with bad inputs. A medication that's not on the list, numbers that aren't in the bounds, feelings that aren't in the correct quadrant. When a poor input was provided, the user was prompted until providing an adequate value |
 
-![The rejecting invalid inputs from the user](images/bad_input.png)
+![The program rejecting invalid inputs from the user](images/bad_input.png)
+
 
 ## Testing
 
-This project showed me the importance of testing in the way that i caught my errors. I made extensive use of pytest for my different modules as well as providing a few doctests. I also ran each file it's own `if __name__ == "__main__":` while building so that I could test alongside building. Circling back to the domino-effect, testing helped me catch type errors while I changed the design of my program.
+This project showed me the importance of testing in the way that I caught my errors. I made extensive use of pytest for my different modules as well as providing a few doctests. I also ran each file on its own with `if __name__ == "__main__":` while building so that I could test alongside building. Circling back to the domino effect, testing helped me catch type errors while I changed the design of my program.
 
 ```bash
 python -m pytest -v
