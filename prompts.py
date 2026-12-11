@@ -52,5 +52,3 @@ def choice_in_dictionary(prompt: str, options: dict) -> str:
 
 
 if __name__ == "__main__":
-    ex_dict = {}
-    test_p = ""

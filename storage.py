@@ -128,4 +128,3 @@ if __name__ == "__main__":
 
     test_entry = entry_to_dict(testday)
     print(test_entry)
-    save_entries(testday)
