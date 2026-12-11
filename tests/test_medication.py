@@ -4,7 +4,8 @@ from medication import med_names, medication_library
 
 
 def test_medication__library_keys_are_lowercase():
-    """Testing if function properly contains lowered version of the keys"""
+    """Testing if function properly contains lowered version of the keys
+    so that they match the user's input"""
     key_list = ["adderall ir", "vyvanse"]
     assert list(medication_library().keys()) == key_list
 

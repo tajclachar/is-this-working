@@ -25,6 +25,8 @@ def make_medication():
 
 
 def test_medication_attributes():
+    """Test that a valid medication object stores each of its attributes
+    properly"""
     med = Medication("Vyvanse", 10, "mg", 1)
     assert med.name == "Vyvanse"
     assert med.dose == 10
@@ -33,31 +35,37 @@ def test_medication_attributes():
 
 
 def test_medication_float_dose():
+    """Check if a float dose is accepted"""
     med = Medication("Vyvanse", 2.5, "mg", 1)
     assert med.dose == 2.5
 
 
 def test_medication_name_strip_and_capitalization():
+    """Check if extra space and capitalization is kept"""
     med = Medication("      Adderall IR", 5, "mg", 2)
     assert med.name == "Adderall IR"
 
 
 def test_medication_dose_not_a_number():
+    """A dose of thats not a number raises a ValueError"""
     with pytest.raises(TypeError):
         Medication("Vyvanse", "10", "mg", 1)
 
 
 def test_medication_dose_of_zero():
+    """A dose of 0 raises a ValueError"""
     with pytest.raises(ValueError):
         Medication("Vyvanse", 0, "mg", 1)
 
 
 def test_medication_unit_not_available():
+    """Testing a dosage unit thats not in the allowed list"""
     with pytest.raises(ValueError):
         Medication("Vyvanse", 10, "lbs", 1)
 
 
 def test_medication_taken_zero_times_per_day():
+    """Taking a medication 0 times per day raises a ValueError"""
     with pytest.raises(ValueError):
         Medication("Adderall IR", 5, "mg", 0)
 
