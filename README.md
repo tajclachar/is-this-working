@@ -169,18 +169,23 @@ Key aspects could include pieces that your struggled on and/or pieces that you a
 
 **Dictionaries or list:s** The shape of my output for the data changed quite a few times due to differences in how I wanted the data to look. At first, I was simply exporting a dictionary a medication and its attributes but then realized I needed to figure out a way to group it. I though about putting it in a list but then decided against this because I wanted to be able to key in the future. The direction I took was putting each object into its own dictionary within a dictionary. Here, I built a list with dictionaries inside. Lists are iterable and append in such a way that preserves order. The dictionaries inside currently have the date the entry was logged as well as the medication and emotion objects in the form of dictionaries. Moreover, this structure is vital for JSON Lines.
 
-**Using else statements:**: I encountered a bug in code in which the days where there were no medications were getting skipped. This was extremely frustrating as the ability to not enter a medication was is important to providing a baseline to the analysis and well as provide flexibility for the user in terms of completing journal entries. The error in my code was using an else statement that ignored the entries without medication bt thankfully due to my tests hat I created, this error was caught
+**Using else statements:** I encountered a bug in code in which the days where there were no medications were getting skipped. This was extremely frustrating as the ability to not enter a medication was is important to providing a baseline to the analysis and well as provide flexibility for the user in terms of completing journal entries. The error in my code was using an else statement that ignored the entries without medication bt thankfully due to my tests hat I created, this error was caught
 
-**The domino effect**
+**The domino effect:** One of the things I learned very early on is that making small changes can have a catastrophic effect. I changed the inputs and outputs of a few function switching dictionaries, to lists, to the objects, themselves which all had downstream effects needing me to change many parts of my program. What this taught me is that creating a system that can be built out long term is extremely import. In addition, I realized how important having proper docstings and notes were. Early on, I had a few moments where I couldn't figure out what the type was for my inputs and outputs. This forced me to learn the hard way that using type hints, and having thorough notes is indeed a proper practice for programmers.
 
-1. Deciding where to hard code values
-2. Adding attirbutes to classes -> domino effect
-3. sectioning the code and having everything be in its own respective file
-4. Making the report look aesrhetic
+
+**Organization:** Organizing the files int his project was particulary difficult for me because in the past, I have dealt with a few different files. I had a couple moments of not being able to find files and realizing that a file became messy and had unrelated code. Organizing my code opened my eyes to how my function was going to look on a larger scale and how I needed to be thinking long term about the editions and changes I was making.
 
 
 ## Example Runs
 Explain how you documented running the project, and what we need to look for in your repository (text output from the project, small videos, links to videos on youtube of you running it, etc)
+
+| File | What it shows |
+|---|---|
+| [docs/example_run.txt](docs/example_run.txt) | An example of a run of the program |
+| [docs/manual_input_tests.txt](docs/manual_input_tests.txt) | An exmaple of a manual input|
+
+![The rejecting poor inputs from the user](images/bad_input.png)
 
 ## Testing
 How did you test your code? What did you do to make sure your code was correct? If you wrote unit tests, you can link to them here. If you did run tests, make sure you document them as text files, and include them in your submission.
