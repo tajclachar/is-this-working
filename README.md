@@ -217,19 +217,19 @@ python -m pytest -v
 
 Full results: [docs/test_results.txt](docs/test_results.txt)
 
-**Regression Tests:** It's important ot have regression tests which catch and find bugs so that they don't cause disruption. As described above, I wanted to handle certain domino-affect tests. This why I created `test_day_entry_no_medication` and `test_entry_to_dict_without_medication` which cover when an entry doesn't have a medication. Likewise, `test_report_includes_no_medication_days` helped catch the `else` bug mentioned earlier in the report.
+**Regression Tests:** It's important to have regression tests which catch and find bugs so that they don't cause disruption. As described above, I wanted to handle certain domino-effect bugs. This is why I created `test_day_entry_no_medication` and `test_entry_to_dict_without_medication`, which cover when an entry doesn't have a medication. Likewise, `test_report_includes_no_medication_days` helped catch the `else` bug mentioned earlier in the report.
 
-**Manual Testing:** Certain functions were hard to test like prompts.py since the inputs are based off of inputs from the user. Because of this, which can be noted in, manual_input_tests.txt, I tried many different inputs to break my code. For instance trying numbers that were out of bounds and medications that weren't listed were my way of acting like an unpredictable user, forcing my self to program defensively.
+**Manual Testing:** Certain functions, like those in `prompts.py`, were hard to test since the inputs are based off of inputs from the user. Because of this, as shown in `manual_input_tests.txt`, I tried many different inputs to break my code. For instance, trying numbers that were out of bounds and medications that weren't listed were my way of acting like an unpredictable user, forcing myself to program defensively.
 
-**Style Testing:** A good programmer maintains style, not only to keep things organized but also to enable collaboration. Programming can be both a collaborative and solo field but its important to code with style thats allows for both. I checked my code against PEP8 with `pycodestyle` and also used autopep8 to fix spacing. Doing so, I've reported 0 warning. In addition, I fixed long lines by hand to ensure proper formatting.
+**Style Testing:** A good programmer maintains style, not only to keep things organized but also to enable collaboration. Programming can be both a collaborative and solo field, but it's important to code with a style that allows for both. I checked my code against PEP 8 with `pycodestyle` and also used autopep8 to fix spacing. It now reports 0 warnings. In addition, I fixed long lines by hand to ensure proper formatting.
 
 ## Missing Features / What's Next
-I built this project, with the long term in mind, and this is only the start.
+I built this project with the long term in mind, and this is only the start.
 
 **User Control**
 1. Medications can't be added or removed by the user
 2. The user can't delete or edit an entry
-3. The default time of an entry is when its entered meaning you can add an "old" entry but it will be "keyed" to the time it was entered
+3. The default time of an entry is when it's entered, meaning you can add an "old" entry but it will be "keyed" to the time it was entered
 
 **Class customization**
 1. Adding the "manufacturer" attribute to the Medication class
@@ -239,7 +239,7 @@ I built this project, with the long term in mind, and this is only the start.
 1. AI summary and recommendation of what the user should do for the next steps
 
 **Expansion beyond the command line**
-1. Creating a website/app that can prompt the usr with the same questions and deliver the same results
+1. Creating a website/app that can prompt the user with the same questions and deliver the same results
 
 **Statistical Findings**
 1. Show whether the averages are impactful
@@ -249,8 +249,9 @@ I built this project, with the long term in mind, and this is only the start.
 
 ## Final Reflection
 
-In today's day and age, the job of a programmer is shifting. It's not just about knowing how to code but knowing how to test, handle bad input, and design systems. Now that AI can create extensive programs, its important to develop a deep understanding of the space that not even AI can be an expert at. In the past I wrote code assuming the user would put in the correct value, but now I understand that we programmers need to defensively program, imaging that the user will ry as hard as possible to break our functions. Doing so, has allowed me to gain a deeper understanding of my code. Knowing the exact inputs that my code can take but more importantly *cant* take, has widened my scope in my coding experience.
+In today's day and age, the job of a programmer is shifting. It's not just about knowing how to code but knowing how to test, handle bad input, and design systems. Now that AI can create extensive programs, it's important to develop a deep understanding of the space that not even AI can be an expert at. In the past, I wrote code assuming the user would put in the correct value, but now I understand that we programmers need to defensively program, imagining that the user will try as hard as possible to break our functions. Doing so has allowed me to gain a deeper understanding of my code. Knowing the exact inputs that my code can take, but more importantly *can't* take, has widened my scope in my coding experience.
 
-In the future, I want to continue learning and deepening my skills in python but also broaden my tech stack. Next semester I'll be learning Java (maybe I'll make a minecraft mod) and C. I've gotten a head start and have begun learning these as well as C++ which certain jobs I'm looking at are using. In addition, I'm also inserted in HTML, Swift, and Javascript. Although, I know Python which is a high level language, the skills I've learned have started to develop the skill of learning a language and interpreting which is vital to learning other languages. I'm so excited for what's next.
+In the future, I want to continue learning and deepening my skills in Python but also broaden my tech stack. Next semester I'll be learning Java (maybe I'll make a Minecraft mod) and C. I've gotten a head start and have begun learning these as well as C++, which certain jobs I'm looking at are using. In addition, I'm also interested in HTML, Swift, and JavaScript. Although I know Python, which is a high-level language, the skills I've learned have started to develop the skill of learning and interpreting a language, which is vital to learning other languages. I'm so excited for what's next.
 
-One thing I took from this class is that learning is super easy when you enjoy what you are doing. In fact, it makes you excited to learn, working way past your scheduled hours just because you want to get something done so badly. I have loved my time working on this project. Its a topic that means a lot to me and I've loved the process of seeing it get built out. In addition, it's been the perfect type of challenge. Instead of watching random Youtube videos, I'm tackling situation head on and leaping over obstacles as they come. This type of meaningful work and project based learning is something that I will continue to seek out and pursue for the rest of my life.
+One thing I took from this class is that learning is super easy when you enjoy what you are doing. In fact, it makes you excited to learn, working way past your scheduled hours just because you want to get something done so badly. I have loved my time working on this project. It's a topic that means a lot to me and I've loved the process of seeing it get built out. In addition, it's been the perfect type of challenge. Instead of watching random YouTube videos, I'm tackling situations head-on and leaping over obstacles as they come. This type of meaningful work and project-based learning is something that I will continue to seek out and pursue for the rest of my life.
+
