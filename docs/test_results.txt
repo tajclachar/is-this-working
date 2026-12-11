@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/tajclachar/Documents/Courses/CS5001/fa26-final-project-tajclachar/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/tajclachar/Documents/Courses/CS5001/fa26-final-project-tajclachar
+collecting ... collected 40 items
+
+tests/test_emotions.py::test_choose_quadrant_pleasant_high PASSED        [  2%]
+tests/test_emotions.py::test_choose_quadrant_pleasant_low PASSED         [  5%]
+tests/test_emotions.py::test_choose_quadrant_unpleasant_low PASSED       [  7%]
+tests/test_emotions.py::test_choose_quadrant_unpleasant_high PASSED      [ 10%]
+tests/test_emotions.py::test_key_in_emotions_dictionary PASSED           [ 12%]
+tests/test_emotions.py::test_feeling_words_are_lowercase PASSED          [ 15%]
+tests/test_emotions.py::test_every_feeling_has_a_definition PASSED       [ 17%]
+tests/test_medication.py::test_medication__library_keys_are_lowercase PASSED [ 20%]
+tests/test_medication.py::test_med_names_keep_capitalization PASSED      [ 22%]
+tests/test_models.py::test_medication_attributes PASSED                  [ 25%]
+tests/test_models.py::test_medication_float_dose PASSED                  [ 27%]
+tests/test_models.py::test_medication_name_strip_and_capitalization PASSED [ 30%]
+tests/test_models.py::test_medication_dose_not_a_number PASSED           [ 32%]
+tests/test_models.py::test_medication_dose_of_zero PASSED                [ 35%]
+tests/test_models.py::test_medication_unit_not_available PASSED          [ 37%]
+tests/test_models.py::test_medication_taken_zero_times_per_day PASSED    [ 40%]
+tests/test_models.py::test_emotion_attributes PASSED                     [ 42%]
+tests/test_models.py::test_emotion_pleasantness_level_too_low PASSED     [ 45%]
+tests/test_models.py::test_emotion_pleasantness_level_too_high PASSED    [ 47%]
+tests/test_models.py::test_emotion_energy_level_too_high PASSED          [ 50%]
+tests/test_models.py::test_emotion_energy_level_too_low PASSED           [ 52%]
+tests/test_models.py::test_emotion_feeling_from_wrong_quadrant PASSED    [ 55%]
+tests/test_models.py::test_emotion_feeling_does_not_exist PASSED         [ 57%]
+tests/test_models.py::test_pleasantness_type PASSED                      [ 60%]
+tests/test_models.py::test_day_entry_with_medication PASSED              [ 62%]
+tests/test_models.py::test_day_entry_no_medication PASSED                [ 65%]
+tests/test_models.py::test_day_entry_medication_object_type PASSED       [ 67%]
+tests/test_models.py::test_day_entry_str_without_medication PASSED       [ 70%]
+tests/test_stats.py::test_average_level_empty_list PASSED                [ 72%]
+tests/test_stats.py::test_average_pleasantness_level PASSED              [ 75%]
+tests/test_stats.py::test_average_energy_level PASSED                    [ 77%]
+tests/test_stats.py::test_entries_by_medication_groups_correctly PASSED  [ 80%]
+tests/test_stats.py::test_entries_by_medication_empty_list PASSED        [ 82%]
+tests/test_stats.py::test_report_empty_journal PASSED                    [ 85%]
+tests/test_stats.py::test_report_totals PASSED                           [ 87%]
+tests/test_stats.py::test_report_shows_each_medication PASSED            [ 90%]
+tests/test_stats.py::test_report_includes_no_medication_days PASSED      [ 92%]
+tests/test_storage.py::test_entry_to_dict_with_medication PASSED         [ 95%]
+tests/test_storage.py::test_entry_to_dict_without_medication PASSED      [ 97%]
+tests/test_storage.py::test_entry_to_dict_emotion PASSED                 [100%]
+
+============================== 40 passed in 0.03s ==============================

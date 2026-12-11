@@ -44,9 +44,6 @@ In the current state, Is This Working? is a command-line tool meaning it can be 
 4. **Read the report**: The report will show your average pleasantness level and energy level when you have taken each medication and when you have taken none at all.
 
 ```
-(.venv) tajclachar@Tajs-MacBook-Pro-2 fa26-final-project-tajclachar % /Users/tajclachar/Documents/Courses/CS5001/fa2
-6-final-project-tajclachar/.venv/bin/python /Users/tajclachar/Documents/Courses/CS5001/fa26-final-project-tajclachar
-/main.py
 Please choose from the following list of medications:
 Adderall IR, Vyvanse, None
 > None
@@ -84,7 +81,6 @@ By medication
     Pleasantness: 8.2   Energy: 6.8
   Vyvanse (2 check-ins)
     Pleasantness: 5.5   Energy: 6.0
->
 ```
 
 ## Installation Instructions
@@ -204,7 +200,7 @@ python -m pytest -v
 | [test_storage.py](tests/test_storage.py) | 3 | Entries convert to dictionaries correctly, with and without medication |
 | [test_medication.py](tests/test_medication.py) | 2 | The medication list's keys and display names |
 
-![Pytests Results](images/pytests_results.png)
+[Pytests Results](images/ptest_results.txt)
 
 **Regression Tests:** Although I had tests upstream, its important to make them downstream as well. As described above, I wanted to handle certain domino-affect teests. This why I created `test_day_entry_no_medication` and `test_entry_to_dict_without_medication` which cover when an entry doesn't have a medication. Likewise I also created the test, `test_report_includes_no_medication_days` helped catch the `else` bug mentioned earlier in the report
 
