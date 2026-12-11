@@ -193,11 +193,24 @@ script -q docs/example_run.txt python main.py
 ![The rejecting invalid inputs from the user](images/bad_input.png)
 
 ## Testing
-How did you test your code? What did you do to make sure your code was correct? If you wrote unit tests, you can link to them here. If you did run tests, make sure you document them as text files, and include them in your submission.
 
-I ran unit test as well as having dock test and one things that I made sure I did is underneath that most of my code. You'll see the block that see if__name it was_main that's something that I did often times so I could keep testing my code as I went o one thing that was really good though, which I didn't realize that the start was how important test files are because the test files ended up creating whenever I would make her change. I would have a domino effect. I actually would see those errors in real time so that was a really important thing that I'm definitely gonna keep doing i.
+This project showed me the importance of tesing in the way that i caught my errors. I made extensive use of pytests for my differen modules as well as providing a few doctests. I also ran each file its on `if __name__ == "__main__":` while building so that I could test alongside building. Circling back to the domino-effect, testing helped me catch type errors while I changed the design of my program.
 
-> _Make it easy for us to know you *ran the project* and *tested the project* before you submitted this report!_
+```bash
+python -m pytest -v
+```
+
+| Test file | Tests | What it checks |
+|---|---|---|
+| [test_models.py](tests/test_models.py) | 19 | Each class rejects wrong types and out-of-range values |
+| [test_emotions.py](tests/test_emotions.py) | 7 | Every combination of levels lands in the right quadrant |
+| [test_stats.py](tests/test_stats.py) | 9 | Averages, grouping, and the report, including an empty journal |
+| [test_storage.py](tests/test_storage.py) | 3 | Entries convert to dictionaries correctly, with and without medication |
+| [test_medication.py](tests/test_medication.py) | 2 | The medication list's keys and display names |
+
+![Pytests Results](images/pytests_results.png)
+
+
 
 
 ## Missing Features / What's Next
