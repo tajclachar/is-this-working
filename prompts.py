@@ -59,6 +59,3 @@ def choice_in_dictionary(prompt: str, options: dict) -> str:
             print("Please select an options from the selection of choices")
         else:
             return raw_user_input
-
-
-if __name__ == "__main__":
