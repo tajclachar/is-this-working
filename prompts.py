@@ -2,11 +2,21 @@
 errors."""
 
 
-def int_in_range(prompt, lower_bound=1, upper_bound=10):
+def int_in_range(prompt: str, lower_bound: int = 1,
+                 upper_bound: int = 10) -> int:
     """Return a integer value between and including the upper lower bounds of
-    an input"""
+    an input
 
-    # Using a while True loop to that the user is prompted until they
+        Args:
+        prompt (str): a string asking the user a question
+        lower_bound (int): an lower bounds for the range
+        upper_bound (int) the upper bounds for the range
+
+    Returns:
+        int: returns an integer
+    """
+
+    # Using a while True loop so that the user is prompted until they
     # correctly input.
     while True:
         user_number_input = (input(prompt)).strip()
