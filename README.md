@@ -90,9 +90,17 @@ By medication
 ```
 
 ## Installation Instructions
-If we wanted to run this project locally, what would we need to do?  If we need to get API key's include that information, and also command line startup commands to execute the project. If you have a lot of dependencies, you can also include a requirements.txt file, but make sure to include that we need to run `pip install -r requirements.txt` or something similar.
 
-First
+For this program to function, you will need ot have Python 3.10+. There isn't anything that my function is depended on but pytest, pycodestyle, and autopep8 are installed to a virtual environment for testing.
+
+```bash
+git clone https://github.com/neu-cs5001/fa26-final-project-tajclachar.git
+cd fa26-final-project-tajclachar
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python main.py
+```
 
 ## Code Review
 Go over key aspects of code in this section. Both link to the file, include snippets in this report (make sure to use the [coding blocks](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#code)).  Grading wise, we are looking for that you understand your code and what you did.
