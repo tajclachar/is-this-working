@@ -105,6 +105,49 @@ python main.py
 ## Code Review
 Go over key aspects of code in this section. Both link to the file, include snippets in this report (make sure to use the [coding blocks](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#code)).  Grading wise, we are looking for that you understand your code and what you did.
 
+This program was the first in which I split it into many different files. The reason I did is to ensure organization and also collaborativeness. In the real world, projects are being touched on by many people, and organized is something very easy and simply that can working with others, smooth and efficient. In addition, the structure of my layout makes it easy to find things. The reason I have certain functions are quite small is because I wanted to break things down as this is a smart practice in computer programming. For this project, I started small, only having Medication as a class and had a few print statements. Overtime, I was able to split functions into different files, add different classes and add different methods. Here are a few analysis of my code
+
+#### Handing entries without a medication
+
+```python
+if entry.med_object is None:
+    medication_info = {
+        "medication_name": None,
+        "dose": None,
+        "dosage_unit": None,
+        "times_per_day": None}
+```
+
+To have a baseline comparison, I made sure that the user could create entries without amedicaiton. Here, the medication object have to be converted into a dictionary because JSON can't save my direct object. I thought about using a placeholder like "N/A" instead of none but then I realized that doing so wouldn't allow for swift calculations in the future, making handling the data tougher downstream. I also, decided to keep `None` for each of the values in the dictionary to ensure that the shape was staying the same as the other medications, again, ensuring consistency.
+
+
+#### Validation inside of each class
+```python
+# Value Check
+if pleasantness_level > 10 or pleasantness_level < 1:
+    raise ValueError("Please only input a value 1-10")
+if energy_level > 10 or energy_level < 1:
+    raise ValueError("Please only input a value 1-10")
+quadrant = choose_quadrant(pleasantness_level, energy_level)
+if chosen_feeling not in EMOTIONS[quadrant]:
+    raise ValueError("Please choose a feeling that's from the list")
+```
+
+For each of the classes I created, I developed a sort of framework called TVC. This means, Type, Value and Clean. In each of the classes I wanted to make sure that I was validating the types of objects being passed in the class, the values were what they should be and that any values that needed cleaning were cleaned. In reference to the coed above, I raised a value error if the user didn't report an integer 1-10 because those are the bounds for the feelings quadrant. I also check if the the user choose a feeling thats in the exact quadrant they are in. If someone is high energy and high pleasantest, they should be reporting that they choose "sad". The reason I decided to do this validation inside the class itself is to ensure the objects that were being created are clean, thus decreasing the chance of an issue being caused upstream. Before the course, my code often assumed the user will input anything, but I've learned that defensive programming must be done.
+
+
+
+
+| File | Job |
+|---|---|
+| [main.py](main.py) | Run the entire journal entry check-in |
+| [models.py](models.py) | Holds `Medication`, `Emotion`, and `DayEntry` classes |
+| [emotions.py](emotions.py) | Functions related to emotion and pleasantness |
+| [medication.py](medication.py) | The medications taht the user can choose from |
+| [prompts.py](prompts.py) | Prompting the user for inputs |
+| [storage.py](storage.py) | Converting, saving, and loading journal entries |
+| [stats.py](stats.py) | Averages, groups findings by medication and formatting the report |
+
 ### Major Challenges
 Key aspects could include pieces that your struggled on and/or pieces that you are proud of and want to show off.
 
