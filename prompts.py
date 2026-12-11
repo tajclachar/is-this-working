@@ -4,7 +4,7 @@ errors."""
 
 def int_in_range(prompt: str, lower_bound: int = 1,
                  upper_bound: int = 10) -> int:
-    """Return a integer value between and including the upper lower bounds of
+    """Return an integer value between and including the upper lower bounds of
     an input
 
         Args:
@@ -42,7 +42,7 @@ def int_in_range(prompt: str, lower_bound: int = 1,
 
 
 def choice_in_dictionary(prompt: str, options: dict) -> str:
-    """Returns an a clean version of the users option
+    """Returns a clean version of the users option
 
     Args:
         prompt (str): a string asking the user a question
