@@ -85,7 +85,7 @@ By medication
 
 ## Installation Instructions
 
-For this program to function, you will need ot have Python 3.10+. There isn't anything that my function is depended on but pytest, pycodestyle, and autopep8 are installed to a virtual environment for testing.
+For this program to function, you will need ot have Python 3.10+. There isn't anything outside of Python that my function is depended. The following, pytest, pycodestyle, and autopep8 are installed to a virtual environment for testing.
 
 ```bash
 git clone https://github.com/neu-cs5001/fa26-final-project-tajclachar.git
@@ -98,9 +98,11 @@ python main.py
 
 ## Code Review
 
-This program was the first in which I split it into many different files. The reason I did is to ensure organization and also collaborativeness. In the real world, projects are being touched on by many people, and organized is something very easy and simply that can working with others, smooth and efficient. In addition, the structure of my layout makes it easy to find things. The reason I have certain functions are quite small is because I wanted to break things down as this is a smart practice in computer programming. For this project, I started small, only having Medication as a class and had a few print statements. Overtime, I was able to split functions into different files, add different classes and add different methods. Here are a few analysis of my code
+This program was the first in which I split it into many different files. The reason I did is to ensure organization and also collaborativeness. In the real world, projects are being touched on by many people, and organized is something very easy and simply that can working with others, smooth and efficient. In addition, the structure of my layout makes it easy to find things. The reason I have certain functions are quite small is because I wanted to break things down as this is a smart practice in computer programming. For this project, I started small, only having Medication as a class and had a few print statements. Overtime, I was able to split functions into different files, add different classes and add different methods. Here is an analysis of a few key pieces.
 
 #### Handing entries without a medication
+
+Code found in -> [storage.py](storage.py)
 
 ```python
 if entry.med_object is None:
@@ -115,6 +117,9 @@ To have a baseline comparison, I made sure that the user could create entries wi
 
 
 #### Validation inside of each class
+
+Code found in -> [models.py](models.py)
+
 ```python
 # Value Check
 if pleasantness_level > 10 or pleasantness_level < 1:
@@ -130,6 +135,9 @@ For each of the classes I created, I developed a sort of framework called TVC. T
 
 
 #### Having the report use smaller functions as opposed to caclulating inside
+
+Code found in -> [stats.py](stats.py)
+
 ```python
 for med_name, med_entries in entries_by_medication(entries).items():
     if med_name is None:
@@ -145,8 +153,6 @@ final_report = "\n".join(report_list)
 return final_report
 ```
 
-One of the things I challenged myself to do is create functions that can be reused rather than hard coding. When I initially built report, I began by calculating the average levels individually and realized how messy the code was getting and that I could easily use a function to replicate the process in a cleaner and more efficient way. I also wanted to the project to be expandable. Initially, I hard coded in the two entries to what the report would look like but realized that if new medications were added, this would destroy testing and also cause the report to need to be restructured over and over again. By looping over the entries, The report is expandable with the amount of medications that are available. In addition, my intial instinct was to simply have report() end wuth a priunt statement, but I realized this would go against my desire to prioritize testing. Switching it to a return statement allows the values to easily tested in comparison. As for the medication names, I opted to have "No medication" as the label for entries lacking a medication as opposed to the None value that existed before.
-
 | File | Job |
 |---|---|
 | [main.py](main.py) | Run the entire journal entry check-in |
@@ -156,6 +162,9 @@ One of the things I challenged myself to do is create functions that can be reus
 | [prompts.py](prompts.py) | Prompting the user for inputs |
 | [storage.py](storage.py) | Converting, saving, and loading journal entries |
 | [stats.py](stats.py) | Averages, groups findings by medication and formatting the report |
+
+One of the things I challenged myself to do is create functions that can be reused rather than hard coding. When I initially built report, I began by calculating the average levels individually and realized how messy the code was getting and that I could easily use a function to replicate the process in a cleaner and more efficient way. I also wanted to the project to be expandable. Initially, I hard coded in the two entries to what the report would look like but realized that if new medications were added, this would destroy testing and also cause the report to need to be restructured over and over again. By looping over the entries, The report is expandable with the amount of medications that are available. In addition, my intial instinct was to simply have report() end wuth a priunt statement, but I realized this would go against my desire to prioritize testing. Switching it to a return statement allows the values to easily tested in comparison. As for the medication names, I opted to have "No medication" as the label for entries lacking a medication as opposed to the None value that existed before.
+
 
 ### Major Challenges
 
