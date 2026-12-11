@@ -6,33 +6,33 @@
 * Course: CS5001 - Intensive Foundations of Computer Science
 
 > A command-line check-in that tracks a user's mood while taking a medication so
-> that at their next doctor's appointment they know, "is this working?"
+> that at their next doctor's appointment they know, "Is this working?"
 
 ![An Example Run of the Code](images/example_code_run.png)
 
 ## Description
 
-Whether you have ADHD, high blood pressure, or seasonal allergies, you might be taking medication to ease your symptoms. But regardless of the symptoms, how is the medication affecting your emotional state? Often times, a doctor will prescribe some medication and have a 30-day or 6-month check-in; the doctor asks how you've been feeling but you're stuck wondering how you could possible know exactly how you were feeling the last 30 days. And even if you do have an answer, you might give a super vague answer like "I'm fine" which doesn't help progress treatment. I've been in this same exact spot and am building a solution.
+Whether you have ADHD, high blood pressure, or seasonal allergies, you might be taking medication to ease your symptoms. But regardless of the symptoms, how is the medication affecting your emotional state? Oftentimes, a doctor will prescribe some medication and have a 30-day or 6-month check-in; the doctor asks how you've been feeling but you're stuck wondering how you could possibly know exactly how you were feeling over the last 30 days. And even if you do have an answer, you might give a super vague answer like "I'm fine," which doesn't help progress treatment. I've been in this same exact spot and am building a solution.
 
-Is This Working? is a command line tool, built in Python. The program asks if you took a medication and which one specifically. In addition it asks how much energy you have and and how pleasant you feel and then prompts you to choose a specific feeling. The program remembers each and every check-in you completed by saving it to a file so that you have a historical record. As for reporting, the program calculates your average mood on each medication against the days where no medication was taken. This allows you to see if a medication is having a positive, negative, or neutral effect on your emotional state.
+Is This Working? is a command-line tool built in Python. The program asks if you took a medication and which one specifically. In addition, it asks how much energy you have and how pleasant you feel, and then prompts you to choose a specific feeling. The program remembers each and every check-in you completed by saving it to a file so that you have a historical record. As for reporting, the program calculates your average mood on each medication against the days where no medication was taken. This allows you to see if a medication is having a positive, negative, or neutral effect on your emotional state.
 
 
 
 ## Key Features
 
-**The importance of naming the feeling:** Russell's Circumplex Model of Affect uses two different attributes to place you in four quadrants. These two attributes are pleasantness and energy. On the surface, this just places a person in four vague categories, but what's more important is the specific feelings and emotions inside of each quadrant. I wanted the user to have the freedom to pick their pleasantness and energy on a scale of 1-10 but then after, the user is forced to choose a more specific emotion that they resonate with. Personally, I've always found putting a name to a feeling to be a great first step in confronting it. I want this exact experience for the user.
+**The importance of naming the feeling:** Russell's Circumplex Model of Affect uses two different attributes to place you in four quadrants. These two attributes are pleasantness and energy. On the surface, this just places a person in four vague categories, but what's more important is the specific feelings and emotions inside of each quadrant. I wanted the user to have the freedom to pick their pleasantness and energy on a scale of 1-10, but afterward, the user is forced to choose a more specific emotion that they resonate with. Personally, I've always found putting a name to a feeling to be a great first step in confronting it. I want this exact experience for the user.
 
-**Are you feeling better or worse because of your medication?** In creating the report, it was important to me to show a split of the findings by medication and also when the user didn't take any medication. Doing so makes this not just a journal, but an analytical comparison tool.
+**Are you feeling better or worse because of your medication?** In creating the report, it was important to me to show a split of the findings by medication and also when the user didn't take any medication. Doing so makes this not just a journal but an analytical comparison tool.
 
-**How is it being saved:** Each entry is saved as a line in a JSON file and, so that nothing nothing gets overwritten and the data can be parsed using different tools like Pandas or SQL.
+**How is it being saved:** Each entry is saved as its own line in a JSON Lines file, so nothing gets overwritten, and the data can be parsed using different tools like Pandas or SQL.
 
-**A program that can grow:** Each of the entries has a timestamp attached to it, so comparison by day, month, year, can be analyzed. In addition, by using JSON Lines, the saved file can be used for a website, pandas, or SQL to name a few.  It was important for me to not export this data in a method that couldn't be used and expanded on. After trying a strict JSON file, I landed on JSON Lines which will help me continue to build this project and reach the "reach goals".
+**A program that can grow:** Each of the entries has a timestamp attached to it, so comparisons by day, month, or year can be analyzed. In addition, by using JSON Lines, the saved file can be used for a website, pandas, or SQL, to name a few. It was important for me to not export this data in a method that couldn't be used and expanded on. After trying a strict JSON file, I landed on JSON Lines, which will help me continue to build this project and reach the "reach goals".
 
 
 
 ## Guide
 
-In the current state, Is This Working? is a command-line tool meaning it can be run straight from the terminal.
+In the current state, Is This Working? is a command-line tool, meaning it can be run straight from the terminal.
 
 1. **How to start an entry?**
    ```bash
@@ -85,7 +85,7 @@ By medication
 
 ## Installation Instructions
 
-For this program to function, you will need to have Python 3.10+. There isn't anything outside of Python that my program depends on. The following: pytest, pycodestyle, and autopep8 are installed to a virtual environment for testing.
+For this program to function, you will need to have Python 3.10+. There isn't anything outside of Python that my program depends on. pytest, pycodestyle, and autopep8 are installed in a virtual environment for testing.
 
 ```bash
 git clone https://github.com/neu-cs5001/fa26-final-project-tajclachar.git
