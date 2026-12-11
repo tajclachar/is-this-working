@@ -1,4 +1,4 @@
-# Is this Working? - Final Project Report
+# Is This Working? - Final Project Report
 
 * Student Name: Taj Clachar
 * Github Username: tajclachar
@@ -8,6 +8,7 @@
 > A command-line check-in that tracks both a user's mood while taking a medication so
 > that at their next doctor's appointment they know, "is this working?"
 
+![An Example Run of the Code](images/example_code_run.png)
 
 ## Description
 
@@ -33,7 +34,60 @@ Is This Working is a command line tool, built in Python. The program asks if you
 ## Guide
 How do we run your project? What should we do to see it in action? - Note this isn't installing, this is actual use of the project.. If it is a website, you can point towards the gui, use screenshots, etc talking about features.
 
-At the moment the waiter on this project is by using the command line and running it after doing so you'll be prompted with a few different questions such as did you take a medication and list them and also list none if you actually didn't take one then it'll also ask you how you're feeling on a pleasant and energy level on a scale of one to 10 doing so allow you to be presented with a different options. You can actually choose a feeling that more so associated with that your Feeling.
+In the current state, Is This Working is a command-line tool meaning it can be run straight from the terminal.
+
+1. How to start an entry?
+```bash
+   python main.py
+   ```
+2. **Pick your medication or pick `None`**: The user will be shown a list of different of medications will be prompted to choose one until the user enters one that is contained in the list
+3. **Rate your pleasantness and energy level**: Enter how pleasant you feel and how much energy you have on a scale from 1-10
+4. **Select a feeling**: From the presented list of feelings, choose the one that resonantes most with you
+5. **Read the report**: The report will show your average pleasantness level and energy level when you have taken each medication and when you have taken none at all.
+
+```
+(.venv) tajclachar@Tajs-MacBook-Pro-2 fa26-final-project-tajclachar % /Users/tajclachar/Documents/Courses/CS5001/fa2
+6-final-project-tajclachar/.venv/bin/python /Users/tajclachar/Documents/Courses/CS5001/fa26-final-project-tajclachar
+/main.py
+Please choose from the following list of medications:
+Adderall IR, Vyvanse, None
+> None
+How pleasant are you feeling on a scale of 1-10?
+> 10
+How much energy do you have on a scale of 1-10?
+> 7
+Which of these feelings do you resonate most with right now?
+ecstatic, optimistic, loved
+> optimistic
+
+
+Here is your journal entry report!
+
+Date: 2026-12-10 19:08:15.316367-05:00
+You felt...
+Pleasantness Level (1-10): 10
+Energy Level (1-10): 7
+Feeling... Optimistic
+
+
+JSON file 'entries.jsonl' has been updated!
+
+===== Is This Working? Report =====
+Total check-ins: 13
+
+Overall
+  Pleasantness: 7.31
+  Energy:       6.69
+
+By medication
+  Adderall IR (6 check-ins)
+    Pleasantness: 7.17   Energy: 6.83
+  No medication (5 check-ins)
+    Pleasantness: 8.2   Energy: 6.8
+  Vyvanse (2 check-ins)
+    Pleasantness: 5.5   Energy: 6.0
+>
+```
 
 ## Installation Instructions
 If we wanted to run this project locally, what would we need to do?  If we need to get API key's include that information, and also command line startup commands to execute the project. If you have a lot of dependencies, you can also include a requirements.txt file, but make sure to include that we need to run `pip install -r requirements.txt` or something similar.
