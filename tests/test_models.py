@@ -129,6 +129,7 @@ def test_pleasantness_type():
 
 
 def test_day_entry_with_medication():
+    """Check if a DayEntry object properly stores its attributes"""
     med = make_medication()
     entry = DayEntry(TESTING_DATE, med, make_emotion())
     assert entry.logged_at == TESTING_DATE
@@ -136,15 +137,19 @@ def test_day_entry_with_medication():
 
 
 def test_day_entry_no_medication():
+    """Entries can take no medication, None"""
     entry = DayEntry(TESTING_DATE, None, make_emotion())
     assert entry.med_object is None
 
 
 def test_day_entry_medication_object_type():
+    """A string is nto a valid input for medication"""
     with pytest.raises(TypeError):
         DayEntry(TESTING_DATE, "Vyvanse", make_emotion())
 
 
 def test_day_entry_str_without_medication():
+    """If the entry doesn't have a medication, its not included in the
+    print statement"""
     entry = DayEntry(TESTING_DATE, None, make_emotion())
     assert "Medication:" not in str(entry)
