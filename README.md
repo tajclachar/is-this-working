@@ -178,14 +178,19 @@ Key aspects could include pieces that your struggled on and/or pieces that you a
 
 
 ## Example Runs
-Explain how you documented running the project, and what we need to look for in your repository (text output from the project, small videos, links to videos on youtube of you running it, etc)
+
+I recorded the terminal sessions buy using the script command. This is a command which saves everything that is show on the screen including the inputs that you typed.
+
+```bash
+script -q docs/example_run.txt python main.py
+```
 
 | File | What it shows |
 |---|---|
-| [docs/example_run.txt](docs/example_run.txt) | An example of a run of the program |
-| [docs/manual_input_tests.txt](docs/manual_input_tests.txt) | An exmaple of a manual input|
+| [docs/example_run.txt](docs/example_run.txt) | A typical nightly check in from start to finish, containing a chosen medication, emotion, feeling, entry and report |
+| [docs/manual_input_tests.txt](docs/manual_input_tests.txt) | An example of a journal entry with bad inputs. A medication thats not on the list, numbers that aren't in the bounds, feelings that aren't in the correct quadrant. When a poor input was provided, the user was prompted until providing an adequate value |
 
-![The rejecting poor inputs from the user](images/bad_input.png)
+![The rejecting invalid inputs from the user](images/bad_input.png)
 
 ## Testing
 How did you test your code? What did you do to make sure your code was correct? If you wrote unit tests, you can link to them here. If you did run tests, make sure you document them as text files, and include them in your submission.
