@@ -12,21 +12,21 @@
 
 ## Description
 
-Whether you have ADHD, high blood pressure, or seasonal allergies might be taking meditatio to ease with symptoms. But regardless of the symptoms, how is the medication affecting your emotional state? Often times, a doctor will prescribe some medication and have a 30-day or 6-month check-in; The doctor asks how you've been feeling but your stuck wondering you could possible know exactly how you were feeling the last 30 days. And even if you do have an answer, you might give a super vague answer like "im fine" which doesn't help progress treatment. I've been in this same exact spot and am building a solution.
+Whether you have ADHD, high blood pressure, or seasonal allergies you might be taking medication to ease with symptoms. But regardless of the symptoms, how is the medication affecting your emotional state? Often times, a doctor will prescribe some medication and have a 30-day or 6-month check-in; The doctor asks how you've been feeling but you're stuck wondering you could possible know exactly how you were feeling the last 30 days. And even if you do have an answer, you might give a super vague answer like "im fine" which doesn't help progress treatment. I've been in this same exact spot and am building a solution.
 
-Is This Working is a command line tool, built in Python. The program asks if you took a medication and which one specifically. In addition it asks how much energy and how pleasant the you are doing and then prompts you to choose a specific feeling. The program remembers each and every check-in you completed by saving it to a file so that you have a historical record. As for reporting, the program calculates your average mood on each medication against the days where no medication was taken. This allows you see if a medication is having a positive, negative, or neutral effect on your emotional state.
+Is This Working is a command line tool, built in Python. The program asks if you took a medication and which one specifically. In addition it asks how much energy and how pleasant you are doing and then prompts you to choose a specific feeling. The program remembers each and every check-in you completed by saving it to a file so that you have a historical record. As for reporting, the program calculates your average mood on each medication against the days where no medication was taken. This allows you see if a medication is having a positive, negative, or neutral effect on your emotional state.
 
 
 
 ## Key Features
 
-**The importance of naming the feeling:** Russell's Circumplex Model of Affect uses two different attributes to place you in four quadrants. These two attributes are pleasantness and energy. On the surface, this just places a person in four vague categories, but whats more important is the specific feelings and emotions inside of each quadrant. I wanted the user to have the freedom to pick their pleasantness and emotion on a scale of 1-10 but then after, the user is forced to choose a more specific emotion that they resonate with. Personally, I've always found putting a name to a feeling to be a great first step in confronting it. I want this exact experience for the user.
+**The importance of naming the feeling:** Russell's Circumplex Model of Affect uses two different attributes to place you in four quadrants. These two attributes are pleasantness and energy. On the surface, this just places a person in four vague categories, but whats more important is the specific feelings and emotions inside of each quadrant. I wanted the user to have the freedom to pick their pleasantness and energy on a scale of 1-10 but then after, the user is forced to choose a more specific emotion that they resonate with. Personally, I've always found putting a name to a feeling to be a great first step in confronting it. I want this exact experience for the user.
 
 **Are you feeling better or worse because of your medication?** In creating the report, it was important to me to show a split of the findings by medication and also when the user didn't take any medication. Doing so makes this not just a journal, but an analytical comparison tool.
 
-**How is it being saved** Each entry is saved as a line in a JSON file and nothing gets overwritten and the data can be parsed using different tools like Pandas or SQL.
+**How is it being saved:** Each entry is saved as a line in a JSON file and nothing gets overwritten and the data can be parsed using different tools like Pandas or SQL.
 
-**A program that can grow** Each of the entries has a timestamp attached to it thus, comparison by day, month, year, can be analyzed. In addition, by using JSON lines, the saved file can be used for a website, pandas, or SQL to name a few.  It was important for me to not export this data in a method that couldn't be used and expanded on. After trying a strict JSON file, I landed on JSON Lines which will help me continue to build this project and reach the "reach goals".
+**A program that can grow:** Each of the entries has a timestamp attached to it thus, comparison by day, month, year, can be analyzed. In addition, by using JSON lines, the saved file can be used for a website, pandas, or SQL to name a few.  It was important for me to not export this data in a method that couldn't be used and expanded on. After trying a strict JSON file, I landed on JSON Lines which will help me continue to build this project and reach the "reach goals".
 
 
 
@@ -38,9 +38,9 @@ In the current state, Is This Working? is a command-line tool meaning it can be 
 ```bash
 python main.py
 ```
-1. **Pick your medication or pick `None`:** The user will be shown a list of different of medications will be prompted to choose one until the user enters one that is contained in the list
+1. **Pick your medication or pick `None`:** The user will be shown a list of medications and will be prompted to choose one until the user enters one that is contained in the list
 2. **Rate your pleasantness and energy level:** Enter how pleasant you feel and how much energy you have on a scale from 1-10
-3. **Select a feeling:** From the presented list of feelings, choose the one that resonants most with you
+3. **Select a feeling:** From the presented list of feelings, choose the one that resonates most with you
 4. **Read the report:** The report will show your average pleasantness level and energy level when you have taken each medication and when you have taken none at all.
 
 ```
@@ -85,7 +85,7 @@ By medication
 
 ## Installation Instructions
 
-For this program to function, you will need ot have Python 3.10+. There isn't anything outside of Python that my function is depended. The following, pytest, pycodestyle, and autopep8 are installed to a virtual environment for testing.
+For this program to function, you will need to have Python 3.10+. There isn't anything outside of Python that my function is depended. The following, pytest, pycodestyle, and autopep8 are installed to a virtual environment for testing.
 
 ```bash
 git clone https://github.com/neu-cs5001/fa26-final-project-tajclachar.git
@@ -98,9 +98,20 @@ python main.py
 
 ## Code Review
 
-This program was the first in which I split it into many different files. The reason I did is to ensure organization and also collaborativeness. In the real world, projects are being touched on by many people, and organized is something very easy and simply that can working with others, smooth and efficient. In addition, the structure of my layout makes it easy to find things. The reason I have certain functions are quite small is because I wanted to break things down as this is a smart practice in computer programming. For this project, I started small, only having Medication as a class and had a few print statements. Overtime, I was able to split functions into different files, add different classes and add different methods. Here is an analysis of a few key pieces.
+This program was the first in which I split it into many different files. The reason I did is to ensure organization and also collaboration. In the real world, projects are being touched on by many people, and organized is something very easy and simply that can working with others, smooth and efficient. In addition, the structure of my layout makes it easy to find things. The reason I have certain functions are quite small is because I wanted to break things down as this is a smart practice in computer programming. For this project, I started small, only having Medication as a class and had a few print statements. Overtime, I was able to split functions into different files, add different classes and add different methods. Here is an analysis of a few key pieces.
 
-#### Handing entries without a medication
+| File | Job |
+|---|---|
+| [main.py](main.py) | Run the entire journal entry check-in |
+| [models.py](models.py) | Holds `Medication`, `Emotion`, and `DayEntry` classes |
+| [emotions.py](emotions.py) | Functions related to emotion and pleasantness |
+| [medication.py](medication.py) | The medications that the user can choose from |
+| [prompts.py](prompts.py) | Prompting the user for inputs |
+| [storage.py](storage.py) | Converting, saving, and loading journal entries |
+| [stats.py](stats.py) | Averages, groups findings by medication and formatting the report |
+
+
+#### Handling entries without a medication
 
 Code found in -> [storage.py](storage.py)
 
@@ -113,7 +124,7 @@ if entry.med_object is None:
         "times_per_day": None}
 ```
 
-To have a baseline comparison, I made sure that the user could create entries without amedicaiton. Here, the medication object have to be converted into a dictionary because JSON can't save my direct object. I thought about using a placeholder like "N/A" instead of none but then I realized that doing so wouldn't allow for swift calculations in the future, making handling the data tougher downstream. I also, decided to keep `None` for each of the values in the dictionary to ensure that the shape was staying the same as the other medications, again, ensuring consistency.
+To have a baseline comparison, I made sure that the user could create entries without a medication. Here, the medication object has to be converted into a dictionary because JSON can't save my direct object. I thought about using a placeholder like "N/A" instead of `None` but then I realized that doing so wouldn't allow for swift calculations in the future, making handling the data tougher downstream. I also, decided to keep `None` for each of the values in the dictionary to ensure that the shape was staying the same as the other medications, again, ensuring consistency.
 
 
 #### Validation inside of each class
@@ -131,7 +142,7 @@ if chosen_feeling not in EMOTIONS[quadrant]:
     raise ValueError("Please choose a feeling that's from the list")
 ```
 
-For each of the classes I created, I developed a sort of framework called TVC. This means, Type, Value and Clean. In each of the classes I wanted to make sure that I was validating the types of objects being passed in the class, the values were what they should be and that any values that needed cleaning were cleaned. In reference to the coed above, I raised a value error if the user didn't report an integer 1-10 because those are the bounds for the feelings quadrant. I also check if the the user choose a feeling thats in the exact quadrant they are in. If someone is high energy and high pleasantest, they can't choose "sad". The reason I decided to do this validation inside the class itself is to ensure the objects that were being created are clean, thus decreasing the chance of an issue being caused downstream. Before the course, my code often assumed the user will input anything, but I've learned that defensive programming must be done.
+For each of the classes I created, I developed a sort of framework called TVC. This means, Type, Value and Clean. In each of the classes I wanted to make sure that I was validating the types of objects being passed in the class, the values were what they should be and that any values that needed cleaning were cleaned. In reference to the code above, I raised a value error if the user didn't report an integer 1-10 because those are the bounds for the feelings quadrant. I also check if the the user choose a feeling thats in the exact quadrant they are in. If someone is high energy and high pleasantest, they can't choose "sad". The reason I decided to do this validation inside the class itself is to ensure the objects that were being created are clean, thus decreasing the chance of an issue being caused downstream. Before the course, my code often assumed the user will input anything, but I've learned that defensive programming must be done.
 
 
 #### Having the report use smaller functions as opposed to calculating inside
@@ -153,34 +164,24 @@ final_report = "\n".join(report_list)
 return final_report
 ```
 
-| File | Job |
-|---|---|
-| [main.py](main.py) | Run the entire journal entry check-in |
-| [models.py](models.py) | Holds `Medication`, `Emotion`, and `DayEntry` classes |
-| [emotions.py](emotions.py) | Functions related to emotion and pleasantness |
-| [medication.py](medication.py) | The medications that the user can choose from |
-| [prompts.py](prompts.py) | Prompting the user for inputs |
-| [storage.py](storage.py) | Converting, saving, and loading journal entries |
-| [stats.py](stats.py) | Averages, groups findings by medication and formatting the report |
-
-One of the things I challenged myself to do is create functions that can be reused rather than hard coding. When I initially built report, I began by calculating the average levels individually and realized how messy the code was getting and that I could easily use a function to replicate the process in a cleaner and more efficient way. I also wanted to the project to be expandable. Initially, I hard coded in the two entries to what the report would look like but realized that if new medications were added, this would destroy testing and also cause the report to need to be restructured over and over again. By looping over the entries, The report is expandable with the amount of medications that are available. In addition, my initial instinct was to simply have report() end with a print statement, but I realized this would go against my desire to prioritize testing. Switching it to a return statement allows the values to easily tested in comparison. As for the medication names, I opted to have "No medication" as the label for entries lacking a medication as opposed to the None value that existed before.
+One of the things I challenged myself to do is create functions that can be reused rather than hard coding. When I initially built report, I began by calculating the average levels individually and realized how messy the code was getting and that I could easily use a function to replicate the process in a cleaner and more efficient way. I also wanted to the project to be expandable. Initially, I hard coded in the two entries to what the report would look like but realized that if new medications were added, this would destroy testing and also cause the report to need to be restructured over and over again. By looping over the entries, the report is expandable with the amount of medications that are available. In addition, my initial instinct was to simply have report() end with a print statement, but I realized this would go against my desire to prioritize testing. Switching it to a return statement allows the values to easily tested in comparison. As for the medication names, I opted to have "No medication" as the label for entries lacking a medication as opposed to the None value that existed before.
 
 
 ### Major Challenges
 
 **Dictionaries or lists:** The shape of my output for the data changed quite a few times due to differences in how I wanted the data to look. At first, I was simply exporting a dictionary a medication and its attributes but then realized I needed to figure out a way to group it. For singular entries, I though about putting each entry in a list but then decided against this because I wanted to be able to key in the future. The direction I took was putting each each into a dictionary that contains two smaller dictionaries (medication and emotion) and the date it was logged. As for the entire journal I took a slightly different approach. load_entries() loads all of the entries as dictionaries inside of a list. Lists are iterable and append in such a way that preserves order. This matters in terms of preserving a timeline, looping through the journal in order and it being able to grow in order.Moreover, this structure is vital for JSON Lines because it allows each entry to get saved to its own line. This makes adding a new entry very simple as it simply just adds a line to the file. This taught me a valuable lesson about planning the shape of data before building.
 
-**Using else statements:** I encountered a bug in code in which the days where there were no medications were getting skipped. This was extremely frustrating as the ability to not enter a medication was is important to providing a baseline to the analysis and well as provide flexibility for the user in terms of completing journal entries. The error in my code was using an else statement that ignored the entries without medication but thankfully due to my tests that I created, this error was caught
+**Using else statements:** I encountered a bug in code in which the days where there were no medications were getting skipped (`test_report_includes_no_medication_days`). This was extremely frustrating as the ability to not enter a medication was is important to providing a baseline to the analysis and well as provide flexibility for the user in terms of completing journal entries. The error in my code was using an else statement that ignored the entries without medication but thankfully due to my tests that I created, this error was caught
 
-**The domino effect:** One of the things I learned very early on is that making small changes can have a catastrophic effect. I changed the inputs and outputs of a few function switching dictionaries, to lists, to the objects, themselves which all had downstream effects needing me to change many parts of my program. What this taught me is that creating a system that can be built out long term is extremely import. In addition, I realized how important having proper docstings and notes were. Early on, I had a few moments where I couldn't figure out what the type was for my inputs and outputs. This forced me to learn the hard way that using type hints, and having thorough notes is indeed a proper practice for programmers.
+**The domino effect:** One of the things I learned very early on is that making small changes can have a catastrophic effect. I changed the inputs and outputs of a few function switching dictionaries, to lists, to the objects, themselves which all had downstream effects needing me to change many parts of my program. What this taught me is that creating a system that can be built out long term is extremely import. In addition, I realized how important having proper docstrings and notes were. Early on, I had a few moments where I couldn't figure out what the type was for my inputs and outputs. This forced me to learn the hard way that using type hints, and having thorough notes is indeed a proper practice for programmers.
 
 
-**Organization:** Organizing the files int his project was particulary difficult for me because in the past, I have dealt with a few different files. I had a couple moments of not being able to find files and realizing that a file became messy and had unrelated code. Organizing my code opened my eyes to how my function was going to look on a larger scale and how I needed to be thinking long term about the editions and changes I was making.
+**Organization:** Organizing the files it this project was particularly difficult for me because in the past, I have dealt with a few different files. I had a couple moments of not being able to find files and realizing that a file became messy and had unrelated code. Organizing my code opened my eyes to how my function was going to look on a larger scale and how I needed to be thinking long term about the editions and changes I was making.
 
 
 ## Example Runs
 
-I recorded the terminal sessions buy using the script command. This is a command which saves everything that is show on the screen including the inputs that you typed.
+I recorded the terminal sessions by using the script command. This is a command which saves everything that is show on the screen including the inputs that you typed.
 
 ```bash
 script -q docs/example_run.txt python main.py
@@ -209,9 +210,11 @@ python -m pytest -v
 | [test_storage.py](tests/test_storage.py) | 3 | Entries convert to dictionaries correctly, with and without medication |
 | [test_medication.py](tests/test_medication.py) | 2 | The medication list's keys and display names |
 
-[Pytests Results](docs/test_results.txt)
+![All 40 tests passing](images/pytests_results.png)
 
-**Regression Tests:** Although I had tests upstream, its important ot have regression tests which catch and find bugs so that they don't cause disruption. As described above, I wanted to handle certain domino-affect tests. This why I created `test_day_entry_no_medication` and `test_entry_to_dict_without_medication` which cover when an entry doesn't have a medication. Likewise I also created the test, `test_report_includes_no_medication_days` helped catch the `else` bug mentioned earlier in the report
+Full results: [docs/test_results.txt](docs/test_results.txt)
+
+**Regression Tests:** It's important ot have regression tests which catch and find bugs so that they don't cause disruption. As described above, I wanted to handle certain domino-affect tests. This why I created `test_day_entry_no_medication` and `test_entry_to_dict_without_medication` which cover when an entry doesn't have a medication. Likewise I also created the test, `test_report_includes_no_medication_days` helped catch the `else` bug mentioned earlier in the report
 
 **Manual Testing:** Certain functions were hard to test like prompts.py since the inputs are based off of inputs from the user. Because of this, which can be noted in, manual_input_tests.txt, I tried many different inputs to break my code. For instance trying numbers that were out of bounds and medications that weren't listed were my way of acting like an unpredictable user, forcing my self to program defensively.
 
@@ -243,8 +246,8 @@ I built this project, with the long term in mind, and this is only the start.
 
 ## Final Reflection
 
-In today's day and age, the job of a programmer is shifting. Its not just about knowing how to code but knowing how to test, handle bad input, and design systems. Now that AI can create extensive programs, its important to develop a deep understanding of the space that not even AI can be an expert at. In the past I wrote code assuming the user would put in the correct value, but now I understand that we programmers need to defensively program, imaging that the user will ry as hard as possible to break our functions. Doing so, has allowed me to gain a deeper understand of my code. Knowing the exact inputs that my code can take but more importantly *cant* take, has widen my scope in my coding experience.
+In today's day and age, the job of a programmer is shifting. Its not just about knowing how to code but knowing how to test, handle bad input, and design systems. Now that AI can create extensive programs, its important to develop a deep understanding of the space that not even AI can be an expert at. In the past I wrote code assuming the user would put in the correct value, but now I understand that we programmers need to defensively program, imaging that the user will ry as hard as possible to break our functions. Doing so, has allowed me to gain a deeper understand of my code. Knowing the exact inputs that my code can take but more importantly *cant* take, has widened my scope in my coding experience.
 
-In the future, I want to continue learning and deepening my skills in python but also broaden my tech stack. Next semester I'll be learning Java (maybe I'll make a minecraft mod) and C. I've gotten a head start and have begun learning these as well as C++ which certain jobs I'm looking at are using. Inn addition, I'm also inserted in HTML, Swift, and Javascript. Although, I know Python which is a high level language, the skills I've learned have started to develop the skill of learning a language and interpreting which is vital to learning other languages. I'm so excited for wham next.
+In the future, I want to continue learning and deepening my skills in python but also broaden my tech stack. Next semester I'll be learning Java (maybe I'll make a minecraft mod) and C. I've gotten a head start and have begun learning these as well as C++ which certain jobs I'm looking at are using.  addition, I'm also inserted in HTML, Swift, and Javascript. Although, I know Python which is a high level language, the skills I've learned have started to develop the skill of learning a language and interpreting which is vital to learning other languages. I'm so excited for whats next.
 
 One thing I took from this class is that learning is super easy when you enjoy what you are doing. In fact, it makes you excited to learn, working way past your scheduled hours just because you want to get something done so badly. I have loved my time working on this project. Its a topic that means a lot to me and I've loved the process of seeing it get built out. In addition, It's been the perfect type of challenge. Instead of watching random youtube videos, I'm tackling situation head on and leaping over obstacles as they come. This type of meaningful work and project based learning is something that I will continue to seek out and pursue for the rest of my life.
