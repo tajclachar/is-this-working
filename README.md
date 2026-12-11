@@ -136,7 +136,23 @@ if chosen_feeling not in EMOTIONS[quadrant]:
 For each of the classes I created, I developed a sort of framework called TVC. This means, Type, Value and Clean. In each of the classes I wanted to make sure that I was validating the types of objects being passed in the class, the values were what they should be and that any values that needed cleaning were cleaned. In reference to the coed above, I raised a value error if the user didn't report an integer 1-10 because those are the bounds for the feelings quadrant. I also check if the the user choose a feeling thats in the exact quadrant they are in. If someone is high energy and high pleasantest, they should be reporting that they choose "sad". The reason I decided to do this validation inside the class itself is to ensure the objects that were being created are clean, thus decreasing the chance of an issue being caused upstream. Before the course, my code often assumed the user will input anything, but I've learned that defensive programming must be done.
 
 
+#### Having the report use smaller functions as opposed to caclulating inside
+```python
+for med_name, med_entries in entries_by_medication(entries).items():
+    if med_name is None:
+        med_name = "No medication"
+    pleasantness = average_level(med_entries, "pleasantness_level")
+    energy = average_level(med_entries, "energy_level")
 
+    report_list.append(f"  {med_name} ({len(med_entries)} check-ins)")
+    report_list.append(
+        f"    Pleasantness: {pleasantness}   Energy: {energy}")
+
+final_report = "\n".join(report_list)
+return final_report
+```
+
+One of the things I challenged myself to do is create functions that can be reused rather than hard coding. When I initially built report, I began by calculating the average levels individually and realized how messy the code was getting and that I could easily use a function to replicate the process in a cleaner and more efficient way. I also wanted to the project to be expandable. Initially, I hard coded in the two entries to what the report would look like but realized that if new medications were added, this would destroy testing and also cause the report to need to be restructured over and over again. By looping over the entries, The report is expandable with the amount of medications that are available. In addition, my intial instinct was to simply have report() end wuth a priunt statement, but I realized this would go against my desire to prioritize testing. Switching it to a return statement allows the values to easily tested in comparison. As for the medication names, I opted to have "No medication" as the label for entries lacking a medication as opposed to the None value that existed before.
 
 | File | Job |
 |---|---|
@@ -151,11 +167,16 @@ For each of the classes I created, I developed a sort of framework called TVC. T
 ### Major Challenges
 Key aspects could include pieces that your struggled on and/or pieces that you are proud of and want to show off.
 
-1. Choosing between lists and dictionaries
-2. Deciding where to hard code values
-3. Adding attirbutes to classes -> domino effect
-4. sectioning the code and having everything be in its own respective file
-5. Making the report look aesrhetic
+**Dictionaries or list:s** The shape of my output for the data changed quite a few times due to differences in how I wanted the data to look. At first, I was simply exporting a dictionary a medication and its attributes but then realized I needed to figure out a way to group it. I though about putting it in a list but then decided against this because I wanted to be able to key in the future. The direction I took was putting each object into its own dictionary within a dictionary. Here, I built a list with dictionaries inside. Lists are iterable and append in such a way that preserves order. The dictionaries inside currently have the date the entry was logged as well as the medication and emotion objects in the form of dictionaries. Moreover, this structure is vital for JSON Lines.
+
+**Using else statements:**: I encountered a bug in code in which the days where there were no medications were getting skipped. This was extremely frustrating as the ability to not enter a medication was is important to providing a baseline to the analysis and well as provide flexibility for the user in terms of completing journal entries. The error in my code was using an else statement that ignored the entries without medication bt thankfully due to my tests hat I created, this error was caught
+
+**The domino effect**
+
+1. Deciding where to hard code values
+2. Adding attirbutes to classes -> domino effect
+3. sectioning the code and having everything be in its own respective file
+4. Making the report look aesrhetic
 
 
 ## Example Runs
