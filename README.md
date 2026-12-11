@@ -168,7 +168,7 @@ One of the things I challenged myself to do is create functions that can be reus
 
 ### Major Challenges
 
-**Dictionaries or list:s** The shape of my output for the data changed quite a few times due to differences in how I wanted the data to look. At first, I was simply exporting a dictionary a medication and its attributes but then realized I needed to figure out a way to group it. I though about putting it in a list but then decided against this because I wanted to be able to key in the future. The direction I took was putting each object into its own dictionary within a dictionary. Here, I built a list with dictionaries inside. Lists are iterable and append in such a way that preserves order. The dictionaries inside currently have the date the entry was logged as well as the medication and emotion objects in the form of dictionaries. Moreover, this structure is vital for JSON Lines.
+**Dictionaries or list:s** The shape of my output for the data changed quite a few times due to differences in how I wanted the data to look. At first, I was simply exporting a dictionary a medication and its attributes but then realized I needed to figure out a way to group it. For singular entries, I though about putting each entry in a list but then decided against this because I wanted to be able to key in the future. The direction I took was putting each each into a dictionary that contains two smaller dictionaries (medication and emotion) and the date it was logged. As for the entire journal I took a slightly different approach. load_entries() loads all of the entries as dictionaries inside of a list. Lists are iterable and append in such a way that preserves order. This matters in terms of preserving a timeline, looping through the journal in order and it being able to grow in order.Moreover, this structure is vital for JSON Lines because it allows each entry to get saved to its own line. This makes adding a new entry very simple as it simply just adds a line to the file. This taught me a valuable lesson about planning the shape of data before building.
 
 **Using else statements:** I encountered a bug in code in which the days where there were no medications were getting skipped. This was extremely frustrating as the ability to not enter a medication was is important to providing a baseline to the analysis and well as provide flexibility for the user in terms of completing journal entries. The error in my code was using an else statement that ignored the entries without medication bt thankfully due to my tests hat I created, this error was caught
 
@@ -209,9 +209,9 @@ python -m pytest -v
 | [test_storage.py](tests/test_storage.py) | 3 | Entries convert to dictionaries correctly, with and without medication |
 | [test_medication.py](tests/test_medication.py) | 2 | The medication list's keys and display names |
 
-[Pytests Results](images/ptest_results.txt)
+[Pytests Results](docs/test_results.txt)
 
-**Regression Tests:** Although I had tests upstream, its important to make them downstream as well. As described above, I wanted to handle certain domino-affect teests. This why I created `test_day_entry_no_medication` and `test_entry_to_dict_without_medication` which cover when an entry doesn't have a medication. Likewise I also created the test, `test_report_includes_no_medication_days` helped catch the `else` bug mentioned earlier in the report
+**Regression Tests:** Although I had tests upstream, its important ot have regression tests which catch and find bugs so that they don't cause disruption. As described above, I wanted to handle certain domino-affect teests. This why I created `test_day_entry_no_medication` and `test_entry_to_dict_without_medication` which cover when an entry doesn't have a medication. Likewise I also created the test, `test_report_includes_no_medication_days` helped catch the `else` bug mentioned earlier in the report
 
 **Manual Testing:** Certain functions were hared to test like prompts.py since the inputs are based off of inputs from the user. Because of this, which can be noted in, manual_input_tests.txt, I tried many different inputs to break my code. For instance trying numbers that were out of bounds and medications that weren't listed were my way of acting like an unpredictable user, forcing my self to program defensively.
 
@@ -220,22 +220,24 @@ python -m pytest -v
 ## Missing Features / What's Next
 I built this project, with the long term in mind, and this is only the start.
 
-**Class customization**
+**User Control**
 1. Medications can't be added or removed by the user
 2. The user can't delete or edit an entry
 3. The default time of an entry is when its entered meaning you can add an "old" entry but it will be "keyed" to the time it was entered
-4. Adding the "manufacturer" attribute to the Medication class
-5. Adding a class called "Goals" which would would be used to show the user their goal sand to remind them of them
+
+**Class customization**
+1. Adding the "manufacturer" attribute to the Medication class
+2. Adding a class called "Goals" which would would be used to show the user their goal sand to remind them of them
 
 **AI integration**
 1. AI summary and recommendation of what the user should do for the next steps
 
-**Expansion ast a command-line tool**
+**Expansion beyond the command line**
 1. Creating a website/app that can prompt the usr with the same questions and deliver the same results
 
 **Statistical Findings**
 1. Show whether the averages are impactful
-2. Show the most felt and least felt emotion by medication
+2. Show the most felt and least felt quadrant by medication
 3. Show the most felt and least felt feeling by medication
 4. Break all findings down aggregated by different dates since each entry contains a date that isn't yet being utilized
 
