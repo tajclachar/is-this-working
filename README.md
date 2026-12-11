@@ -196,7 +196,7 @@ script -q docs/example_run.txt python main.py
 
 ## Testing
 
-This project showed me the importance of testing in the way that i caught my errors. I made extensive use of pytests for my different modules as well as providing a few doctests. I also ran each file its on `if __name__ == "__main__":` while building so that I could test alongside building. Circling back to the domino-effect, testing helped me catch type errors while I changed the design of my program.
+This project showed me the importance of testing in the way that i caught my errors. I made extensive use of pytest for my different modules as well as providing a few doctests. I also ran each file it's own `if __name__ == "__main__":` while building so that I could test alongside building. Circling back to the domino-effect, testing helped me catch type errors while I changed the design of my program.
 
 ```bash
 python -m pytest -v
@@ -214,7 +214,7 @@ python -m pytest -v
 
 Full results: [docs/test_results.txt](docs/test_results.txt)
 
-**Regression Tests:** It's important ot have regression tests which catch and find bugs so that they don't cause disruption. As described above, I wanted to handle certain domino-affect tests. This why I created `test_day_entry_no_medication` and `test_entry_to_dict_without_medication` which cover when an entry doesn't have a medication. Likewise I also created the test, `test_report_includes_no_medication_days` helped catch the `else` bug mentioned earlier in the report
+**Regression Tests:** It's important ot have regression tests which catch and find bugs so that they don't cause disruption. As described above, I wanted to handle certain domino-affect tests. This why I created `test_day_entry_no_medication` and `test_entry_to_dict_without_medication` which cover when an entry doesn't have a medication. Likewise, `test_report_includes_no_medication_days` helped catch the `else` bug mentioned earlier in the report.
 
 **Manual Testing:** Certain functions were hard to test like prompts.py since the inputs are based off of inputs from the user. Because of this, which can be noted in, manual_input_tests.txt, I tried many different inputs to break my code. For instance trying numbers that were out of bounds and medications that weren't listed were my way of acting like an unpredictable user, forcing my self to program defensively.
 
@@ -230,7 +230,7 @@ I built this project, with the long term in mind, and this is only the start.
 
 **Class customization**
 1. Adding the "manufacturer" attribute to the Medication class
-2. Adding a class called "Goals" which would would be used to show the user their goal sand to remind them of them
+2. Adding a class called "Goals" which would be used to show the user their goals and to remind them of them
 
 **AI integration**
 1. AI summary and recommendation of what the user should do for the next steps
@@ -246,8 +246,8 @@ I built this project, with the long term in mind, and this is only the start.
 
 ## Final Reflection
 
-In today's day and age, the job of a programmer is shifting. Its not just about knowing how to code but knowing how to test, handle bad input, and design systems. Now that AI can create extensive programs, its important to develop a deep understanding of the space that not even AI can be an expert at. In the past I wrote code assuming the user would put in the correct value, but now I understand that we programmers need to defensively program, imaging that the user will ry as hard as possible to break our functions. Doing so, has allowed me to gain a deeper understand of my code. Knowing the exact inputs that my code can take but more importantly *cant* take, has widened my scope in my coding experience.
+In today's day and age, the job of a programmer is shifting. It's not just about knowing how to code but knowing how to test, handle bad input, and design systems. Now that AI can create extensive programs, its important to develop a deep understanding of the space that not even AI can be an expert at. In the past I wrote code assuming the user would put in the correct value, but now I understand that we programmers need to defensively program, imaging that the user will ry as hard as possible to break our functions. Doing so, has allowed me to gain a deeper understanding of my code. Knowing the exact inputs that my code can take but more importantly *cant* take, has widened my scope in my coding experience.
 
-In the future, I want to continue learning and deepening my skills in python but also broaden my tech stack. Next semester I'll be learning Java (maybe I'll make a minecraft mod) and C. I've gotten a head start and have begun learning these as well as C++ which certain jobs I'm looking at are using.  addition, I'm also inserted in HTML, Swift, and Javascript. Although, I know Python which is a high level language, the skills I've learned have started to develop the skill of learning a language and interpreting which is vital to learning other languages. I'm so excited for what's next.
+In the future, I want to continue learning and deepening my skills in python but also broaden my tech stack. Next semester I'll be learning Java (maybe I'll make a minecraft mod) and C. I've gotten a head start and have begun learning these as well as C++ which certain jobs I'm looking at are using. In addition, I'm also inserted in HTML, Swift, and Javascript. Although, I know Python which is a high level language, the skills I've learned have started to develop the skill of learning a language and interpreting which is vital to learning other languages. I'm so excited for what's next.
 
-One thing I took from this class is that learning is super easy when you enjoy what you are doing. In fact, it makes you excited to learn, working way past your scheduled hours just because you want to get something done so badly. I have loved my time working on this project. Its a topic that means a lot to me and I've loved the process of seeing it get built out. In addition, It's been the perfect type of challenge. Instead of watching random youtube videos, I'm tackling situation head on and leaping over obstacles as they come. This type of meaningful work and project based learning is something that I will continue to seek out and pursue for the rest of my life.
+One thing I took from this class is that learning is super easy when you enjoy what you are doing. In fact, it makes you excited to learn, working way past your scheduled hours just because you want to get something done so badly. I have loved my time working on this project. Its a topic that means a lot to me and I've loved the process of seeing it get built out. In addition, it's been the perfect type of challenge. Instead of watching random Youtube videos, I'm tackling situation head on and leaping over obstacles as they come. This type of meaningful work and project based learning is something that I will continue to seek out and pursue for the rest of my life.
