@@ -1,4 +1,5 @@
-"""analysis.py - Analyzing the journal entries using pandas and SQL (Duck DB)"""
+"""analysis.py - Analyzing the journal entries using pandas and SQL
+(Duck DB)"""
 
 import pandas as pd
 import duckdb
@@ -69,9 +70,10 @@ def sql_mood_by_medication(path: str = DATA_FILE) -> pd.DataFrame:
         and average energy.
     """
 
-
     query = f"""
-        SELECT coalesce(medication.medication_name, 'No medication') as medication, count(*) as check_ins, ROUND(AVG(emotion.pleasantness_level),2) as
+        SELECT coalesce(medication.medication_name, 'No medication')
+        as medication, count(*) as check_ins,
+        ROUND(AVG(emotion.pleasantness_level),2) as
         avg_pleasantness, ROUND(AVG(emotion.energy_level),2) as avg_energy
         FROM read_json_auto('{path}')
         GROUP BY medication.medication_name
@@ -88,6 +90,3 @@ if __name__ == "__main__":
     print(journal.columns)
     print("Here is the mood by medication output: \n", mood_by_medication(journal))
     print("Here is the mood by medication output done using duckdb though: \n", sql_mood_by_medication(DATA_FILE))
-
-    # print(journal[["logged_at", "medication", "pleasantness",
-    #                "energy", "feeling"]].head())
