@@ -1,12 +1,9 @@
-# Is This Working? - Final Project Report
-
-* Student Name: Taj Clachar
-* Github Username: tajclachar
-* Semester: Fall 2026
-* Course: CS5001 - Intensive Foundations of Computer Science
+# Is This Working?
 
 > A command-line check-in that tracks a user's mood while taking a medication so
 > that at their next doctor's appointment they know, "Is this working?"
+
+*Started as my final project for CS5001 at Northeastern (Fall 2026). I'm now continuing to build it.*
 
 ![An Example Run of the Code](images/example_code_run.png)
 
@@ -85,11 +82,11 @@ By medication
 
 ## Installation Instructions
 
-For this program to function, you will need to have Python 3.10+. There isn't anything outside of Python that my program depends on. pytest, pycodestyle, and autopep8 are installed in a virtual environment for testing.
+For this program to function, you will need Python 3.11+. The check-in itself only uses the Python standard library. The analysis uses pandas and DuckDB, and pytest, pycodestyle, and autopep8 are used for testing. Everything installs from `requirements.txt` into a virtual environment.
 
 ```bash
-git clone https://github.com/neu-cs5001/fa26-final-project-tajclachar.git
-cd fa26-final-project-tajclachar
+git clone https://github.com/tajclachar/is-this-working.git
+cd is-this-working
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -110,7 +107,9 @@ This program was the first in which I split it into many different files. I did 
 | [prompts.py](prompts.py) | Prompting the user for inputs |
 | [storage.py](storage.py) | Converting, saving, and loading journal entries |
 | [stats.py](stats.py) | Averages, groups findings by medication and formatting the report |
-
+| [analysis.py](analysis.py) | Analyzes the journal with pandas and SQL (DuckDB) |
+| [scripts/generate_sample_data.py](scripts/generate_sample_data.py) | Generates a year of fake check-ins for analysis and demos |
+| [data/sample_entries.jsonl](data/sample_entries.jsonl) | The fake sample journal (no real data) |
 
 #### Handling entries without a medication
 
@@ -177,6 +176,8 @@ One of the things I challenged myself to do is create functions that can be reus
 
 **The domino effect:** One of the things I learned very early on is that making small changes can have a catastrophic effect. I changed the inputs and outputs of a few functions, switching between dictionaries, lists, and the objects themselves. These changes had downstream effects that required me to change many parts of my program. What this taught me is that creating a system that can be built out long term is extremely important. In addition, I realized how important having proper docstrings and notes was. Early on, I had a few moments where I couldn't figure out what the type was for my inputs and outputs. This forced me to learn the hard way that using type hints and having thorough notes is indeed a proper practice for programmers.
 
+**Guard clauses:** refactored the loop to "skip blank lines first," forgot to flip if line.strip() to if not line.strip(), and it silently loaded 0 entries. A manual check caught it, so I added a test to catch it permanently.
+
 
 **Organization:** Organizing the files in this project was particularly difficult for me because in the past, I had only dealt with a few different files. I had a couple of moments of not being able to find files and realizing that a file became messy and had unrelated code. Organizing my code opened my eyes to how my program was going to look on a larger scale and how I needed to be thinking long term about the additions and changes I was making.
 
@@ -196,6 +197,24 @@ script -q docs/example_run.txt python main.py
 
 ![The program rejecting invalid inputs from the user](images/bad_input.png)
 
+## Analyzing the Journal with pandas and SQL
+
+I chose JSON Lines so the journal could be analyzed with tools like pandas and SQL. `analysis.py` proves that by answering the same question both ways: how do pleasantness and energy compare across medications?
+
+```bash
+python -m scripts.generate_sample_data   # creates a year of fake check-ins
+python analysis.py
+```
+
+**pandas:** `load_entries()` reads the file (skipping any corrupted lines), `json_normalize` flattens the nested medication and emotion dictionaries into columns, and `groupby().agg()` calculates the averages.
+
+**SQL (DuckDB):** DuckDB queries the `.jsonl` file directly, with no import step, reaching into the nested data with `emotion.pleasantness_level`.
+
+Things I learned building it:
+- **Time zones:** converting timestamps to UTC turned a 9 PM check-in into 2 AM the next day, which put the last night of each month into the wrong month. I normalize to UTC and then convert back to local time before grouping.
+- **Rounding:** pandas and DuckDB disagreed on one average (7.02 vs. 7.03). The true value was 7.025: pandas rounds a trailing 5 to the even digit, while DuckDB rounds it up.
+
+All sample data is generated and fake. Each fake entry is built through the same classes and validation as a real check-in.
 
 ## Testing
 
@@ -210,7 +229,7 @@ python -m pytest -v
 | [test_models.py](tests/test_models.py) | 19 | Each class rejects wrong types and out-of-range values |
 | [test_emotions.py](tests/test_emotions.py) | 7 | Every combination of levels lands in the right quadrant |
 | [test_stats.py](tests/test_stats.py) | 9 | Averages, grouping, and the report, including an empty journal |
-| [test_storage.py](tests/test_storage.py) | 3 | Entries convert to dictionaries correctly, with and without medication |
+| [test_storage.py](tests/test_storage.py) | 5 | Entries convert to dictionaries correctly, and loading handles corrupted lines and missing files |
 | [test_medication.py](tests/test_medication.py) | 2 | The medication list's keys and display names |
 
 ![All 40 tests passing](images/pytests_results.png)
@@ -246,6 +265,24 @@ I built this project with the long term in mind, and this is only the start.
 2. Show the most felt and least felt quadrant by medication
 3. Show the most felt and least felt feeling by medication
 4. Break all findings down aggregated by different dates since each entry contains a date that isn't yet being utilized
+
+## How I Use AI on This Project
+
+The original version of this project was written by me, by hand, for CS5001. As I keep building it, I use Claude Code the way I'd use a senior teammate: to explain concepts, review my code, and speed up boilerplate. I don't ship code I can't explain.
+
+**Built by me**
+- The entire original program: every class, the TVC validation, storage, stats, prompts, and the 40 original tests
+- The data design (nested entries in JSON Lines)
+- The SQL query in `analysis.py`
+
+**Built by me with AI guidance** (Claude Code explained and reviewed; I wrote, ran, and debugged)
+- Skipping corrupted lines in `load_entries()` and the tests for it
+- The pandas analysis in `analysis.py`
+
+**Generated by AI and reviewed by me**
+- `scripts/generate_sample_data.py`, the fake data generator
+
+Commits made with AI help are marked in their messages.
 
 ## Final Reflection
 
