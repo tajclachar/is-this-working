@@ -1,6 +1,7 @@
 """analysis.py - Analyzing the journal entries using pandas and SQL (Duck DB)"""
 
 import pandas as pd
+import duckdb
 from storage import load_entries
 
 DATA_FILE = "data/sample_entries.jsonl"
@@ -33,13 +34,16 @@ def journal_to_df(path: str = DATA_FILE) -> pd.DataFrame:
     return df
 
 def mood_by_medication(df: pd.DataFrame) -> pd.DataFrame:
-    """Returns a data frame that groups each mood by medication.
+    """Returns a data frame that groups each mood by medication with the rows
+    being number of check-ins, average pleasantness and average energy
 
     Args:
         df (pd.DataFrame): A dataframe containing the entire journal entry
 
     Returns:
-        pd.DataFrame: A pandas data frame only containing the mood and medication
+        pd.DataFrame: A grouped dataframe where each column is a medication
+        including none and with rows being check-ins, average pleasantness,
+        and average energy.
     """
 
     new_df = (df.groupby("medication")
@@ -51,9 +55,39 @@ def mood_by_medication(df: pd.DataFrame) -> pd.DataFrame:
 
     return new_df
 
+
+def sql_mood_by_medication(path: str = DATA_FILE) -> pd.DataFrame:
+    """Returns a data frame that groups each mood by medication.
+
+    Args:
+        path (str): The path to a file holding the journal entries. Defaults
+        to DATA_FILE.
+
+    Returns:
+        pd.DataFrame: A grouped dataframe where each column is a medication
+        including none and with rows being check-ins, average pleasantness,
+        and average energy.
+    """
+
+
+    query = f"""
+        SELECT coalesce(medication.medication_name, 'No medication') as medication, count(*) as check_ins, ROUND(AVG(emotion.pleasantness_level),2) as
+        avg_pleasantness, ROUND(AVG(emotion.energy_level),2) as avg_energy
+        FROM read_json_auto('{path}')
+        GROUP BY medication.medication_name
+        ORDER BY avg_pleasantness desc
+
+    """
+
+    # Return the dataframe
+    return duckdb.sql(query).df()
+
+
 if __name__ == "__main__":
     journal = journal_to_df()
     print(journal.columns)
     print("Here is the mood by medication output: \n", mood_by_medication(journal))
+    print("Here is the mood by medication output done using duckdb though: \n", sql_mood_by_medication(DATA_FILE))
+
     # print(journal[["logged_at", "medication", "pleasantness",
     #                "energy", "feeling"]].head())
