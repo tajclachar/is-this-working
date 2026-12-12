@@ -2,3 +2,5 @@
 pytest
 pycodestyle
 autopep8
+pandas
+duckdb
