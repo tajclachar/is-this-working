@@ -176,8 +176,7 @@ One of the things I challenged myself to do is create functions that can be reus
 
 **The domino effect:** One of the things I learned very early on is that making small changes can have a catastrophic effect. I changed the inputs and outputs of a few functions, switching between dictionaries, lists, and the objects themselves. These changes had downstream effects that required me to change many parts of my program. What this taught me is that creating a system that can be built out long term is extremely important. In addition, I realized how important having proper docstrings and notes was. Early on, I had a few moments where I couldn't figure out what the type was for my inputs and outputs. This forced me to learn the hard way that using type hints and having thorough notes is indeed a proper practice for programmers.
 
-**Guard clauses:** refactored the loop to "skip blank lines first," forgot to flip if line.strip() to if not line.strip(), and it silently loaded 0 entries. A manual check caught it, so I added a test to catch it permanently.
-
+**Guard clauses:** While making changes to my program to allow user control as opposed to hard-coding paths, I forgot a `not` that caused my function to crash. More specifically, I forgot to flip if line.strip() to if not line.strip(), and it silently loaded 0 entries. A manual check caught it, so I added a test to catch it permanently.
 
 **Organization:** Organizing the files in this project was particularly difficult for me because in the past, I had only dealt with a few different files. I had a couple of moments of not being able to find files and realizing that a file became messy and had unrelated code. Organizing my code opened my eyes to how my program was going to look on a larger scale and how I needed to be thinking long term about the additions and changes I was making.
 
