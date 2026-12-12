@@ -61,18 +61,24 @@ def entry_to_dict(entry: DayEntry) -> dict:
     return formatted_entry
 
 
-def load_entries() -> list:
+def load_entries(path: str | None = None) -> list:
     """Return every saved entry from a JSON Lines file as a list. If the file
     doesn't exist, an empty list is returned. In addition, corrupted lines are
     skipped with a warning.
 
     Args:
-        None:
+        path: a files path
+        None
 
     Returns:
         A list of dictionaries where each dictionary is a saved entry to the
         journal. Dictionaries come from entry_to_dict.
     """
+
+    # Allows for a path to be passed in but if one isn't, it defaults to
+    # JOURNAL which is entries.jsonl
+    if path is None:
+        path = JOURNAL
 
     # create an empty list for the json list
     entry_list = []
@@ -80,7 +86,7 @@ def load_entries() -> list:
     # Check if the file exists, if so, load it (make the entire json fil a
     # dictionary.), otherwise
     try:
-        with open(file=JOURNAL, mode='r') as file:
+        with open(file=path, mode='r') as file:
             for line_number, line in enumerate(file, start=1):
                 # Ignore blank lines. Convert each line in the json to a
                 # dictionary and append it to the list
@@ -91,7 +97,7 @@ def load_entries() -> list:
                     single_entry = json.loads(line)
                 except json.JSONDecodeError:
                     print(f"Warning: skipped corrupted entry on line "
-                          f"{line_number} of {JOURNAL}")
+                          f"{line_number} of {path}")
                     continue
                 entry_list.append(single_entry)
     except FileNotFoundError:
