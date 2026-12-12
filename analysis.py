@@ -8,6 +8,7 @@ from storage import load_entries
 DATA_FILE = "data/sample_entries.jsonl"
 LOCAL_TIMEZONE = "America/New_York"
 
+
 def journal_to_df(path: str = DATA_FILE) -> pd.DataFrame:
     """Load the journal into a flat DataFrame with one row per check-in"""
 
@@ -34,6 +35,7 @@ def journal_to_df(path: str = DATA_FILE) -> pd.DataFrame:
                        .dt.tz_convert(LOCAL_TIMEZONE))
     return df
 
+
 def mood_by_medication(df: pd.DataFrame) -> pd.DataFrame:
     """Returns a data frame that groups each mood by medication with the rows
     being number of check-ins, average pleasantness and average energy
@@ -48,7 +50,7 @@ def mood_by_medication(df: pd.DataFrame) -> pd.DataFrame:
     """
 
     new_df = (df.groupby("medication")
-              .agg(check_ins = ("pleasantness", "size"),
+              .agg(check_ins=("pleasantness", "size"),
                    avg_pleasantness=("pleasantness", "mean"),
                    avg_energy=("energy", "mean"))
               .round(2)
@@ -88,5 +90,7 @@ def sql_mood_by_medication(path: str = DATA_FILE) -> pd.DataFrame:
 if __name__ == "__main__":
     journal = journal_to_df()
     print(journal.columns)
-    print("Here is the mood by medication output: \n", mood_by_medication(journal))
-    print("Here is the mood by medication output done using duckdb though: \n", sql_mood_by_medication(DATA_FILE))
+    print("Here is the mood by medication output: \n",
+          f"mood_by_medication(journal))")
+    print("Here is the mood by medication output done using duckdb though:"
+          f" \n", sql_mood_by_medication(DATA_FILE))
