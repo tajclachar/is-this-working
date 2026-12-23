@@ -6,6 +6,7 @@ class"""
 import json
 from models import Medication
 
+MEDICATION_FILE = "data/medications.json"
 
 def medication_library():
     """Return a dictionary of in which the key is the medication name, and the
