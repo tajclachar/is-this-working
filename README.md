@@ -1,6 +1,6 @@
 # Is This Working?
 
-> A command-line check-in that tracks a user's mood while taking a medication so
+> A web-app that tracks a user's mood while taking a medication so
 > that at their next doctor's appointment they know, "Is this working?"
 
 *Started as my final project for CS5001 at Northeastern (Fall 2026). I'm now continuing to build it.*
@@ -11,7 +11,7 @@
 
 Whether you have ADHD, high blood pressure, or seasonal allergies, you might be taking medication to ease your symptoms. But regardless of the symptoms, how is the medication affecting your emotional state? Oftentimes, a doctor will prescribe some medication and have a 30-day or 6-month check-in; the doctor asks how you've been feeling but you're stuck wondering how you could possibly know exactly how you were feeling over the last 30 days. And even if you do have an answer, you might give a super vague answer like "I'm fine," which doesn't help progress treatment. I've been in this same exact spot and am building a solution.
 
-Is This Working? is a command-line tool built in Python. The program asks if you took a medication and which one specifically. In addition, it asks how much energy you have and how pleasant you feel, and then prompts you to choose a specific feeling. The program remembers each and every check-in you completed by saving it to a file so that you have a historical record. As for reporting, the program calculates your average mood on each medication against the days where no medication was taken. This allows you to see if a medication is having a positive, negative, or neutral effect on your emotional state.
+Is This Working? is a web app tool built in Python. The program asks if you took a medication and which one specifically. In addition, it asks how much energy you have and how pleasant you feel, and then prompts you to choose a specific feeling. The program remembers each and every check-in you completed by saving it to a file so that you have a historical record. As for reporting, the program calculates your average mood on each medication against the days where no medication was taken. This allows you to see if a medication is having a positive, negative, or neutral effect on your emotional state.
 
 
 
@@ -28,8 +28,6 @@ Is This Working? is a command-line tool built in Python. The program asks if you
 
 
 ## Guide
-
-In the current state, Is This Working? is a command-line tool, meaning it can be run straight from the terminal.
 
 1. **How to start an entry?**
    ```bash
@@ -256,8 +254,6 @@ I built this project with the long term in mind, and this is only the start.
 **AI integration**
 1. AI summary and recommendation of what the user should do for the next steps
 
-**Expansion beyond the command line**
-1. Creating a website/app that can prompt the user with the same questions and deliver the same results
 
 **Statistical Findings**
 1. Show whether the averages are impactful
