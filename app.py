@@ -6,8 +6,8 @@ from datetime import datetime
 import streamlit as st
 
 from emotions import EMOTIONS, choose_quadrant
-from medication import medication_library
-from models import DayEntry, Emotion
+from medication import load_medications, parse_strength
+from models import DayEntry, Emotion, Medication
 from stats import report
 from storage import entry_to_dict, load_entries
 
@@ -28,20 +28,19 @@ if st.button("Try the demo"):
 if st.button("Clear journal"):
     st.session_state.entries = []
 
-# Same medications as main.py, plus the option of not taking one
-med_dict = medication_library()
-med_dict["none"] = None
-
-
-def med_label(key):
-    """Show the medication's real name in the dropdown"""
-    if med_dict[key] is None:
-        return "None"
-    return med_dict[key].name
-
-
+# Search the RxTerms list, or pick None for no medication
+med_list = load_medications()
 med_choice = st.selectbox("Which medication did you take?",
-                          list(med_dict), format_func=med_label)
+                          ["None"] + list(med_list))
+
+medication = None
+if med_choice != "None":
+    strength = st.selectbox("Which strength?", med_list[med_choice])
+    times_per_day = st.number_input("How many times a day do you take it?",
+                                    1, 10, 1)
+    dose, unit = parse_strength(strength)
+    medication = Medication(med_choice, dose, unit, times_per_day)
+
 pleasantness = st.slider("How pleasant are you feeling?", 1, 10, 5)
 energy = st.slider("How much energy do you have?", 1, 10, 5)
 
@@ -51,8 +50,7 @@ feeling = st.selectbox("Which feeling fits best?", list(EMOTIONS[quadrant]))
 
 if st.button("Save check-in"):
     emotion = Emotion(pleasantness, energy, feeling)
-    entry = DayEntry(datetime.now().astimezone(), med_dict[med_choice],
-                     emotion)
+    entry = DayEntry(datetime.now().astimezone(), medication, emotion)
     st.session_state.entries.append(entry_to_dict(entry))
     st.success("Check-in saved!")
 
