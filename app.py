@@ -53,3 +53,13 @@ if st.button("Save check-in"):
     st.success("Check-in saved!")
 
 st.text(report(st.session_state.entries))
+
+# Turn the journal into JSON Lines text, one check-in per line
+lines = []
+for entry in st.session_state.entries:
+    lines.append(json.dumps(entry))
+
+# Add a button do that the user can download their journal.
+st.download_button("Download my journal", "\n".join(lines),
+                   file_name="my_journal.jsonl",
+                   disabled=len(lines) == 0)
