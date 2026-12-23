@@ -20,7 +20,7 @@ st.subheader("Created by Taj Clachar :D")
 if "entries" not in st.session_state:
     st.session_state.entries = []
 
-# Fill the journal with a year of fake check-ins
+# Fill the journal with a years worth of fake check-ins
 if st.button("Try the demo"):
     st.session_state.entries = load_entries("data/sample_entries.jsonl")
 
@@ -33,6 +33,7 @@ med_list = load_medications()
 med_choice = st.selectbox("Which medication did you take?",
                           ["None"] + list(med_list))
 
+# Give the user a options to select and build a Medication object
 medication = None
 if med_choice != "None":
     strength = st.selectbox("Which strength?", med_list[med_choice])
@@ -41,10 +42,9 @@ if med_choice != "None":
     dose, unit = parse_strength(strength)
     medication = Medication(med_choice, dose, unit, times_per_day)
 
+# Acquire information from the user ot build out the Emotion object
 pleasantness = st.slider("How pleasant are you feeling?", 1, 10, 5)
 energy = st.slider("How much energy do you have?", 1, 10, 5)
-
-# The feelings list depends on where the two sliders are
 quadrant = choose_quadrant(pleasantness, energy)
 feeling = st.selectbox("Which feeling fits best?", list(EMOTIONS[quadrant]))
 
@@ -54,6 +54,7 @@ if st.button("Save check-in"):
     st.session_state.entries.append(entry_to_dict(entry))
     st.success("Check-in saved!")
 
+# Provides the report i created report() in text on the app
 st.text(report(st.session_state.entries))
 
 # Turn the journal into JSON Lines text, one check-in per line
