@@ -91,6 +91,6 @@ if __name__ == "__main__":
     journal = journal_to_df()
     print(journal.columns)
     print("Here is the mood by medication output: \n",
-          f"mood_by_medication(journal))")
+          mood_by_medication(journal))
     print("Here is the mood by medication output done using duckdb though:"
           f" \n", sql_mood_by_medication(DATA_FILE))

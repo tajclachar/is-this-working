@@ -82,7 +82,7 @@ By medication
 
 ## Installation Instructions
 
-For this program to function, you will need Python 3.11+. The check-in itself only uses the Python standard library. The analysis uses pandas and DuckDB, and pytest, pycodestyle, and autopep8 are used for testing. Everything installs from `requirements.txt` into a virtual environment.
+For this program to function, you will need Python 3.12+. The check-in itself only uses the Python standard library. The analysis uses pandas and DuckDB, and pytest, pycodestyle, and autopep8 are used for testing. Everything installs from `requirements.txt` into a virtual environment.
 
 ```bash
 git clone https://github.com/tajclachar/is-this-working.git

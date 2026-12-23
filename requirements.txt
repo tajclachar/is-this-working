@@ -4,3 +4,5 @@ pycodestyle
 autopep8
 pandas
 duckdb
+streamlit
+requests
