@@ -24,6 +24,10 @@ if "entries" not in st.session_state:
 if st.button("Try the demo"):
     st.session_state.entries = load_entries("data/sample_entries.jsonl")
 
+# Empty the journal so demo and real check-ins don't mix
+if st.button("Clear journal"):
+    st.session_state.entries = []
+
 # Same medications as main.py, plus the option of not taking one
 med_dict = medication_library()
 med_dict["none"] = None
