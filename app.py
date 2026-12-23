@@ -1,5 +1,6 @@
 """app.py - The web version of the Is This Working? check-in"""
 
+import json
 from datetime import datetime
 
 import streamlit as st
@@ -8,13 +9,20 @@ from emotions import EMOTIONS, choose_quadrant
 from medication import medication_library
 from models import DayEntry, Emotion
 from stats import report
-from storage import entry_to_dict
+from storage import entry_to_dict, load_entries
 
+
+# Titles / Header
 st.title("Is This Working?")
+st.subheader("Created by Taj Clachar :D")
 
 # Each visitor gets their own journal, kept only for their visit
 if "entries" not in st.session_state:
     st.session_state.entries = []
+
+# Fill the journal with a year of fake check-ins
+if st.button("Try the demo"):
+    st.session_state.entries = load_entries("data/sample_entries.jsonl")
 
 # Same medications as main.py, plus the option of not taking one
 med_dict = medication_library()
