@@ -8,6 +8,7 @@ from models import Medication
 
 MEDICATION_FILE = "data/medications.json"
 
+
 def medication_library():
     """Return a dictionary of in which the key is the medication name, and the
     value is
@@ -59,6 +60,7 @@ def med_names(med_dict: dict) -> list:
 
     return name_list
 
+
 def parse_strength(strength: str) -> tuple[float, str] | None:
     """Split a strength into its dose and unit, or return None if it isn't
     a single simple dose
@@ -95,6 +97,7 @@ def load_medications(path: str = MEDICATION_FILE) -> dict:
         if len(simple) > 0:
             medications[name] = simple
     return medications
+
 
 if __name__ == '__main__':
     # choose_emotion
