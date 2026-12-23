@@ -33,7 +33,7 @@ def test_key_in_emotions_dictionary():
 
 def test_feeling_words_are_lowercase():
     """Test that keys are lower case to match user inputs that will be
-    owercase"""
+    lowercase"""
     for feelings in EMOTIONS.values():
         for word in feelings:
             assert word == word.lower()
