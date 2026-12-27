@@ -5,7 +5,9 @@
 
 *Started as my final project for CS5001 at Northeastern (Fall 2026). I'm now continuing to build it.*
 
-![An Example Run of the Code](images/example_code_run.png)
+**[Try the live app](https://is-this-working.streamlit.app/)** and click "Try the demo" to see a year of made-up check-ins. If the app is asleep, wake it up and give it a minute.
+
+![The web app showing the demo report](images/web_app.png)
 
 ## Description
 
@@ -96,18 +98,18 @@ python main.py
 This program was the first in which I split it into many different files. I did this to ensure organization and also collaboration. In the real world, projects are touched by many people, and organization makes working with others smooth and efficient. In addition, the structure of my layout makes it easy to find things. Some functions are quite small because I wanted to break things down, as this is a smart practice in computer programming. For this project, I started small, with only Medication as a class and a few print statements. Over time, I was able to split functions into different files, add different classes, and add different methods. Here is an analysis of a few key pieces.
 
 
-| File | Job |
-|---|---|
-| [main.py](main.py) | Run the entire journal entry check-in |
-| [models.py](models.py) | Holds `Medication`, `Emotion`, and `DayEntry` classes |
-| [emotions.py](emotions.py) | Functions related to emotion and pleasantness |
-| [medication.py](medication.py) | The medications that the user can choose from |
-| [prompts.py](prompts.py) | Prompting the user for inputs |
-| [storage.py](storage.py) | Converting, saving, and loading journal entries |
-| [stats.py](stats.py) | Averages, groups findings by medication and formatting the report |
-| [analysis.py](analysis.py) | Analyzes the journal with pandas and SQL (DuckDB) |
-| [scripts/generate_sample_data.py](scripts/generate_sample_data.py) | Generates a year of fake check-ins for analysis and demos |
-| [data/sample_entries.jsonl](data/sample_entries.jsonl) | The fake sample journal (no real data) |
+| File                                                               | Job                                                               |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| [main.py](main.py)                                                 | Run the entire journal entry check-in                             |
+| [models.py](models.py)                                             | Holds `Medication`, `Emotion`, and `DayEntry` classes             |
+| [emotions.py](emotions.py)                                         | Functions related to emotion and pleasantness                     |
+| [medication.py](medication.py)                                     | The medications that the user can choose from                     |
+| [prompts.py](prompts.py)                                           | Prompting the user for inputs                                     |
+| [storage.py](storage.py)                                           | Converting, saving, and loading journal entries                   |
+| [stats.py](stats.py)                                               | Averages, groups findings by medication and formatting the report |
+| [analysis.py](analysis.py)                                         | Analyzes the journal with pandas and SQL (DuckDB)                 |
+| [scripts/generate_sample_data.py](scripts/generate_sample_data.py) | Generates a year of fake check-ins for analysis and demos         |
+| [data/sample_entries.jsonl](data/sample_entries.jsonl)             | The fake sample journal (no real data)                            |
 
 #### Handling entries without a medication
 
@@ -187,9 +189,9 @@ I recorded the terminal sessions by using the `script` command. This is a comman
 script -q docs/example_run.txt python main.py
 ```
 
-| File | What it shows |
-|---|---|
-| [docs/example_run.txt](docs/example_run.txt) | A typical nightly check-in from start to finish, containing a chosen medication, emotion, feeling, entry, and report |
+| File                                                       | What it shows                                                                                                                                                                                                                                                |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [docs/example_run.txt](docs/example_run.txt)               | A typical nightly check-in from start to finish, containing a chosen medication, emotion, feeling, entry, and report                                                                                                                                         |
 | [docs/manual_input_tests.txt](docs/manual_input_tests.txt) | An example of a journal entry with bad inputs. A medication that's not on the list, numbers that aren't in the bounds, feelings that aren't in the correct quadrant. When a poor input was provided, the user was prompted until providing an adequate value |
 
 ![The program rejecting invalid inputs from the user](images/bad_input.png)
@@ -221,13 +223,13 @@ This project showed me the importance of testing in the way that I caught my err
 python -m pytest -v
 ```
 
-| Test file | Tests | What it checks |
-|---|---|---|
-| [test_models.py](tests/test_models.py) | 19 | Each class rejects wrong types and out-of-range values |
-| [test_emotions.py](tests/test_emotions.py) | 7 | Every combination of levels lands in the right quadrant |
-| [test_stats.py](tests/test_stats.py) | 9 | Averages, grouping, and the report, including an empty journal |
-| [test_storage.py](tests/test_storage.py) | 5 | Entries convert to dictionaries correctly, and loading handles corrupted lines and missing files |
-| [test_medication.py](tests/test_medication.py) | 2 | The medication list's keys and display names |
+| Test file                                      | Tests | What it checks                                                                                   |
+| ---------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------ |
+| [test_models.py](tests/test_models.py)         | 19    | Each class rejects wrong types and out-of-range values                                           |
+| [test_emotions.py](tests/test_emotions.py)     | 7     | Every combination of levels lands in the right quadrant                                          |
+| [test_stats.py](tests/test_stats.py)           | 9     | Averages, grouping, and the report, including an empty journal                                   |
+| [test_storage.py](tests/test_storage.py)       | 5     | Entries convert to dictionaries correctly, and loading handles corrupted lines and missing files |
+| [test_medication.py](tests/test_medication.py) | 2     | The medication list's keys and display names                                                     |
 
 ![All 40 tests passing](images/pytests_results.png)
 
