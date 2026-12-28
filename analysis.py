@@ -87,10 +87,60 @@ def sql_mood_by_medication(path: str = DATA_FILE) -> pd.DataFrame:
     return duckdb.sql(query).df()
 
 
+# Total findings fromt he last x days
+def last_days(df: pd.DataFrame, days_since: int) -> pd.DataFrame:
+    """A function that only returns a select number of journal entries x days
+    from today
+
+    Args:
+        df (pd.DataFrame): a journal entry
+        days (int): the number of days from the current day
+
+    Returns:
+        pd.DataFrame: a pandas dataframe containing all the journal entries
+        for a set number of days until today
+    """
+    newest_date = df["logged_at"].max()
+    cutoff_date = newest_date - pd.Timedelta(days = days_since)
+
+    new_df = df[(df["logged_at"] <= newest_date) &
+                (df["logged_at"] > cutoff_date)]
+
+    return new_df
+
+
+
+
+# Ranking the specific word feelings withing the last x days
+
+# Ranking the quadrant
+
+# Total Findings by month maybe? could lokwye the make the agent do this work
+# though
+
+# Table containing number of times a medications was taken over the last x days
+
+
+
+# Maybe some internal rankings such as
+# How are the medications perofrming for viewers on average. a Person class
+# would probabyl be needed to make this
+
 if __name__ == "__main__":
     journal = journal_to_df()
-    print(journal.columns)
-    print("Here is the mood by medication output: \n",
-          mood_by_medication(journal))
-    print("Here is the mood by medication output done using duckdb though:"
-          f" \n", sql_mood_by_medication(DATA_FILE))
+    # print(journal["logged_at"].max())
+    last_day = last_days(journal, 10)
+
+    # print("\n\n Results here: \n", select_days(journal, 10))
+
+    # print("\n\n", journal.columns, "\n\n")
+    # print("Here is the journal\n", journal, "\n")
+
+    # the raw journal makes a df with every column → ['logged_at', 'medication',
+    #  'medication.dose', 'medication.dosage_unit',
+    # 'medication.times_per_day', 'pleasantness', 'energy', 'quadrant',
+
+    # print("Here is the mood by medication output: \n",
+    #       mood_by_medication(journal))
+    # print("Here is the mood by medication output done using duckdb though:"
+    #       f" \n", sql_mood_by_medication(DATA_FILE))
