@@ -146,6 +146,37 @@ def rank_by_medication(df: pd.DataFrame, column: str) -> pd.DataFrame:
 
     return new_df
 
+def sql_rank_by_medication(column: str, df: pd.DataFrame) -> pd.DataFrame:
+    """Returns a data frame that groups each mood by medication.
+
+    Args:
+        path (str): The path to a file holding the journal entries. Defaults
+        to DATA_FILE.
+
+    Returns:
+        pd.DataFrame: A grouped dataframe where each column is a medication
+        including none and with rows being check-ins, average pleasantness,
+        and average energy.
+    """
+
+    # chosen_column = ""
+
+    # if column == "feeling":
+    #     chosen_column = "emotion.chosen_feeling"
+    # elif column == "emotion":
+    #     chosen_column = "emotion.chosen_emotion"
+
+    query = f"""
+        SELECT medication, {column}, count({column}) as count
+        FROM df
+        GROUP BY medication, {column}
+        ORDER BY medication ASC, count DESC
+
+    """
+
+    # Return the dataframe
+    return duckdb.sql(query).df()
+
 # Maybe one doing a window function that shows how a medications affect on
 # feelings changed overtime
 
@@ -164,7 +195,9 @@ def rank_by_medication(df: pd.DataFrame, column: str) -> pd.DataFrame:
 
 if __name__ == "__main__":
     journal = journal_to_df()
-    print(rank_by_medication(journal, "feeling"))
+    # print(rank_by_medication(journal, "feeling"))
+
+    print(sql_rank_by_medication("feeling", journal))
 
 
 
