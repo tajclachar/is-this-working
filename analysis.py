@@ -100,14 +100,14 @@ def last_days(df: pd.DataFrame, days_since: int) -> pd.DataFrame:
         for a set number of days until today
     """
     newest_date = df["logged_at"].max()
-    cutoff_date = newest_date - pd.Timedelta(days = days_since)
+    cutoff_date = newest_date - pd.Timedelta(days=days_since)
 
     new_df = df[(df["logged_at"] <= newest_date) &
                 (df["logged_at"] > cutoff_date)]
 
     return new_df
 
-# Ranking the specific word feelings withing the last x days
+
 def rank_by(df: pd.DataFrame, column: str) -> pd.DataFrame:
     """A function that will return a data frame which ranks the specific word/
     feeling across the journal
@@ -122,9 +122,10 @@ def rank_by(df: pd.DataFrame, column: str) -> pd.DataFrame:
 
     new_df = (df.groupby(by=column)
               .size().reset_index(name="count")
-              .sort_values("count", ascending=False).reset_index(drop = True)
+              .sort_values("count", ascending=False).reset_index(drop=True)
               )
     return new_df
+
 
 def rank_by_medication(df: pd.DataFrame, column: str) -> pd.DataFrame:
     """Rank how often each feeling or quadrant appears per medication
@@ -134,10 +135,11 @@ def rank_by_medication(df: pd.DataFrame, column: str) -> pd.DataFrame:
         column (str): a column "feeling" or "quadrant"
 
     Returns:
-        pd.DataFrame: A dataframe containing only a specific medication
+        pd.DataFrame: A dataframe containing medications, a column and the
+        count associated with it
     """
 
-    new_df = (df[["medication", column]] # select
+    new_df = (df[["medication", column]]  # select
               .groupby(["medication", column])
               .size().reset_index(name="count")
               .sort_values(["medication", "count"], ascending=[True, False])
@@ -146,17 +148,17 @@ def rank_by_medication(df: pd.DataFrame, column: str) -> pd.DataFrame:
 
     return new_df
 
+
 def sql_rank_by_medication(column: str, df: pd.DataFrame) -> pd.DataFrame:
-    """Returns a data frame that groups each mood by medication.
+    """Rank how often each feeling or quadrant appears per medication, in SQL
 
     Args:
-        path (str): The path to a file holding the journal entries. Defaults
-        to DATA_FILE.
+        column (str): a column, "feeling" or "quadrant"
+        df (pd.DataFrame): a dataframe containing journal entries
 
     Returns:
-        pd.DataFrame: A grouped dataframe where each column is a medication
-        including none and with rows being check-ins, average pleasantness,
-        and average energy.
+        pd.DataFrame: A dataframe containing medications, a column and the
+                count associated with it
     """
 
     # chosen_column = ""
@@ -188,18 +190,14 @@ def sql_rank_by_medication(column: str, df: pd.DataFrame) -> pd.DataFrame:
 # Table containing number of times a medications was taken over the last x days
 
 
-
 # Maybe some internal rankings such as
 # How are the medications perofrming for viewers on average. a Person class
 # would probabyl be needed to make this
-
 if __name__ == "__main__":
     journal = journal_to_df()
     # print(rank_by_medication(journal, "feeling"))
 
     print(sql_rank_by_medication("feeling", journal))
-
-
 
     # print("\n\n Results here: \n", select_days(journal, 10))
 
