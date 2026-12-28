@@ -7,7 +7,7 @@
 
 **[Try the live app](https://is-this-working.streamlit.app/)** and click "Try the demo" to see a year of made-up check-ins. If the app is asleep, wake it up and give it a minute.
 
-![The web app showing the demo report](images/web_app.png)
+<img src="images/demo.gif" alt="Demo of a check-in and the report" width="500">
 
 ## Description
 
