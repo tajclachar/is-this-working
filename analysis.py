@@ -87,7 +87,6 @@ def sql_mood_by_medication(path: str = DATA_FILE) -> pd.DataFrame:
     return duckdb.sql(query).df()
 
 
-# Total findings fromt he last x days
 def last_days(df: pd.DataFrame, days_since: int) -> pd.DataFrame:
     """A function that only returns a select number of journal entries x days
     from today
@@ -108,10 +107,47 @@ def last_days(df: pd.DataFrame, days_since: int) -> pd.DataFrame:
 
     return new_df
 
-
-
-
 # Ranking the specific word feelings withing the last x days
+def rank_by(df: pd.DataFrame, column: str) -> pd.DataFrame:
+    """A function that will return a data frame which ranks the specific word/
+    feeling across the journal
+
+    Args:
+        df (pd.DataFrame): a dataframe containing journal entries
+        column (str): The column you want to rank "feeling" or quadrant"
+
+    Returns:
+        pd.DataFrame: a dataframe sorted by rankinging feelings
+    """
+
+    new_df = (df.groupby(by=column)
+              .size().reset_index(name="count")
+              .sort_values("count", ascending=False).reset_index(drop = True)
+              )
+    return new_df
+
+def rank_by_medication(df: pd.DataFrame, column: str) -> pd.DataFrame:
+    """Rank how often each feeling or quadrant appears per medication
+
+    Args:
+        df (pd.DataFrame): a dataframe containing journal entries
+        column (str): a column "feeling" or "quadrant"
+
+    Returns:
+        pd.DataFrame: A dataframe containing only a specific medication
+    """
+
+    new_df = (df[["medication", column]] # select
+              .groupby(["medication", column])
+              .size().reset_index(name="count")
+              .sort_values(["medication", "count"], ascending=[True, False])
+              .reset_index(drop=True)
+              )
+
+    return new_df
+
+# Maybe one doing a window function that shows how a medications affect on
+# feelings changed overtime
 
 # Ranking the quadrant
 
@@ -128,8 +164,9 @@ def last_days(df: pd.DataFrame, days_since: int) -> pd.DataFrame:
 
 if __name__ == "__main__":
     journal = journal_to_df()
-    # print(journal["logged_at"].max())
-    last_day = last_days(journal, 10)
+    print(rank_by_medication(journal, "feeling"))
+
+
 
     # print("\n\n Results here: \n", select_days(journal, 10))
 
@@ -138,7 +175,7 @@ if __name__ == "__main__":
 
     # the raw journal makes a df with every column → ['logged_at', 'medication',
     #  'medication.dose', 'medication.dosage_unit',
-    # 'medication.times_per_day', 'pleasantness', 'energy', 'quadrant',
+    # 'medication.times_per_day', 'pleasantness', 'energy', 'quadrant', 'feeling'
 
     # print("Here is the mood by medication output: \n",
     #       mood_by_medication(journal))
