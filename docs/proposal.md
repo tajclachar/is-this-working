@@ -3,7 +3,7 @@
 
 **Wind Up**, A python command-line app I  run every nigth before. It walks me through a 5-minute check-in about how im feeling, medication taken, goals that were hit, and a journaling section. This information is fed to an AI coach which provides a plan.
 
-The reason I'm building this is because I'm someone who can hyperfocus on goals but also quickly lose sight and move on. This check in will help keep goals in mind and not forget about them for months on end. The medication piece might sound random but is really important to me. Ever since I got diagnosed with ADHD, I've been very attentive to how the medication is affecting my overall mood. By collecting this data, it can see how my mood is affected hand in hand with how often the medication is being taken.
+The reason I'm building this is because I'm someone who can hyperfocus on goals but also quickly lose sight and move on. This check in will help keep goals in mind and not forget about them for months on end. The medication piece might sound random but is really important to me. By collecting this data, it can see how my mood is affected hand in hand with how often the medication is being taken.
 
 ## Key Features
 1. User is forced to name a feeling. Often times, I think we can get used to generalizing and user words lke "annoyed" but are you actually annoyed or do you feel overwhelmed, peeved, spent? Putting a name to an emotion is important
