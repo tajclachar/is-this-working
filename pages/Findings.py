@@ -22,6 +22,13 @@ period = st.selectbox("Time period", list(periods))
 if periods[period] is not None:
     journal = last_days(journal, periods[period])
 
+count_col, pleasant_col, energy_col = st.columns(3)
+count_col.metric("Check-ins", len(journal), border=True)
+pleasant_col.metric("Avg pleasantness",
+                    round(journal["pleasantness"].mean(), 1), border=True)
+energy_col.metric("Avg energy",
+                  round(journal["energy"].mean(), 1), border=True)
+
 st.subheader("Mood by medication")
 st.dataframe(mood_by_medication(journal))
 

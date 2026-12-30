@@ -13,19 +13,23 @@ from storage import entry_to_dict, load_entries
 
 
 # Titles / Header
+st.set_page_config(page_title="Is This Working?", page_icon="🩺")
 st.title("Is This Working?")
-st.subheader("Created by Taj Clachar :D")
+st.write("Track your mood alongside your medication, so you have a real "
+         "answer at your next doctor's appointment.")
 
 # Each visitor gets their own journal, kept only for their visit
 if "entries" not in st.session_state:
     st.session_state.entries = []
 
-# Fill the journal with a years worth of fake check-ins
-if st.button("Try the demo"):
+demo_col, clear_col = st.columns(2)
+
+# Fill the journal with a year of fake check-ins
+if demo_col.button("Try the demo", type="primary", width="stretch"):
     st.session_state.entries = load_entries("data/sample_entries.jsonl")
 
 # Empty the journal so demo and real check-ins don't mix
-if st.button("Clear journal"):
+if clear_col.button("Clear journal", width="stretch"):
     st.session_state.entries = []
 
 st.page_link("pages/Findings.py", label="See your findings")
@@ -68,3 +72,5 @@ for entry in st.session_state.entries:
 st.download_button("Download my journal", "\n".join(lines),
                    file_name="my_journal.jsonl",
                    disabled=len(lines) == 0)
+
+st.write("Created by Taj Clachar :D")
