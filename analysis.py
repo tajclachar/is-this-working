@@ -13,6 +13,7 @@ def journal_to_df(path: str = DATA_FILE) -> pd.DataFrame:
     """Load the journal into a flat DataFrame with one row per check-in"""
     return entries_to_df(load_entries(path))
 
+
 def entries_to_df(entries: list) -> pd.DataFrame:
     """Turn a list of entries into a DataFrame with one row per check-in"""
 
@@ -208,6 +209,7 @@ def mood_by_medication_month(df: pd.DataFrame) -> pd.DataFrame:
 
     return new_df
 
+
 def mood_by_month(df: pd.DataFrame) -> pd.DataFrame:
     """Return number of check-ins, average pleasantness level, and average
     energy level by month
@@ -226,11 +228,12 @@ def mood_by_month(df: pd.DataFrame) -> pd.DataFrame:
               .agg(check_ins=("energy", "size"),
                    avg_pleasantness=("pleasantness", "mean"),
                    avg_energy=("energy", "mean"))
-                   .round(2)
+              .round(2)
               .reset_index()
-    )
+              )
 
     return new_df
+
 
 if __name__ == "__main__":
     journal = journal_to_df()
