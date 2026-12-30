@@ -179,36 +179,34 @@ def sql_rank_by_medication(column: str, df: pd.DataFrame) -> pd.DataFrame:
     # Return the dataframe
     return duckdb.sql(query).df()
 
-# Maybe one doing a window function that shows how a medications affect on
-# feelings changed overtime
 
-# Ranking the quadrant
+def mood_by_medication_month(df: pd.DataFrame) -> pd.DataFrame:
+    """Create a dataframe grouping the check-ins by medication and by month.
 
-# Total Findings by month maybe? could lokwye the make the agent do this work
-# though
+    Args:
+        df (pd.DataFrame): A data frame containing journal entries
 
-# Table containing number of times a medications was taken over the last x days
+    Returns:
+        pd.DataFrame: A dataframe containing five columns, medication, month,
+        number of check-ins, average pleasantness level, and average energy
+        level
+    """
+
+    new_df = (df[["medication", "pleasantness", "energy"]]
+              .assign(month=df["logged_at"].dt.strftime("%Y-%m"))
+              .groupby(["medication", "month"])
+              .agg(check_ins=("pleasantness", "size"),
+                   avg_pleasantness=("pleasantness", "mean"),
+                   avg_energy=("energy", "mean"))
+              .round(2)
+              .reset_index()
+              .sort_values(["month", "medication"], ascending=[True, True])
+              .reset_index(drop=True)
+              )
+
+    return new_df
 
 
-# Maybe some internal rankings such as
-# How are the medications perofrming for viewers on average. a Person class
-# would probabyl be needed to make this
 if __name__ == "__main__":
     journal = journal_to_df()
-    # print(rank_by_medication(journal, "feeling"))
-
-    print(sql_rank_by_medication("feeling", journal))
-
-    # print("\n\n Results here: \n", select_days(journal, 10))
-
-    # print("\n\n", journal.columns, "\n\n")
-    # print("Here is the journal\n", journal, "\n")
-
-    # the raw journal makes a df with every column → ['logged_at', 'medication',
-    #  'medication.dose', 'medication.dosage_unit',
-    # 'medication.times_per_day', 'pleasantness', 'energy', 'quadrant', 'feeling'
-
-    # print("Here is the mood by medication output: \n",
-    #       mood_by_medication(journal))
-    # print("Here is the mood by medication output done using duckdb though:"
-    #       f" \n", sql_mood_by_medication(DATA_FILE))
+    print(mood_by_medication_month(journal))
