@@ -206,7 +206,30 @@ def mood_by_medication_month(df: pd.DataFrame) -> pd.DataFrame:
 
     return new_df
 
+def mood_by_month(df: pd.DataFrame) -> pd.DataFrame:
+    """Return number of check-ins, average pleasantness level, and average
+    energy level by month
+
+    Args:
+        df (pd.DataFrame): A data frame containing journal entries
+
+    Returns:
+        pd.DataFrame: check-ins grouped by month showing the average
+        pleasantness and energy levels
+    """
+
+    new_df = (df[["pleasantness", "energy"]]
+              .assign(month=df["logged_at"].dt.strftime("%Y-%m"))
+              .groupby("month")
+              .agg(check_ins=("energy", "size"),
+                   average_pleasantness=("pleasantness", "mean"),
+                   average_energy=("energy", "mean"))
+                   .round(2)
+              .reset_index()
+    )
+
+    return new_df
 
 if __name__ == "__main__":
     journal = journal_to_df()
-    print(mood_by_medication_month(journal))
+    print(mood_by_month(journal))
