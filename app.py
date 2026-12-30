@@ -28,6 +28,8 @@ if st.button("Try the demo"):
 if st.button("Clear journal"):
     st.session_state.entries = []
 
+st.page_link("pages/Findings.py", label="See your findings")
+
 # Search the RxTerms list, or pick None for no medication
 med_list = load_medications()
 med_choice = st.selectbox("Which medication did you take?",
