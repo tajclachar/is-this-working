@@ -1,9 +1,6 @@
 """Findings.py - Shows what the user's journal says about their mood"""
 
-"""Findings.py - Shows what the user's journal says about their mood"""
-
 import streamlit as st
-
 from analysis import (entries_to_df, last_days, mood_by_medication,
                       mood_by_month, rank_by_medication)
 
